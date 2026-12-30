@@ -1,0 +1,239 @@
+package com.rishi.neetos
+
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.foundation.border
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import org.json.JSONArray
+import java.time.LocalDate
+
+@Composable
+internal fun BooksScreen(onExit: () -> Unit) {
+    val context = LocalContext.current
+    val file = remember { context.filesDir.resolve("books.json") }
+    var json by remember { mutableStateOf(if (file.exists()) file.readText() else context.assets.open("books.json").bufferedReader().use { it.readText() }) }
+    var open by remember { mutableIntStateOf(-1) }
+    var lab by remember { mutableStateOf(false) }
+    var message by remember { mutableStateOf("${JSONArray(json).length()} note sections available") }
+    val prefs = remember { context.getSharedPreferences("neetos_notes_marks", android.content.Context.MODE_PRIVATE) }
+    var markColor by remember { mutableStateOf("#FFF59D") }
+    var eraseMode by remember { mutableStateOf(false) }
+    var marksVersion by remember { mutableIntStateOf(0) }
+    val markColors = listOf("#FFF59D" to "Yellow", "#B9F6CA" to "Green", "#F8BBD0" to "Pink", "#B3E5FC" to "Blue")
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
+        if (uri != null) try {
+            val text = context.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
+            val a = JSONArray(text)
+            repeat(a.length()) { a.getJSONArray(it).getJSONArray(2); a.getJSONArray(it).getString(3) }
+            file.writeText(text); json = text; open = -1; message = "Notes imported successfully"
+        } catch (_: Exception) { message = "Invalid notes file. Existing notes were kept." }
+    }
+    val all = remember(json) { JSONArray(json).let { a -> List(a.length()) { a.getJSONArray(it) } } }
+    BackHandler { when { lab -> lab = false; open >= 0 -> open = -1; else -> onExit() } }
+    if (lab) {
+        RecallLab(all) { lab = false }
+        return
+    }
+    val b = all.getOrNull(open)
+    Page {
+        if (b == null) {
+            item { ScreenHeading("RISHI NOTES", "Your notes · NCERT first, then detailed Hinglish explanation") }
+            item {
+                Column(Modifier.fillMaxWidth().background(Color(0xFFF4F6FA), RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("POINT HIGHLIGHTER", color = Color(0xFF171A21), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                        markColors.forEach { (hex, label) ->
+                            val c = Color(android.graphics.Color.parseColor(hex))
+                            TextButton(onClick = { markColor = hex }) { Text(if (markColor == hex) "✓ $label" else label, color = Color(0xFF171A21), modifier = Modifier.background(c, RoundedCornerShape(8.dp)).padding(horizontal = 7.dp, vertical = 4.dp)) }
+                        }
+                    }
+                    Text("Selected colour applies when you tap a note point. Tap it again to remove the highlight.", color = Color(0xFF667085), fontSize = 10.sp)
+                }
+            }
+            item { InfoCard("Funny Memory Notes 😂", "Padhai ko yaadgaar banao: concept ko simple Hinglish mein samjho, daily-life example se connect karo, phir apna funny memory hook banao. Scientific facts aur NEET exceptions ko hamesha priority do.") }
+            item { Tile("Funny Recall Lab 🎮", "Flashcards · rapid recall · spaced revision tracker") { lab = true } }
+            item { Tile("Import updated notes", message) { picker.launch("*/*") } }
+            items(all.size) { i -> Tile(all[i].getString(1), "${all[i].getString(0)} · ${all[i].getJSONArray(2).length()} topic notes") { open = i } }
+        } else {
+            item { TextButton(onClick = { open = -1 }) { Text("‹ All Study Material") } }
+            item { ScreenHeading(b.getString(1), "Key concepts · explanation · example · NEET traps") }
+            item {
+                Column(Modifier.fillMaxWidth().background(Color(0xFFF4F6FA), RoundedCornerShape(14.dp)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text("HIGHLIGHT TOOL", color = Color(0xFF17243A), fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                    Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                        markColors.forEach { (hex, label) ->
+                            TextButton(onClick = { markColor = hex; eraseMode = false }) { Text(if (markColor == hex && !eraseMode) "✓ $label" else label, color = Color(0xFF171A21), modifier = Modifier.background(Color(android.graphics.Color.parseColor(hex)), RoundedCornerShape(7.dp)).padding(5.dp), fontSize = 10.sp) }
+                        }
+                        TextButton(onClick = { eraseMode = true }) { Text(if (eraseMode) "✓ Eraser" else "Eraser", color = Color(0xFF171A21)) }
+                    }
+                    Text("Tap any topic card to highlight it. Select Eraser, then tap a marked card to clear it. Marks save automatically.", color = Color(0xFF667085), fontSize = 10.sp)
+                }
+            }
+            val points = b.getJSONArray(2)
+            items(points.length(), key = { i -> "${b.getString(0)}:${b.getString(1)}:$i" }) { i ->
+                val raw = points.getString(i)
+                val slide = remember(open, i) { mutableIntStateOf(0) }
+                val lines = raw.lines()
+                val key = lines.firstOrNull { it.startsWith("KEY LINE:") }?.removePrefix("KEY LINE:")?.trim().orEmpty()
+                val explanation = lines.firstOrNull { it.startsWith("EXPLANATION:") }?.removePrefix("EXPLANATION:")?.trim().orEmpty()
+                val example = lines.firstOrNull { it.startsWith("EXAMPLE:") }?.removePrefix("EXAMPLE:")?.trim().orEmpty()
+                val trap = lines.firstOrNull { it.startsWith("NEET TRAP:") }?.removePrefix("NEET TRAP:")?.trim().orEmpty()
+                val markKey = "${b.getString(0)}:${b.getString(1)}:$i"
+                val savedMark = remember(marksVersion, markKey) { prefs.getString(markKey, null) }
+                val detail = buildString {
+                    if (explanation.isNotBlank()) append("\nEasy explanation: $explanation\n")
+                    if (example.isNotBlank()) append("\nDaily-life example: $example\n")
+                    if (trap.isNotBlank()) append("\nNEET trap: $trap")
+                    if (isBlank()) append(raw)
+                }
+                Column(
+                    Modifier.fillMaxWidth()
+                        .background(Color.White, RoundedCornerShape(16.dp))
+                        .border(1.dp, Color(0xFFE2E7EF), RoundedCornerShape(16.dp))
+                        .padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                        Text("${(i + 1).toString().padStart(2, '0')}", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp,
+                            modifier = Modifier.background(Color(0xFF243B63), RoundedCornerShape(8.dp)).padding(horizontal = 9.dp, vertical = 6.dp))
+                        Spacer(Modifier.width(9.dp))
+                        Text(if (key.isBlank()) "Concept ${i + 1}" else key, color = Color(0xFF17243A), fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
+                        if (savedMark != null) Text("MARKED", color = Color(0xFF28734A), fontWeight = FontWeight.Bold, fontSize = 9.sp)
+                        TextButton(onClick = {
+                            if (eraseMode) prefs.edit().remove(markKey).apply()
+                            else prefs.edit().putString(markKey, markColor).apply()
+                            marksVersion++
+                        }, contentPadding = PaddingValues(horizontal = 6.dp, vertical = 2.dp)) {
+                            Text(if (eraseMode) "Erase" else if (savedMark != null) "Change mark" else "Highlight", fontSize = 10.sp)
+                        }
+                    }
+                    Row(Modifier.fillMaxWidth().background(Color(0xFFF1F4F8), RoundedCornerShape(10.dp)).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        TextButton(onClick = { slide.intValue = 0 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(vertical = 4.dp)) {
+                            Text(if (slide.intValue == 0) "● NCERT PAGE" else "1 · NCERT", color = Color(0xFF243B63), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        }
+                        TextButton(onClick = { slide.intValue = 1 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(vertical = 4.dp)) {
+                            Text(if (slide.intValue == 1) "● RISHI NOTES" else "2 · EXPLAIN", color = Color(0xFF243B63), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        }
+                    }
+                    if (slide.intValue == 0) {
+                        Column(Modifier.fillMaxWidth().background(Color(0xFFFFFEFA), RoundedCornerShape(12.dp)).border(1.dp, Color(0xFFE9E2D2), RoundedCornerShape(12.dp)).padding(13.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                            Text("SLIDE 1  /  NCERT CONNECTION", color = Color(0xFF9A6B18), fontWeight = FontWeight.ExtraBold, fontSize = 10.sp, letterSpacing = 0.8.sp)
+                            Text("Read the textbook concept", color = Color(0xFF1F3558), fontWeight = FontWeight.Bold, fontSize = 16.sp, fontFamily = FontFamily.Cursive)
+                            Box(Modifier.fillMaxWidth().height(2.dp).background(Color(0xFFE8C86C)))
+                            Text(key.ifBlank { raw.lines().firstOrNull { it.isNotBlank() && !it.startsWith("EXPLANATION:") && !it.startsWith("EXAMPLE:") && !it.startsWith("NEET TRAP:") }?.removePrefix("KEY LINE:")?.trim().orEmpty() }, color = Color(0xFF202B3B), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 23.sp, fontFamily = FontFamily.Cursive,
+                                modifier = Modifier.fillMaxWidth().background(savedMark?.let { Color(android.graphics.Color.parseColor(it)) } ?: Color.Transparent, RoundedCornerShape(6.dp)).padding(5.dp))
+                            Box(Modifier.fillMaxWidth().background(Color(0xFFFFF1B8), RoundedCornerShape(7.dp)).padding(9.dp)) {
+                                Text("★ IMPORTANT NCERT POINT", color = Color(0xFF6F5112), fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                            }
+                            Text("This is an NCERT-aligned paraphrase, not a verbatim textbook extract. Match it with the corresponding passage in your official NCERT book.", color = Color(0xFF667085), fontSize = 10.sp, lineHeight = 15.sp)
+                        }
+                    } else {
+                        // Keep slide text readable even if a parent screen applies a white/dark-theme content colour.
+                        CompositionLocalProvider(LocalContentColor provides Color(0xFF202B3B)) {
+                        Column(Modifier.fillMaxWidth().background(Color(0xFFF8FAFF), RoundedCornerShape(12.dp)).border(1.dp, Color(0xFFDCE5F4), RoundedCornerShape(12.dp)).padding(13.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text("SLIDE 2  /  RISHI NOTES EXPLANATION", color = Color(0xFF24559A), fontWeight = FontWeight.ExtraBold, fontSize = 10.sp, letterSpacing = 0.6.sp)
+                            Text("Samjho step-by-step ✍️", color = Color(0xFF172F55), fontWeight = FontWeight.Bold, fontSize = 17.sp, fontFamily = FontFamily.Cursive)
+                            Box(Modifier.fillMaxWidth().height(2.dp).background(Color(0xFF3D70B2)))
+                            Text(detail.trim(), color = Color(0xFF202B3B), fontSize = 14.sp, lineHeight = 22.sp, fontFamily = FontFamily.Cursive)
+                            if (example.isNotBlank()) {
+                                Column(Modifier.fillMaxWidth().background(Color(0xFFEAF6EE), RoundedCornerShape(9.dp)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text("REAL-LIFE EXAMPLE", color = Color(0xFF28734A), fontWeight = FontWeight.ExtraBold, fontSize = 10.sp)
+                                    Text(example, color = Color(0xFF203B2D), fontSize = 13.sp, lineHeight = 20.sp, fontFamily = FontFamily.Cursive)
+                                }
+                            }
+                            Column(Modifier.fillMaxWidth().background(Color(0xFFFFF0F0), RoundedCornerShape(9.dp)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                Text("NEET ALERT  ⚠", color = Color(0xFFB33C3C), fontWeight = FontWeight.ExtraBold, fontSize = 10.sp)
+                                Text(trap.ifBlank { "Is concept ko NCERT ke examples aur exceptions ke saath revise karo." }, color = Color(0xFF542929), fontSize = 13.sp, lineHeight = 20.sp, fontFamily = FontFamily.Cursive)
+                            }
+                            Text("MEMORY HOOK  •  ${funnyHook(b.getString(1))}", color = Color(0xFF8A5A13), fontWeight = FontWeight.Bold, fontSize = 12.sp, lineHeight = 18.sp)
+                        }
+                        }
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
+                        OutlinedButton(onClick = { slide.intValue = 0 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(4.dp)) { Text("← NCERT", fontSize = 11.sp) }
+                        Button(onClick = { slide.intValue = 1 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(4.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF243B63))) { Text("Rishi Notes →", fontSize = 11.sp) }
+                    }
+                    Text(if (savedMark != null) "Highlighted · use Change mark or Erase" else "Use Highlight to mark this concept · selected colour: ${markColor.removePrefix("#")}", color = Color(0xFF7A8493), fontSize = 9.sp)
+                }
+            }
+            item { InfoCard("Chapter example", b.getString(3)) }
+            item { Tile("Open Funny Recall Lab", "Flashcards and quick recall for the notes bank") { lab = true } }
+        }
+    }
+}
+
+@Composable
+private fun RecallLab(all: List<JSONArray>, onExit: () -> Unit) {
+    val context = LocalContext.current
+    val cards = remember(all) {
+        buildList {
+            all.forEach { chapter ->
+                val points = chapter.getJSONArray(2)
+                for (i in 0 until points.length()) add(RecallCard(chapter.getString(0), chapter.getString(1), i + 1, points.getString(i)))
+            }
+        }
+    }
+    var index by remember { mutableIntStateOf(0) }
+    var revealed by remember { mutableStateOf(false) }
+    val current = cards.getOrNull(index)
+    val prefs = context.getSharedPreferences("neetos", android.content.Context.MODE_PRIVATE)
+    val due = listOf(1, 3, 7, 15, 30)
+    Page {
+        item { TextButton(onClick = onExit) { Text("‹ Study Material") } }
+        item { ScreenHeading("Funny Recall Lab 😂", "${cards.size} recall cards · tap reveal, then explain in your own words") }
+        item { InfoCard("How to play", "1) Concept ko dekho. 2) Notes hide karke khud explain karo. 3) Reveal karke compare karo. 4) Apni funny analogy banao—lekin fact ko distort mat karo.") }
+        item { InfoCard("Revision ladder 🔁", "Review tracker: 1, 3, 7, 15 and 30 days. Tick a stage after revising. This is an in-app checklist; it does not send push notifications.") }
+        if (current != null) {
+            item { Text("CARD ${index + 1} / ${cards.size} · ${current.subject} · ${current.chapter}", color = Color(0xFFA17C43), fontWeight = FontWeight.Bold, fontSize = 11.sp) }
+            item {
+                Column(Modifier.fillMaxWidth().padding(2.dp).clickable { revealed = !revealed }.then(Modifier), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    InfoCard("Recall prompt · Topic ${current.topic}", current.front)
+                    if (revealed) InfoCard("Reveal & check", current.back) else InfoCard("Answer hidden 🙈", "Pehle khud recall karo, phir yahan tap karke reveal karo.")
+                    Button(onClick = { revealed = !revealed }, modifier = Modifier.fillMaxWidth()) { Text(if (revealed) "Hide answer" else "Reveal answer") }
+                }
+            }
+            item { Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = { index = (index - 1).coerceAtLeast(0); revealed = false }, modifier = Modifier.weight(1f), enabled = index > 0) { Text("Previous") }
+                Button(onClick = { index = (index + 1).coerceAtMost(cards.lastIndex); revealed = false }, modifier = Modifier.weight(1f), enabled = index < cards.lastIndex) { Text("Next card") }
+            } }
+            item { Text("Funny hook idea: ${funnyHook(current.chapter)}", color = Color(0xFFA17C43), fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+            item { Text("Revision checklist", color = Color(0xFF171A21), fontWeight = FontWeight.Bold) }
+            items(due) { day ->
+                val key = "rev:${current.subject}:${current.chapter}:${current.topic}:$day"
+                var checked by remember(key) { mutableStateOf(prefs.getBoolean(key, false)) }
+                Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text("Day $day revision", color = Color(0xFF171A21), modifier = Modifier.weight(1f))
+                    Checkbox(checked = checked, onCheckedChange = { checked = it; prefs.edit().putBoolean(key, it).apply() })
+                }
+            }
+        } else item { InfoCard("No cards available", "Add topic notes to the Study Material bank first.") }
+    }
+}
+
+private data class RecallCard(val subject: String, val chapter: String, val topic: Int, val raw: String) {
+    val front: String get() = raw.lines().firstOrNull { it.startsWith("KEY LINE:") }?.removePrefix("KEY LINE:")?.trim().orEmpty().ifBlank { raw.take(240) }
+    val back: String get() = raw
+}
+
+private fun funnyHook(chapter: String): String = when {
+    chapter.contains("Photosynthesis", true) -> "Plant ka apna solar-powered kitchen—light aayi, chef mode ON!"
+    chapter.contains("Cell", true) -> "Cell ko mini-city samjho: har organelle ki apni duty!"
+    chapter.contains("Mole", true) -> "Mole counting ka super-bundle hai—chemist ka dozen, bas bahut bada!"
+    chapter.contains("Thermodynamics", true) -> "Energy ka hisaab strict accountant rakhta hai—kuch bhi gayab nahi hota."
+    chapter.contains("Motion", true) -> "Motion mein position badli, warna object bas pose de raha hai."
+    else -> "Is chapter ke concept ko ek funny daily-life scene se jodo—aur fact bilkul sahi rakho!"
+}

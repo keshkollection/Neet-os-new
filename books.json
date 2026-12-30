@@ -1,0 +1,1085 @@
+[
+  [
+    "Biology",
+    "The Living World",
+    [
+      "KEY LINE: Living organisms show growth, reproduction, metabolism and cellular organisation.\nEXPLANATION: Living things have organised cells and carry out chemical reactions (metabolism). Growth alone is not enough to define life because non-living things like crystals can also increase in size.\nEXAMPLE: A plant grows by cell division; a crystal grows by external deposition.\nNEET TRAP: Reproduction is not an all-inclusive defining feature: mules and sterile worker bees do not reproduce.",
+      "KEY LINE: Taxonomy includes identification, nomenclature and classification.\nEXPLANATION: Identification means recognising an organism; nomenclature gives it a scientific name; classification places it in groups based on similarities. Systematics also considers evolutionary relationships.\nEXAMPLE: Identifying a mango tree, naming it Mangifera indica and placing it in its taxonomic groups.\nNEET TRAP: Taxonomy and systematics are related but not identical.",
+      "KEY LINE: Binomial nomenclature uses two words: genus and specific epithet.\nEXPLANATION: Genus begins with a capital letter; specific epithet begins with a small letter. Printed scientific names are italicised; when handwritten, the two words are underlined separately.\nEXAMPLE: Homo sapiens. Homo = genus; sapiens = specific epithet.\nNEET TRAP: The second word alone is not the complete species name.",
+      "KEY LINE: Taxonomic hierarchy: Kingdom > Phylum/Division > Class > Order > Family > Genus > Species.\nEXPLANATION: Species is the basic unit. Moving upward, groups become larger and organisms share fewer common characters.\nEXAMPLE: Many related species can form one genus, and related genera form a family.\nNEET TRAP: Similarity generally decreases from species towards kingdom.",
+      "QUICK REVISION: Species is the basic unit; genus + specific epithet make a binomial name; taxonomy = identification + nomenclature + classification; systematics includes relationships.",
+      "DETAILED HINGLISH ANALYSIS:\nBiology mein “living” ko ek single feature se define nahi karte. Cellular organisation aur metabolism life ke strong indicators hain; growth aur reproduction useful characteristics hain, lekin exceptions milte hain. Metabolism living cells ke andar hone wali saari chemical reactions ka sum hai. Taxonomy organism ko identify, name aur classify karti hai; systematics classification ke saath evolutionary relationships ko bhi importance deti hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nEk unknown plant ko pehle characters dekhkar identify karo, phir accepted binomial name do, aur shared characters ke basis par hierarchy mein place karo. Scientific name likhte waqt genus ka first letter capital, specific epithet small; print mein italics aur handwriting mein dono words separately underline hote hain.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "Example: Scientific naming is like a two-part identity label: genus is the surname-like group and specific epithet identifies the organism within that genus."
+  ],
+  [
+    "Biology",
+    "Biological Classification",
+    [
+      "KEY LINE: R.H. Whittaker proposed the five-kingdom classification in 1969: Monera, Protista, Fungi, Plantae and Animalia.\nEXPLANATION: The system considered cell structure, body organisation, mode of nutrition, reproduction and phylogenetic relationships.\nEXAMPLE: Bacteria are placed in Monera; mushrooms in Fungi.\nNEET TRAP: Viruses are not placed in Whittaker's five kingdoms.",
+      "KEY LINE: Monerans are prokaryotic; they lack a membrane-bound nucleus and membrane-bound organelles.\nEXPLANATION: Their genetic material is not enclosed in a nuclear membrane. Bacteria may be autotrophic or heterotrophic.\nEXAMPLE: Cyanobacteria perform photosynthesis; methanogens live in anaerobic habitats such as the rumen of cattle.\nNEET TRAP: Archaebacteria have distinctive cell walls and include halophiles, thermoacidophiles and methanogens.",
+      "KEY LINE: Fungal cell walls are generally made of chitin and polysaccharides.\nEXPLANATION: Fungi are absorptive heterotrophs; many are saprophytes, parasites or symbionts. Their body commonly consists of hyphae forming a mycelium.\nEXAMPLE: Bread mould grows on moist bread.\nNEET TRAP: Yeast is unicellular; not all fungi are multicellular.",
+      "KEY LINE: Lichens are a symbiotic association of an alga (or cyanobacterium) and a fungus.\nEXPLANATION: The photosynthetic partner makes food, while the fungal partner provides shelter and absorbs water/minerals.\nEXAMPLE: Lichens are sensitive to air pollution and are poor or absent in heavily polluted areas.\nNEET TRAP: Lichen is an association, not a single organismal kingdom.",
+      "KEY LINE: Virus is an obligate intracellular parasite; viroid contains RNA without a protein coat; prion is an infectious protein.\nEXPLANATION: Viruses replicate only inside living host cells. Viroids are smaller infectious RNA agents, while prions are misfolded infectious proteins.\nEXAMPLE: Tobacco mosaic virus infects plants.\nNEET TRAP: Viroid = RNA only; prion = protein only.",
+      "QUICK REVISION: Whittaker 1969; Monera = prokaryotic; fungal wall = chitin; lichen = photosynthetic partner + fungus; viroid = RNA; prion = protein.",
+      "DETAILED HINGLISH ANALYSIS:\nClassification ka purpose diversity ko manageable groups mein arrange karna hai. Whittaker ne 1969 mein cell type, body organisation, nutrition, reproduction aur phylogeny jaise criteria use kiye. Monera prokaryotic hai; Protista mostly unicellular eukaryotes; Fungi absorptive heterotrophs; Plantae generally photosynthetic; Animalia ingestive heterotrophs. Viruses acellular hain, isliye five kingdoms mein fit nahi hote.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nLichen mein photosynthetic partner carbohydrate banata hai aur fungal partner protection aur water/mineral uptake mein help karta hai. Dono alag organisms hain, lekin close association se ek functional partnership banti hai. Pollution-sensitive lichens air-quality indicator bhi ho sakte hain.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "Example: Think of a lichen as a partnership: one partner prepares food and the other provides a protective home."
+  ],
+  [
+    "Biology",
+    "Plant Kingdom",
+    [
+      "KEY LINE: Algae are primarily aquatic, chlorophyll-bearing, simple thalloid organisms.\nEXPLANATION: They may be unicellular, colonial or filamentous. Major classes are Chlorophyceae (green), Phaeophyceae (brown) and Rhodophyceae (red).\nEXAMPLE: Chlamydomonas is unicellular green alga; Spirogyra is filamentous.\nNEET TRAP: Reserve food and pigments differ among the three algal classes.",
+      "KEY LINE: Bryophytes are called amphibians of the plant kingdom.\nEXPLANATION: They live on land but require water for sexual reproduction because motile male gametes need water to reach the egg. They lack true vascular tissues.\nEXAMPLE: Moss growing on a damp wall.\nNEET TRAP: The dominant plant body is gametophytic; sporophyte remains attached to it.",
+      "KEY LINE: Pteridophytes are the first terrestrial plants with vascular tissues.\nEXPLANATION: They possess xylem and phloem and have a dominant, independent sporophyte. They reproduce by spores, not seeds.\nEXAMPLE: Ferns and horsetails.\nNEET TRAP: Water is still required for fertilisation in many pteridophytes.",
+      "KEY LINE: Gymnosperms bear naked ovules/seeds; angiosperms enclose seeds within fruits.\nEXPLANATION: Gymnosperm ovules are not enclosed in an ovary. In angiosperms, ovary develops into fruit after fertilisation.\nEXAMPLE: Pinus is a gymnosperm; mango is an angiosperm.\nNEET TRAP: Gymnosperms do not produce true fruits.",
+      "QUICK REVISION: Bryophytes = no vascular tissue, water needed; pteridophytes = vascular, spore-bearing; gymnosperms = naked seeds; angiosperms = seeds inside fruits.",
+      "DETAILED HINGLISH ANALYSIS:\nPlant groups ko vascular tissue, dominant generation aur seed formation se compare karo. Bryophytes mein gametophyte dominant aur vascular tissue absent; pteridophytes mein vascular tissue aur independent sporophyte hota hai, lekin seeds absent; gymnosperms mein naked seeds; angiosperms mein ovary fruit aur ovules seeds banate hain. Fertilisation ke liye water dependence bryophytes aur many pteridophytes ka important point hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nMoss ka green visible plant gametophyte hota hai; fern ka leafy plant sporophyte hota hai. Pine ke cones mein naked ovules/seeds milte hain, jabki mango ka seed fruit ke andar enclosed hota hai. Is comparison se generation aur seed-related MCQs solve karo.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "Example: Moss on a damp wall, fern in a garden, pine cone and mango fruit represent different plant groups."
+  ],
+  [
+    "Chemistry",
+    "Mole Concept",
+    [
+      "KEY LINE: One mole contains 6.02214076 × 10²³ specified elementary entities.\nEXPLANATION: This is Avogadro constant (Nₐ). Always specify whether entities are atoms, molecules, ions or formula units.\nEXAMPLE: 1 mol H₂O contains Nₐ water molecules and 2Nₐ hydrogen atoms.\nNEET TRAP: Count atoms inside a molecule separately when asked for total atoms.",
+      "KEY LINE: Number of moles n = given mass / molar mass = number of entities / Nₐ.\nEXPLANATION: Molar mass converts grams into moles; Avogadro constant converts entities into moles.\nEXAMPLE: 18 g H₂O / 18 g mol⁻¹ = 1 mol H₂O.\nNEET TRAP: Keep units consistent; molar mass of H₂O is 18 g mol⁻¹, not 18 g.",
+      "KEY LINE: For an ideal gas, PV = nRT.\nEXPLANATION: Gas volume depends on pressure and temperature. At 273.15 K and 1 atm, 1 mol ideal gas occupies approximately 22.4 L.\nEXAMPLE: At the stated STP convention, 2 mol ideal gas occupies about 44.8 L.\nNEET TRAP: 22.4 L mol⁻¹ is not valid at every temperature and pressure; newer STP conventions may differ.",
+      "KEY LINE: The limiting reagent is consumed first and limits the maximum amount of product.\nEXPLANATION: Convert reactant amounts into moles and compare them with the balanced equation's stoichiometric ratio.\nEXAMPLE: If 1 sandwich needs 2 bread slices and 1 cheese slice, 10 bread + 3 cheese make only 3 complete sandwiches; cheese limits.\nNEET TRAP: The reactant with the smallest mass is not automatically the limiting reagent.",
+      "KEY LINE: Percentage composition = (mass of element in 1 mol compound / molar mass of compound) × 100.\nEXPLANATION: Use the formula subscripts to calculate the contribution of each element.\nEXAMPLE: In H₂O, hydrogen contributes 2 g per 18 g mol⁻¹.\nNEET TRAP: Multiply atomic mass by the subscript before dividing by molar mass.",
+      "QUICK REVISION: n = m/M = N/Nₐ; PV=nRT; limiting reagent decides product; balance equation before stoichiometric calculations."
+    ],
+    "Example: A recipe analogy works for limiting reagent: the ingredient that runs out first decides how many complete servings you can make."
+  ],
+  [
+    "Chemistry",
+    "Redox Reactions",
+    [
+      "KEY LINE: Oxidation is loss of electrons; reduction is gain of electrons (OIL RIG).\nEXPLANATION: Oxidation number increases during oxidation and decreases during reduction. Both processes occur together.\nEXAMPLE: Zn → Zn²⁺ + 2e⁻ is oxidation; Cu²⁺ + 2e⁻ → Cu is reduction.\nNEET TRAP: Electron loss means oxidation, not reduction.",
+      "KEY LINE: Oxidising agent causes oxidation and itself gets reduced; reducing agent causes reduction and itself gets oxidised.\nEXPLANATION: The agent accepts or donates electrons respectively.\nEXAMPLE: In Zn + Cu²⁺ → Zn²⁺ + Cu, Cu²⁺ is oxidising agent and Zn is reducing agent.\nNEET TRAP: Name the agent by what it does to the other species, not by its own change.",
+      "KEY LINE: Sum of oxidation numbers is zero in a neutral compound and equals the ion charge in a polyatomic ion.\nEXPLANATION: Use known oxidation-number rules and solve for the unknown element.\nEXAMPLE: In SO₄²⁻, let S = x: x + 4(−2) = −2, so S = +6.\nNEET TRAP: Oxygen is usually −2, but in peroxides it is −1; in OF₂ oxygen is +2.",
+      "KEY LINE: Fluorine has oxidation number −1 in its compounds.\nEXPLANATION: Fluorine is the most electronegative element and does not show positive oxidation state in ordinary compounds.\nEXAMPLE: In HF, H = +1 and F = −1.\nNEET TRAP: Do not apply the usual oxygen rule blindly to peroxides, superoxides or OF₂.",
+      "QUICK REVISION: Oxidation = e⁻ loss / O.N. increase; reduction = e⁻ gain / O.N. decrease; oxidising agent is reduced; reducing agent is oxidised."
+    ],
+    "Example: Rusting of iron involves oxidation of iron; oxygen is reduced in the overall corrosion process."
+  ],
+  [
+    "Chemistry",
+    "Periodic Table",
+    [
+      "KEY LINE: Across a period, atomic radius generally decreases; down a group, it generally increases.\nEXPLANATION: Across a period, nuclear charge increases while electrons enter the same shell. Down a group, new shells are added.\nEXAMPLE: Na is larger than Cl in the same period; K is larger than Na in the same group.\nNEET TRAP: Compare ions carefully: cations are usually smaller and anions larger than their parent atoms.",
+      "KEY LINE: First ionisation enthalpy generally increases across a period and decreases down a group.\nEXPLANATION: Smaller size and higher effective nuclear charge make electron removal harder; extra shells and shielding make it easier down a group.\nEXAMPLE: Be has higher first ionisation enthalpy than B; N is higher than O.\nNEET TRAP: Exceptions: Be > B and N > O due to subshell stability and electron-pair repulsion.",
+      "KEY LINE: Fluorine is the most electronegative element.\nEXPLANATION: Electronegativity is the tendency of an atom in a molecule to attract shared electrons. It generally increases across a period and decreases down a group.\nEXAMPLE: In H–F, the shared electron pair is strongly attracted towards F.\nNEET TRAP: Electronegativity is not the same as electron gain enthalpy.",
+      "KEY LINE: Chlorine has more negative electron gain enthalpy than fluorine.\nEXPLANATION: The added electron enters the compact 2p orbital of F, where repulsion is relatively high; in Cl it enters the larger 3p orbital.\nEXAMPLE: Cl releases more energy than F on gaining an electron (more negative electron gain enthalpy).\nNEET TRAP: Most electronegative = F, but most negative electron gain enthalpy = Cl.",
+      "QUICK REVISION: Across period radius ↓, IE generally ↑; down group radius ↑, IE generally ↓; F most electronegative; Cl has more negative electron gain enthalpy than F."
+    ],
+    "Example: Think of periodic trends like a classroom row: effective nuclear pull gets stronger across a row, while adding a new shell down a group increases size."
+  ],
+  [
+    "Chemistry",
+    "Chemical Bonding",
+    [
+      "KEY LINE: VSEPR repulsion order is lp–lp > lp–bp > bp–bp.\nEXPLANATION: Lone pairs occupy more space around the central atom and repel other electron pairs more strongly, changing bond angles.\nEXAMPLE: CH₄ = 109.5°, NH₃ ≈ 107°, H₂O ≈ 104.5°.\nNEET TRAP: Lone pairs compress bond angles; do not confuse electron-pair geometry with molecular shape.",
+      "KEY LINE: Hybridisation predicts common geometries: sp = linear, sp² = trigonal planar, sp³ = tetrahedral electron geometry.\nEXPLANATION: Hybrid orbitals form by mixing atomic orbitals of comparable energy. Lone pairs can change the observed molecular shape.\nEXAMPLE: BeCl₂ is linear (sp); BF₃ trigonal planar (sp²); CH₄ tetrahedral (sp³).\nNEET TRAP: NH₃ and H₂O have sp³ hybridisation but pyramidal and bent shapes respectively.",
+      "KEY LINE: A sigma bond forms by head-on overlap; a pi bond forms by sideways overlap.\nEXPLANATION: A single bond is one sigma bond; a double bond has one sigma and one pi; a triple bond has one sigma and two pi bonds.\nEXAMPLE: C₂H₄ has one C=C sigma and one pi bond.\nNEET TRAP: Pi bond is generally weaker than sigma bond and restricts free rotation.",
+      "KEY LINE: O₂ is paramagnetic according to molecular orbital theory.\nEXPLANATION: O₂ has two unpaired electrons in antibonding π* molecular orbitals.\nEXAMPLE: Liquid oxygen is attracted into a magnetic field.\nNEET TRAP: Lewis structures alone do not explain O₂ paramagnetism; use MOT.",
+      "KEY LINE: Hydrogen bonding occurs when H attached to a highly electronegative atom interacts with a lone pair on another electronegative atom.\nEXPLANATION: Hydrogen bonding affects boiling point, solubility and structure.\nEXAMPLE: Ice has an open hydrogen-bonded structure, making it less dense than liquid water.\nNEET TRAP: Intermolecular H-bonding is different from covalent bonding within a molecule.",
+      "QUICK REVISION: lp-lp > lp-bp > bp-bp; sp linear; sp² trigonal planar; sp³ tetrahedral electron geometry; O₂ paramagnetic; double = 1σ+1π."
+    ],
+    "Example: Lone pairs are like people needing extra personal space; they push bonding pairs closer, reducing bond angles."
+  ],
+  [
+    "Physics",
+    "Units & Dimensions",
+    [
+      "KEY LINE: SI has seven base units: metre, kilogram, second, ampere, kelvin, mole and candela.\nEXPLANATION: Derived units are formed by combining base units. A physical quantity needs a numerical value and a unit.\nEXAMPLE: Force is measured in newton, where 1 N = 1 kg m s⁻².\nNEET TRAP: Radian and steradian are dimensionless derived units, not SI base units.",
+      "KEY LINE: Dimensional formula of force is [M L T⁻²] and energy is [M L² T⁻²].\nEXPLANATION: Use defining equations: F=ma and work=force×displacement.\nEXAMPLE: [F] = M × (L T⁻²) = MLT⁻².\nNEET TRAP: Dimensional homogeneity checks equations but cannot determine dimensionless constants or prove an equation fully correct.",
+      "KEY LINE: In multiplication or division, maximum fractional errors add.\nEXPLANATION: For Q = AᵃBᵇ/Cᶜ, percentage error in Q = |a|% error in A + |b|% error in B + |c|% error in C.\nEXAMPLE: If area A = l² and length has 2% error, area has 4% error.\nNEET TRAP: Powers multiply percentage error; do not add absolute errors directly in this rule.",
+      "KEY LINE: Significant figures communicate measurement precision.\nEXPLANATION: Non-zero digits are significant; zeros between non-zero digits count; leading zeros do not.\nEXAMPLE: 0.00450 has 3 significant figures.\nNEET TRAP: In multiplication/division, final significant figures follow the least precise factor.",
+      "QUICK REVISION: 7 SI base units; [F]=MLT⁻²; [E]=ML²T⁻²; powers multiply percentage error; dimensional analysis has limitations."
+    ],
+    "Example: A tailor measuring cloth in metres and a shopkeeper weighing it in kilograms show why units must accompany every measurement."
+  ],
+  [
+    "Physics",
+    "Dual Nature",
+    [
+      "KEY LINE: Einstein photoelectric equation: Kmax = hν − φ = eV₀.\nEXPLANATION: Photon energy hν first overcomes work function φ; the remaining energy becomes maximum kinetic energy of emitted electrons.\nEXAMPLE: Increasing frequency above threshold increases Kmax.\nNEET TRAP: No photoemission occurs below threshold frequency, however high the intensity may be.",
+      "KEY LINE: For fixed frequency above threshold, photoelectric current increases with light intensity; maximum kinetic energy depends on frequency.\nEXPLANATION: Higher intensity means more photons per second, so more electrons can be emitted. Higher frequency means more energy per photon.\nEXAMPLE: Brightening a suitable lamp increases photocurrent, not the maximum kinetic energy.\nNEET TRAP: Intensity and frequency affect different observables.",
+      "KEY LINE: de Broglie wavelength λ = h/p.\nEXPLANATION: Matter particles also show wave nature; wavelength decreases when momentum increases.\nEXAMPLE: An electron accelerated through potential V has λ approximately 12.27/√V Å (non-relativistic, V in volts).\nNEET TRAP: The shortcut is for an electron and specified conditions; use λ=h/√(2meV) when needed.",
+      "KEY LINE: Threshold frequency ν₀ = φ/h.\nEXPLANATION: It is the minimum frequency needed for photoelectric emission from a given material.\nEXAMPLE: If photon frequency is exactly ν₀, emitted electrons have zero maximum kinetic energy (ideal case).\nNEET TRAP: Work function is a material property; threshold frequency depends on the material.",
+      "QUICK REVISION: Kmax=hν−φ; photocurrent ∝ intensity (for fixed ν above threshold); Kmax ∝ frequency; λ=h/p."
+    ],
+    "Example: A light sensor responds to photons ejecting electrons from a suitable surface; brighter light supplies more photons, while higher-frequency photons carry more energy."
+  ],
+  [
+    "Physics",
+    "Atoms",
+    [
+      "KEY LINE: Rutherford's alpha-particle scattering experiment established a small, dense, positively charged nucleus.\nEXPLANATION: Most alpha particles passed through, showing most of the atom is empty space; a few were strongly deflected, indicating concentrated positive charge and mass.\nEXAMPLE: The nuclear model places electrons around a tiny central nucleus.\nNEET TRAP: Rutherford's model could not explain atomic stability and line spectra.",
+      "KEY LINE: Bohr radius for a hydrogen-like species: rₙ ∝ n²/Z.\nEXPLANATION: Radius increases with principal quantum number and decreases with nuclear charge Z for a one-electron species.\nEXAMPLE: For the same Z, the n=2 orbit has four times the radius of n=1.\nNEET TRAP: Bohr model applies directly to one-electron species such as H, He⁺ and Li²⁺.",
+      "KEY LINE: Energy of nth Bohr orbit: Eₙ = −13.6 Z²/n² eV.\nEXPLANATION: Negative energy indicates a bound electron. As n increases, energy becomes less negative and approaches zero.\nEXAMPLE: For hydrogen in n=2, E₂ = −3.4 eV.\nNEET TRAP: Transition energy is the difference between final and initial levels; emitted photon energy is positive.",
+      "KEY LINE: Hydrogen spectral series are named by the final level: Lyman n₁=1, Balmer n₁=2, Paschen n₁=3.\nEXPLANATION: Transitions ending at n=2 lie in the visible region (Balmer series, with some lines near UV).\nEXAMPLE: n=3 to n=2 is a Balmer transition.\nNEET TRAP: Series is identified by lower/final energy level, not starting level.",
+      "QUICK REVISION: Rutherford → nucleus; Bohr rₙ∝n²/Z; Eₙ=−13.6Z²/n² eV; Lyman ends n=1; Balmer ends n=2; Paschen ends n=3."
+    ],
+    "Example: Bohr energy levels are like steps on a staircase: an electron can occupy allowed levels, not arbitrary energies between them."
+  ],
+  [
+    "Physics",
+    "Kinematics",
+    [
+      "KEY LINE: Displacement is the change in position; distance is the actual path length.\nEXPLANATION: Distance is scalar and never negative; displacement is vector and depends only on initial and final positions.\nEXAMPLE: One complete lap of a 400 m track gives distance 400 m but displacement 0.\nNEET TRAP: Average speed = total distance/total time; average velocity = net displacement/total time.",
+      "KEY LINE: For constant acceleration: v=u+at, s=ut+½at², v²=u²+2as.\nEXPLANATION: These equations apply only when acceleration is constant and motion is along a straight line (with signs chosen consistently).\nEXAMPLE: A freely falling body from rest has u=0 and a=g downward.\nNEET TRAP: Choose a positive direction first; acceleration due to gravity can be +g or −g depending on that choice.",
+      "KEY LINE: Projectile motion has independent horizontal and vertical components.\nEXPLANATION: Neglecting air resistance, horizontal velocity stays constant while vertical acceleration is g downward.\nEXAMPLE: A ball thrown horizontally follows a parabolic path.\nNEET TRAP: At the highest point, vertical velocity is zero but horizontal velocity is not zero.",
+      "QUICK REVISION: Kinematics — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A thrown ball combines uniform horizontal motion and accelerated vertical motion."
+  ],
+  [
+    "Physics",
+    "Laws of Motion",
+    [
+      "KEY LINE: Newton’s second law: net external force = rate of change of momentum; for constant mass, F=ma.\nEXPLANATION: Force changes velocity; acceleration points in the direction of net force.\nEXAMPLE: An empty trolley accelerates more than a loaded trolley under the same push.\nNEET TRAP: Use net force, not just one individual force.",
+      "KEY LINE: Action and reaction are equal, opposite and act on different bodies.\nEXPLANATION: They do not cancel each other because they act on two different objects.\nEXAMPLE: While walking, the foot pushes ground backward and ground pushes the person forward.\nNEET TRAP: Normal reaction and weight are not an action-reaction pair; both act on the same body.",
+      "KEY LINE: Limiting friction fₛ,max=μₛN; kinetic friction fₖ=μₖN.\nEXPLANATION: Static friction adjusts up to a maximum; kinetic friction acts during sliding.\nEXAMPLE: A book remains still on a tilted surface until the tilt becomes large enough.\nNEET TRAP: Static friction is not always μₛN; it can take any required value up to the limiting value.",
+      "QUICK REVISION: Laws of Motion — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A seat belt provides the external force needed to change a passenger’s momentum during sudden braking."
+  ],
+  [
+    "Physics",
+    "Work, Energy and Power",
+    [
+      "KEY LINE: Work by a constant force W=Fs cosθ.\nEXPLANATION: Only the component of force along displacement does work. Work can be positive, negative or zero.\nEXAMPLE: Carrying a bag horizontally at constant height: upward force by hand is perpendicular to displacement, so its work is zero.\nNEET TRAP: Centripetal force in uniform circular motion does zero work because it is perpendicular to instantaneous displacement.",
+      "KEY LINE: Work-energy theorem: net work = change in kinetic energy, Wnet=ΔK.\nEXPLANATION: Net work changes speed; conservative forces can be represented using potential energy.\nEXAMPLE: A braking car loses kinetic energy as friction does negative work.\nNEET TRAP: The theorem uses net work by all forces, not work by one selected force.",
+      "KEY LINE: Mechanical energy K+U remains constant when only conservative forces do work.\nEXPLANATION: Energy shifts between kinetic and potential forms; non-conservative work changes mechanical energy.\nEXAMPLE: A pendulum exchanges gravitational potential energy and kinetic energy.\nNEET TRAP: Total energy is conserved, but mechanical energy need not be conserved when friction acts.",
+      "QUICK REVISION: Work, Energy and Power — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A roller coaster speeds up while descending and slows while climbing as energy shifts between potential and kinetic forms."
+  ],
+  [
+    "Physics",
+    "Rotational Motion",
+    [
+      "KEY LINE: Torque τ = rF sinθ; angular momentum L=Iω for a rigid body rotating about a fixed axis.\nEXPLANATION: Torque is the turning effect of force; its value depends on perpendicular distance from the axis.\nEXAMPLE: A door is easier to open by pushing far from its hinges.\nNEET TRAP: Use perpendicular lever arm, not always the full distance r.",
+      "KEY LINE: Rotational dynamics: τnet=Iα.\nEXPLANATION: Moment of inertia I measures resistance to angular acceleration and depends on mass distribution about the axis.\nEXAMPLE: A skater spins faster by pulling arms inward, reducing I.\nNEET TRAP: If external torque is zero, angular momentum is conserved; angular speed may still change if I changes.",
+      "KEY LINE: Parallel-axis theorem I=Icm+Md²; perpendicular-axis theorem for a plane lamina Iz=Ix+Iy.\nEXPLANATION: These relate moments of inertia about different axes.\nEXAMPLE: A rod’s moment of inertia about an end differs from that about its centre.\nNEET TRAP: Perpendicular-axis theorem applies to a plane lamina, not an arbitrary 3D body.",
+      "QUICK REVISION: Rotational Motion — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A long spanner gives more torque than a short one for the same force."
+  ],
+  [
+    "Physics",
+    "Gravitation",
+    [
+      "KEY LINE: Newton’s law: F=Gm₁m₂/r²; gravitational field is attractive.\nEXPLANATION: Force increases with either mass and decreases with square of separation.\nEXAMPLE: Doubling distance between two masses makes force one-fourth.\nNEET TRAP: r is measured between centres of mass for spherical bodies outside them.",
+      "KEY LINE: Near Earth’s surface g=GM/R²; at height h, g decreases approximately as 1/(R+h)².\nEXPLANATION: Greater distance from Earth’s centre means weaker gravitational field.\nEXAMPLE: A satellite in orbit experiences smaller g than at Earth’s surface.\nNEET TRAP: In a uniform Earth model, g decreases with depth; do not use the altitude formula for depth.",
+      "KEY LINE: Orbital speed v=√(GM/r); escape speed from a planet’s surface vₑ=√(2GM/R).\nEXPLANATION: Orbiting needs centripetal acceleration; escape speed is the minimum speed to reach infinity with zero residual speed.\nEXAMPLE: For the same planet, escape speed is √2 times circular orbital speed just above the surface.\nNEET TRAP: Escape speed does not depend on the mass of the escaping object.",
+      "QUICK REVISION: Gravitation — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A satellite stays in orbit because gravity supplies the centripetal force."
+  ],
+  [
+    "Physics",
+    "Properties of Solids and Liquids",
+    [
+      "KEY LINE: Stress = force/area; strain = change in dimension/original dimension; Young’s modulus = stress/longitudinal strain.\nEXPLANATION: Modulus measures stiffness within the elastic limit.\nEXAMPLE: A steel wire stretches less than a rubber band under comparable stress.\nNEET TRAP: Stress has unit Pa; strain and elastic moduli ratios are dimensionless only for strain.",
+      "KEY LINE: Fluid pressure at depth h: P=P₀+ρgh; Pascal’s law transmits pressure equally in an enclosed fluid.\nEXPLANATION: Deeper points have greater pressure due to the fluid column above them.\nEXAMPLE: Hydraulic brakes use Pascal’s law to transmit force.\nNEET TRAP: Hydrostatic pressure depends on depth and density, not container shape.",
+      "KEY LINE: Bernoulli equation: P+½ρv²+ρgh = constant along a streamline for ideal flow.\nEXPLANATION: Where fluid speed increases, static pressure tends to decrease at the same height.\nEXAMPLE: Faster air over an aerofoil can create a pressure difference.\nNEET TRAP: Bernoulli’s equation assumes steady, incompressible, non-viscous flow.",
+      "KEY LINE: Surface tension is force per unit length; capillary rise h=2Tcosθ/(ρgr).\nEXPLANATION: Surface molecules experience a net inward pull, making the surface behave like a stretched film.\nEXAMPLE: Water rises in a thin glass capillary.\nNEET TRAP: For water-glass, θ is acute and rise occurs; for mercury-glass, depression occurs.",
+      "QUICK REVISION: Properties of Solids and Liquids — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A narrow straw draws liquid upward due to surface tension and pressure difference."
+  ],
+  [
+    "Physics",
+    "Thermodynamics (Physics)",
+    [
+      "KEY LINE: Zeroth law establishes thermal equilibrium and defines temperature.\nEXPLANATION: If A is in thermal equilibrium with B, and B with C, then A is with C.\nEXAMPLE: A thermometer reaches thermal equilibrium with the body being measured.\nNEET TRAP: Temperature decides direction of heat flow; heat is energy transferred due to temperature difference.",
+      "KEY LINE: First law: ΔQ=ΔU+W, where W is work done by the system.\nEXPLANATION: Supplied heat may increase internal energy or be used by the system to do work.\nEXAMPLE: Heating gas in a piston can raise its temperature and push the piston.\nNEET TRAP: Sign convention matters; check whether work is defined on or by the system.",
+      "KEY LINE: For an ideal gas in an isothermal process ΔU=0; in an adiabatic process Q=0.\nEXPLANATION: Ideal-gas internal energy depends only on temperature. Adiabatic means no heat exchange, not constant temperature.\nEXAMPLE: Rapid compression can heat a gas approximately adiabatically.\nNEET TRAP: Isothermal and adiabatic are not interchangeable.",
+      "QUICK REVISION: Thermodynamics (Physics) — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A pressure cooker is a practical example where pressure, temperature and phase-change conditions are linked."
+  ],
+  [
+    "Physics",
+    "Kinetic Theory of Gases",
+    [
+      "KEY LINE: Ideal-gas equation PV=nRT; average translational kinetic energy per molecule = 3kT/2.\nEXPLANATION: Temperature measures average random kinetic energy of gas molecules in the ideal-gas model.\nEXAMPLE: At higher temperature, gas molecules have greater average speed.\nNEET TRAP: At the same temperature, different ideal gases have the same average translational kinetic energy, not the same rms speed.",
+      "KEY LINE: vrms=√(3RT/M)=√(3kT/m).\nEXPLANATION: Lighter molecules move faster at the same temperature.\nEXAMPLE: Hydrogen has a higher rms speed than oxygen at the same temperature.\nNEET TRAP: Use molar mass in kg mol⁻¹ when using R in SI units.",
+      "KEY LINE: Equipartition gives energy ½kT per quadratic degree of freedom per molecule.\nEXPLANATION: Active degrees of freedom contribute to internal energy and molar heat capacity.\nEXAMPLE: A rigid diatomic gas at ordinary temperature has approximately 5 active degrees of freedom.\nNEET TRAP: Rotational/vibrational modes become active depending on temperature; do not blindly count all modes.",
+      "QUICK REVISION: Kinetic Theory of Gases — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A heated gas expands because molecular motion and collision rates change with temperature."
+  ],
+  [
+    "Physics",
+    "Oscillations and Waves",
+    [
+      "KEY LINE: SHM acceleration a=−ω²x; displacement x=A sin(ωt+φ) or equivalent cosine form.\nEXPLANATION: Acceleration is proportional to displacement and directed towards equilibrium.\nEXAMPLE: Small oscillations of a spring-mass system approximate SHM.\nNEET TRAP: At mean position speed is maximum and acceleration zero; at extremes speed is zero and acceleration maximum.",
+      "KEY LINE: Spring-mass period T=2π√(m/k); simple pendulum (small angle) T=2π√(l/g).\nEXPLANATION: A heavier mass increases spring period; a longer pendulum increases its period.\nEXAMPLE: A pendulum clock runs slower if its effective length increases.\nNEET TRAP: Small-angle pendulum period is independent of bob mass and approximately independent of amplitude.",
+      "KEY LINE: Wave speed v=fλ; in a stretched string v=√(T/μ).\nEXPLANATION: Frequency is set by the source; wavelength adjusts to the medium’s wave speed.\nEXAMPLE: Raising frequency on the same string decreases wavelength if string tension and linear density stay fixed.\nNEET TRAP: In a medium change, frequency usually remains unchanged at the boundary while speed and wavelength change.",
+      "QUICK REVISION: Oscillations and Waves — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A guitar string produces standing waves; its allowed frequencies depend on length, tension and mass per unit length."
+  ],
+  [
+    "Physics",
+    "Electrostatics",
+    [
+      "KEY LINE: Coulomb’s law F=(1/4πε₀)|q₁q₂|/r²; like charges repel and unlike charges attract.\nEXPLANATION: Force acts along the line joining point charges and follows superposition.\nEXAMPLE: Doubling separation reduces electrostatic force to one-fourth.\nNEET TRAP: Add electric fields vectorially; do not add magnitudes blindly.",
+      "KEY LINE: Electric field E=F/q₀; potential V=W/q₀; E points from higher to lower potential.\nEXPLANATION: Field describes force per unit positive test charge; potential is energy per unit charge.\nEXAMPLE: Positive charge naturally moves towards lower electric potential if released in an electric field.\nNEET TRAP: Electric field is vector; electric potential is scalar.",
+      "KEY LINE: Gauss law: ∮E·dA=q_enclosed/ε₀; parallel-plate capacitor C=εA/d.\nEXPLANATION: Gauss law is especially useful with spherical, cylindrical or planar symmetry; a dielectric increases capacitance.\nEXAMPLE: Increasing plate area increases capacitance; increasing separation decreases it.\nNEET TRAP: Electric field inside an ideal conductor in electrostatic equilibrium is zero; potential is constant throughout it.",
+      "QUICK REVISION: Electrostatics — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A charged comb attracts small paper bits because it creates an electric field and polarises the paper."
+  ],
+  [
+    "Physics",
+    "Current Electricity",
+    [
+      "KEY LINE: I=dq/dt; Ohm’s law V=IR for an ohmic conductor at constant physical conditions.\nEXPLANATION: Current is charge flow per time; resistance relates potential difference to current.\nEXAMPLE: A 2 Ω resistor connected to 6 V carries 3 A.\nNEET TRAP: Ohm’s law is not universal for every device; diode I–V behaviour is non-linear.",
+      "KEY LINE: Rseries=R₁+R₂+…; 1/Rparallel=1/R₁+1/R₂+…\nEXPLANATION: Series carries same current; parallel branches share same voltage.\nEXAMPLE: Household appliances are connected in parallel so each gets supply voltage independently.\nNEET TRAP: Equivalent resistance in parallel is less than the smallest branch resistance.",
+      "KEY LINE: Electrical power P=VI=I²R=V²/R; cell terminal voltage V=E−Ir while discharging.\nEXPLANATION: Internal resistance causes a drop inside the cell when current flows.\nEXAMPLE: A battery’s terminal voltage falls under load.\nNEET TRAP: EMF is not the same as terminal voltage when current flows.",
+      "QUICK REVISION: Current Electricity — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A home circuit uses parallel branches so switching off one appliance does not stop the others."
+  ],
+  [
+    "Physics",
+    "Magnetic Effects of Current and Magnetism",
+    [
+      "KEY LINE: Magnetic force on a moving charge F=q(v×B); magnitude |F|=|q|vBsinθ.\nEXPLANATION: Magnetic force is perpendicular to velocity and magnetic field, so it changes direction of motion, not speed, in a uniform field.\nEXAMPLE: A charged particle entering perpendicular to B follows a circular path.\nNEET TRAP: A charge moving parallel to B experiences zero magnetic force.",
+      "KEY LINE: Force on a straight current-carrying conductor F=BILsinθ; torque on a current loop τ=NIABsinθ.\nEXPLANATION: Current produces magnetic effects; a loop behaves like a magnetic dipole.\nEXAMPLE: A moving-coil galvanometer uses torque on a current loop.\nNEET TRAP: Direction comes from cross product/right-hand rule; reverse current or B and force reverses.",
+      "KEY LINE: A solenoid’s field inside is approximately uniform; magnetic materials are dia-, para- or ferromagnetic.\nEXPLANATION: Diamagnetic substances are weakly repelled, paramagnetic weakly attracted, ferromagnetic strongly attracted.\nEXAMPLE: Bismuth is diamagnetic; aluminium is paramagnetic; iron is ferromagnetic.\nNEET TRAP: Magnetic susceptibility signs differ: diamagnetic negative, para/ferromagnetic positive.",
+      "QUICK REVISION: Magnetic Effects of Current and Magnetism — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "An electromagnet in a scrap-yard crane becomes magnetic when current flows through its coil."
+  ],
+  [
+    "Physics",
+    "Electromagnetic Induction and AC",
+    [
+      "KEY LINE: Faraday law: induced emf = −dΦB/dt; Lenz law gives the opposing direction.\nEXPLANATION: Changing magnetic flux induces emf; the minus sign expresses opposition to the change.\nEXAMPLE: Moving a magnet into a coil induces current; holding it still does not.\nNEET TRAP: Flux can change by changing B, area or angle—not only by moving a magnet.",
+      "KEY LINE: For sinusoidal AC, Irms=I₀/√2 and Vrms=V₀/√2.\nEXPLANATION: RMS value gives the equivalent heating effect of DC.\nEXAMPLE: A 220 V AC rating is an RMS value, not peak voltage.\nNEET TRAP: Peak value = √2 × RMS value for a pure sinusoid.",
+      "KEY LINE: In series LCR, resonance occurs when XL=XC; impedance is minimum and current maximum.\nEXPLANATION: Inductive and capacitive reactances cancel at resonance.\nEXAMPLE: Radio tuning selects a frequency using resonance.\nNEET TRAP: At resonance, power factor is one for an ideal series LCR circuit.",
+      "QUICK REVISION: Electromagnetic Induction and AC — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A transformer changes AC voltage using mutual induction; it does not work with steady DC in the same way."
+  ],
+  [
+    "Physics",
+    "Electromagnetic Waves",
+    [
+      "KEY LINE: Electromagnetic waves are transverse and can travel through vacuum at c≈3×10⁸ m s⁻¹.\nEXPLANATION: Oscillating electric and magnetic fields are perpendicular to each other and to the direction of propagation.\nEXAMPLE: Sunlight reaches Earth through space.\nNEET TRAP: EM waves do not require a material medium.",
+      "KEY LINE: In vacuum c=fλ; the EM spectrum ordered by increasing frequency is radio, microwave, infrared, visible, ultraviolet, X-ray, gamma.\nEXPLANATION: Frequency and photon energy increase along this order; wavelength decreases.\nEXAMPLE: Microwaves heat food; X-rays image bones.\nNEET TRAP: All EM waves have the same speed in vacuum but different frequencies and wavelengths.",
+      "KEY LINE: Energy of a photon E=hf.\nEXPLANATION: Higher-frequency radiation has higher energy per photon.\nEXAMPLE: UV photons carry more energy than visible photons.\nNEET TRAP: Intensity changes the number of photons per area per time, not energy of each photon at fixed frequency.",
+      "QUICK REVISION: Electromagnetic Waves — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A TV remote commonly uses infrared radiation to transmit signals."
+  ],
+  [
+    "Physics",
+    "Optics",
+    [
+      "KEY LINE: Mirror formula 1/f=1/v+1/u; magnification m=−v/u for spherical mirrors (Cartesian sign convention).\nEXPLANATION: Image position depends on object position and focal length; signs encode real/virtual orientation.\nEXAMPLE: A concave mirror can form real or virtual images depending on object location.\nNEET TRAP: Apply one sign convention consistently; do not mix conventions.",
+      "KEY LINE: Snell law n₁sin i=n₂sin r; total internal reflection requires light from denser to rarer medium and i greater than critical angle.\nEXPLANATION: Refraction changes direction due to change in speed; beyond critical angle, light reflects internally.\nEXAMPLE: Optical fibres guide light by total internal reflection.\nNEET TRAP: TIR cannot occur when light travels from rarer to denser medium.",
+      "KEY LINE: Lens formula 1/f=1/v−1/u; power P=1/f (f in metres); YDSE fringe width β=λD/d.\nEXPLANATION: Lens power measures converging/diverging ability; fringe width increases with wavelength and screen distance.\nEXAMPLE: A convex lens has positive power under the usual sign convention.\nNEET TRAP: For lenses in contact, powers add; keep focal length in metres for dioptres.",
+      "QUICK REVISION: Optics — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A magnifying glass uses a convex lens to form an enlarged virtual image when the object is within focal length."
+  ],
+  [
+    "Physics",
+    "Electronic Devices",
+    [
+      "KEY LINE: An n-type semiconductor has electrons as majority carriers; a p-type has holes as majority carriers.\nEXPLANATION: Doping adds donor or acceptor impurities to increase conductivity.\nEXAMPLE: Pentavalent doping of silicon creates n-type material.\nNEET TRAP: Both electrons and holes are present in both types; only the majority carrier differs.",
+      "KEY LINE: A p-n junction conducts strongly in forward bias and weakly in reverse bias (before breakdown).\nEXPLANATION: Forward bias reduces depletion barrier; reverse bias widens it.\nEXAMPLE: A diode can convert AC into pulsating DC using rectification.\nNEET TRAP: Conventional current direction is opposite to electron flow.",
+      "KEY LINE: A Zener diode is used in reverse breakdown for voltage regulation; logic gates process binary inputs.\nEXPLANATION: Zener voltage remains nearly constant over its regulation range; logic outputs follow Boolean rules.\nEXAMPLE: AND gives 1 only when both inputs are 1; OR gives 1 when at least one input is 1.\nNEET TRAP: NAND and NOR are universal gates.",
+      "QUICK REVISION: Electronic Devices — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A diode acts like a one-way electrical valve in a simple rectifier circuit."
+  ],
+  [
+    "Physics",
+    "Experimental Skills",
+    [
+      "KEY LINE: Vernier least count = value of one main-scale division / number of vernier divisions (for a standard direct vernier).\nEXPLANATION: Least count is the smallest measurement the instrument can resolve.\nEXAMPLE: If 10 vernier divisions equal 9 mm, least count is 0.1 mm.\nNEET TRAP: Apply zero correction with its sign; zero error can be positive or negative.",
+      "KEY LINE: Screw-gauge least count = pitch / number of circular-scale divisions.\nEXPLANATION: Pitch is distance moved in one complete rotation.\nEXAMPLE: Pitch 1 mm and 100 divisions gives LC 0.01 mm.\nNEET TRAP: Correct observed reading for zero error; do not confuse pitch with least count.",
+      "KEY LINE: A metre bridge works on Wheatstone bridge balance; at balance, ratio of resistances equals ratio of wire lengths.\nEXPLANATION: At null deflection, galvanometer current is zero and the bridge arms satisfy a ratio.\nEXAMPLE: Unknown wire resistance can be compared with a known resistance.\nNEET TRAP: Note which gap contains known/unknown resistance before writing the length ratio.",
+      "QUICK REVISION: Experimental Skills — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Experimental questions often test instrument principle, least count, graph shape and sources of error."
+  ],
+  [
+    "Chemistry",
+    "Atomic Structure",
+    [
+      "KEY LINE: de Broglie relation λ=h/mv; Heisenberg uncertainty: ΔxΔp≥h/4π.\nEXPLANATION: Matter shows wave nature, and position and momentum cannot both be known with unlimited precision.\nEXAMPLE: Electron diffraction supports matter-wave behaviour.\nNEET TRAP: Uncertainty is fundamental, not merely due to poor instruments.",
+      "KEY LINE: Four quantum numbers describe an electron: n, l, mₗ and mₛ.\nEXPLANATION: n gives shell/size, l subshell/shape, mₗ orbital orientation and mₛ spin.\nEXAMPLE: For a 2p electron, n=2 and l=1.\nNEET TRAP: For a given n, l ranges from 0 to n−1; number of orbitals in a subshell is 2l+1.",
+      "KEY LINE: Aufbau, Pauli and Hund rules govern electronic configuration.\nEXPLANATION: Fill lower energy orbitals first; an orbital holds max two opposite-spin electrons; degenerate orbitals fill singly before pairing.\nEXAMPLE: Nitrogen 1s²2s²2p³ has three unpaired 2p electrons.\nNEET TRAP: Half-filled and fully filled subshell stability explains some configuration exceptions, such as Cr and Cu.",
+      "QUICK REVISION: Atomic Structure — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Think of orbitals as allowed probability regions, not fixed circular tracks."
+  ],
+  [
+    "Chemistry",
+    "Chemical Thermodynamics",
+    [
+      "KEY LINE: First law: ΔU=q+w when w is work done on the system (chemistry sign convention).\nEXPLANATION: Heat supplied and work done on a system change its internal energy.\nEXAMPLE: Compressing a gas does work on it and can increase U.\nNEET TRAP: Physics and chemistry books may use different work sign conventions; state which one you use.",
+      "KEY LINE: At constant pressure, qₚ=ΔH; at constant volume, qᵥ=ΔU.\nEXPLANATION: Enthalpy change is heat exchanged at constant pressure when only pressure-volume work occurs.\nEXAMPLE: Many reactions in open beakers occur approximately at constant atmospheric pressure.\nNEET TRAP: ΔH=ΔU+Δn_gRT for ideal-gas reactions; Δn_g counts gaseous product minus gaseous reactant moles.",
+      "KEY LINE: ΔG=ΔH−TΔS; at constant T,P, ΔG<0 indicates spontaneity.\nEXPLANATION: Gibbs energy combines enthalpy and entropy contributions.\nEXAMPLE: Melting of ice is spontaneous above its melting point under standard pressure.\nNEET TRAP: Spontaneous does not mean fast; kinetics controls rate, thermodynamics controls feasibility.",
+      "QUICK REVISION: Chemical Thermodynamics — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A process can be thermodynamically spontaneous yet slow, like rusting under ordinary conditions."
+  ],
+  [
+    "Chemistry",
+    "Solutions",
+    [
+      "KEY LINE: Molarity M=moles of solute/litre of solution; molality m=moles of solute/kg of solvent.\nEXPLANATION: Molarity changes with temperature because volume changes; molality is temperature independent.\nEXAMPLE: A 1 M solution contains 1 mole solute in 1 litre final solution.\nNEET TRAP: Molarity denominator is solution volume; molality denominator is solvent mass.",
+      "KEY LINE: Raoult law for ideal solution: pᵢ=xᵢpᵢ°.\nEXPLANATION: Partial vapour pressure equals mole fraction times pure-component vapour pressure.\nEXAMPLE: A volatile component with higher mole fraction contributes a larger partial pressure.\nNEET TRAP: Positive deviation means vapour pressure is higher than ideal prediction; negative deviation means lower.",
+      "KEY LINE: Colligative properties depend on number of solute particles: ΔTb=Kb m, ΔTf=Kf m, π=CRT (dilute solution).\nEXPLANATION: Particle count matters more than chemical identity for ideal dilute behaviour.\nEXAMPLE: NaCl can produce a larger freezing-point depression than glucose at equal analytical concentration due to dissociation.\nNEET TRAP: Use van’t Hoff factor i for association/dissociation: observed colligative effect = i × calculated ideal effect.",
+      "QUICK REVISION: Solutions — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Salt spread on icy roads lowers the freezing point of water."
+  ],
+  [
+    "Chemistry",
+    "Equilibrium",
+    [
+      "KEY LINE: At dynamic equilibrium, forward and reverse reaction rates are equal; concentrations remain constant.\nEXPLANATION: Reactions continue microscopically, but there is no net macroscopic change.\nEXAMPLE: In a closed vessel, N₂O₄ ⇌ 2NO₂ reaches a stable equilibrium mixture.\nNEET TRAP: Equal rates do not mean equal concentrations.",
+      "KEY LINE: For aA+bB⇌cC+dD, Kc=[C]^c[D]^d/[A]^a[B]^b; pure solids and liquids are omitted.\nEXPLANATION: Equilibrium constant depends on temperature and reaction stoichiometry.\nEXAMPLE: Reversing a reaction makes K become 1/K.\nNEET TRAP: Catalyst changes rate of reaching equilibrium, not K or equilibrium composition.",
+      "KEY LINE: pH=−log[H⁺]; at 25°C, Kw=[H⁺][OH⁻]=10⁻¹⁴.\nEXPLANATION: pH is logarithmic; one pH unit means a tenfold change in hydrogen-ion concentration.\nEXAMPLE: pH 3 has 10 times more H⁺ than pH 4.\nNEET TRAP: pH 7 is neutral only at 25°C; neutral means [H⁺]=[OH⁻].",
+      "QUICK REVISION: Equilibrium — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A buffer resists large pH changes when small amounts of acid or base are added."
+  ],
+  [
+    "Chemistry",
+    "Electrochemistry",
+    [
+      "KEY LINE: In a galvanic cell, oxidation occurs at anode and reduction at cathode; electrons flow anode to cathode externally.\nEXPLANATION: A spontaneous redox reaction converts chemical energy into electrical energy.\nEXAMPLE: In Daniell cell, Zn is oxidised and Cu²⁺ is reduced.\nNEET TRAP: Anode is negative in a galvanic cell but positive in an electrolytic cell; oxidation always occurs at anode.",
+      "KEY LINE: E°cell=E°cathode−E°anode; ΔG°=−nFE°cell.\nEXPLANATION: Positive E°cell corresponds to negative ΔG° and spontaneous cell reaction under standard conditions.\nEXAMPLE: A cell with positive standard emf can deliver electrical energy spontaneously.\nNEET TRAP: Use reduction potentials in the formula; do not reverse signs twice.",
+      "KEY LINE: Nernst equation at 298 K: E=E°−(0.0591/n)log Q.\nEXPLANATION: Cell potential changes with reaction quotient as concentrations change.\nEXAMPLE: As a cell discharges, its emf generally changes from the initial value.\nNEET TRAP: At equilibrium Ecell=0 and Q=K.",
+      "QUICK REVISION: Electrochemistry — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A battery is a galvanic cell system that converts chemical energy into electrical energy."
+  ],
+  [
+    "Chemistry",
+    "Chemical Kinetics",
+    [
+      "KEY LINE: Rate law is determined experimentally; rate=k[A]^m[B]^n and overall order=m+n.\nEXPLANATION: Exponents in rate law are reaction orders and need not equal stoichiometric coefficients except for an elementary step.\nEXAMPLE: If rate doubles when [A] doubles, order with respect to A is one (other conditions fixed).\nNEET TRAP: Molecularity applies to an elementary step and is a positive integer; order can be zero or fractional.",
+      "KEY LINE: First-order integrated law: k=(2.303/t)log(a/(a−x)); t½=0.693/k.\nEXPLANATION: First-order half-life is independent of initial concentration.\nEXAMPLE: Radioactive decay follows first-order kinetics.\nNEET TRAP: First-order k has unit time⁻¹; zero-order k has concentration/time.",
+      "KEY LINE: Arrhenius equation k=Ae^(−Ea/RT).\nEXPLANATION: Higher temperature increases the fraction of molecules with energy at least activation energy.\nEXAMPLE: Food spoils faster at warmer temperatures because many chemical/biochemical reactions speed up.\nNEET TRAP: A catalyst lowers activation energy for an alternate pathway but does not change ΔG or equilibrium constant.",
+      "QUICK REVISION: Chemical Kinetics — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A catalyst speeds a reaction by providing a lower-activation-energy pathway."
+  ],
+  [
+    "Chemistry",
+    "p-Block Elements",
+    [
+      "KEY LINE: p-block elements have their differentiating electron entering a p-subshell; groups 13–18 belong here.\nEXPLANATION: General valence-shell configuration is ns²np¹ to ns²np⁶ (helium is an exception in group 18).\nEXAMPLE: Group 17 halogens have ns²np⁵ configuration.\nNEET TRAP: First element of a group often behaves differently due to small size, high electronegativity and absence of d orbitals.",
+      "KEY LINE: Inert pair effect is the tendency of ns² electrons to remain non-bonding in heavier p-block elements.\nEXPLANATION: Lower oxidation states become more stable down certain groups.\nEXAMPLE: Tl(I) is more stable than Tl(III); Pb(II) is more stable than Pb(IV).\nNEET TRAP: Inert pair effect generally becomes stronger down a group.",
+      "KEY LINE: Oxidation states and acidic/basic character of oxides vary across and down p-block groups.\nEXPLANATION: Non-metallic character generally increases across a period; metallic character increases down a group.\nEXAMPLE: Period-3 oxides change from basic Na₂O/MgO to amphoteric Al₂O₃ to acidic non-metal oxides.\nNEET TRAP: Learn group-wise anomalies and important compounds from NCERT tables and reactions.",
+      "QUICK REVISION: p-Block Elements — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "The p-block contains metals, metalloids and non-metals, so its chemical behaviour is diverse."
+  ],
+  [
+    "Chemistry",
+    "d- and f-Block Elements",
+    [
+      "KEY LINE: Transition elements have partially filled d-subshells in atoms or common ions.\nEXPLANATION: Variable oxidation states arise because ns and (n−1)d electrons have comparable energies.\nEXAMPLE: Fe commonly shows +2 and +3 oxidation states.\nNEET TRAP: Zn, Cd and Hg are generally not transition elements because their atoms and common ions have d¹⁰ configuration.",
+      "KEY LINE: Many transition-metal ions are coloured and paramagnetic due to d-electron transitions/unpaired electrons.\nEXPLANATION: Partially filled d orbitals allow d-d transitions and unpaired spins.\nEXAMPLE: Cu²⁺ solutions are commonly blue.\nNEET TRAP: d⁰ and d¹⁰ ions are usually colourless from d-d transitions, though charge-transfer colour can occur.",
+      "KEY LINE: Lanthanoid contraction is the gradual decrease in size across lanthanoids due to poor shielding by 4f electrons.\nEXPLANATION: Increasing nuclear charge is not fully screened, pulling electrons closer.\nEXAMPLE: Zr and Hf have very similar radii and properties.\nNEET TRAP: Distinguish lanthanoid contraction from actinoid trends; actinoids show more variable oxidation states.",
+      "QUICK REVISION: d- and f-Block Elements — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Transition metals often act as catalysts because they can change oxidation state and form intermediate complexes."
+  ],
+  [
+    "Chemistry",
+    "Coordination Compounds",
+    [
+      "KEY LINE: Coordination number is the number of donor atoms directly bonded to the central metal ion.\nEXPLANATION: A ligand donates one or more lone pairs to the metal; denticity counts donor atoms from one ligand.\nEXAMPLE: [Co(NH₃)₆]³⁺ has coordination number 6.\nNEET TRAP: Coordination number is not necessarily the number of ligand molecules; bidentate ligands count as two donor atoms.",
+      "KEY LINE: Ligands may be monodentate, bidentate or polydentate; chelation forms ring structures.\nEXPLANATION: Multidentate ligands attach through multiple donor atoms and often form stable complexes.\nEXAMPLE: Ethylenediamine is bidentate; EDTA is hexadentate.\nNEET TRAP: Distinguish ligand charge from denticity when writing names and oxidation states.",
+      "KEY LINE: Coordination compounds can show ionisation, linkage, coordination, geometrical and optical isomerism.\nEXPLANATION: Same composition can have different connectivity or spatial arrangement.\nEXAMPLE: cis- and trans-[Pt(NH₃)₂Cl₂] are geometrical isomers.\nNEET TRAP: Apply IUPAC naming order and oxidation-state calculation carefully; anionic complex metal names end in -ate.",
+      "QUICK REVISION: Coordination Compounds — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Haemoglobin and chlorophyll are biological examples of metal-containing coordination systems."
+  ],
+  [
+    "Chemistry",
+    "Purification and Characterisation of Organic Compounds",
+    [
+      "KEY LINE: Crystallisation purifies solids based on differences in solubility with temperature.\nEXPLANATION: The desired compound dissolves in hot solvent and crystallises on cooling while many impurities remain dissolved.\nEXAMPLE: Recrystallisation can purify an impure solid sample.\nNEET TRAP: Choose a solvent in which compound is soluble hot but sparingly soluble cold and does not react with it.",
+      "KEY LINE: Distillation separates liquids using differences in boiling points; chromatography separates by differential distribution between phases.\nEXPLANATION: Simple/fractional distillation is chosen based on boiling-point difference; chromatography depends on stationary/mobile phase interactions.\nEXAMPLE: Fractional distillation separates miscible liquids with close boiling points.\nNEET TRAP: Do not confuse sublimation (solid directly to vapour) with evaporation of a liquid.",
+      "KEY LINE: Lassaigne’s test converts covalently bonded extra elements into ionic sodium salts for detection.\nEXPLANATION: Fusion with sodium makes elements easier to detect by ordinary ionic tests.\nEXAMPLE: Nitrogen may be detected through formation of Prussian blue complex.\nNEET TRAP: Contamination and incomplete fusion can cause false or weak test results.",
+      "QUICK REVISION: Purification and Characterisation of Organic Compounds — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "A separation method is selected according to physical properties such as solubility, volatility or adsorption."
+  ],
+  [
+    "Chemistry",
+    "Some Basic Principles of Organic Chemistry",
+    [
+      "KEY LINE: Carbon is tetravalent and forms covalent bonds; organic compounds are classified by carbon skeleton and functional group.\nEXPLANATION: Functional group largely controls characteristic reactions of a compound.\nEXAMPLE: Ethanol has –OH; ethanoic acid has –COOH.\nNEET TRAP: Same molecular formula can represent structural isomers with different connectivity.",
+      "KEY LINE: Homolytic cleavage forms free radicals; heterolytic cleavage forms ions.\nEXPLANATION: In homolysis each atom takes one bonding electron; in heterolysis one atom takes both.\nEXAMPLE: Cl₂ under light can form two chlorine radicals.\nNEET TRAP: Electrophiles accept an electron pair; nucleophiles donate an electron pair.",
+      "KEY LINE: Inductive effect travels through sigma bonds; resonance delocalises electrons through conjugated p orbitals.\nEXPLANATION: Electron-withdrawing/donating effects influence stability, acidity and reactivity.\nEXAMPLE: Resonance stabilises the carboxylate ion, making carboxylic acids acidic.\nNEET TRAP: Resonance structures are not separate rapidly interconverting molecules; the real structure is a resonance hybrid.",
+      "QUICK REVISION: Some Basic Principles of Organic Chemistry — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Organic reaction mechanisms become easier when you identify electron-rich nucleophiles and electron-poor electrophiles."
+  ],
+  [
+    "Chemistry",
+    "Hydrocarbons",
+    [
+      "KEY LINE: Alkanes are saturated; alkenes contain C=C; alkynes contain C≡C; aromatic compounds have conjugated cyclic π systems.\nEXPLANATION: Bond type controls typical reaction patterns: substitution in alkanes, addition in alkenes/alkynes, electrophilic substitution in benzene.\nEXAMPLE: Ethene adds bromine and decolourises bromine solution.\nNEET TRAP: Benzene generally prefers substitution to preserve aromatic stability.",
+      "KEY LINE: Markovnikov addition places H on the carbon already bearing more H atoms in an unsymmetrical alkene (usual ionic addition).\nEXPLANATION: The pathway forms the more stable carbocation intermediate.\nEXAMPLE: HBr addition to propene normally gives 2-bromopropane.\nNEET TRAP: Peroxide effect is characteristic of HBr, not generally HCl or HI.",
+      "KEY LINE: Benzene undergoes electrophilic aromatic substitution; nitration uses nitrating mixture.\nEXPLANATION: The aromatic ring temporarily loses aromaticity during attack but regains it after loss of H⁺.\nEXAMPLE: Benzene gives nitrobenzene on nitration.\nNEET TRAP: Activating groups usually direct ortho/para; strong deactivators usually direct meta (halogens are deactivating but o/p-directing).",
+      "QUICK REVISION: Hydrocarbons — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Unsaturated hydrocarbons decolourise bromine water by addition across multiple bonds."
+  ],
+  [
+    "Chemistry",
+    "Organic Compounds Containing Halogens",
+    [
+      "KEY LINE: C–X bond is polar; carbon is electrophilic and can undergo nucleophilic substitution.\nEXPLANATION: Halogen withdraws electron density; leaving-group ability generally follows I⁻ > Br⁻ > Cl⁻ > F⁻ in common substitution contexts.\nEXAMPLE: Bromoethane reacts with aqueous OH⁻ to form ethanol.\nNEET TRAP: Aryl halides are less reactive towards ordinary SN1/SN2 due to resonance and partial double-bond character of C–X.",
+      "KEY LINE: SN1 rate depends on substrate concentration; SN2 rate depends on substrate and nucleophile concentrations.\nEXPLANATION: SN1 proceeds through carbocation; SN2 is a one-step backside attack.\nEXAMPLE: Tertiary alkyl halides favour SN1 in polar protic conditions; primary often favour SN2.\nNEET TRAP: SN2 gives inversion of configuration at a chiral centre; SN1 often gives racemisation tendency.",
+      "KEY LINE: Some halogen compounds have environmental impacts; DDT and many freons are persistent pollutants.\nEXPLANATION: Stability and bioaccumulation can allow these compounds to persist in ecosystems.\nEXAMPLE: DDT can biomagnify through food chains.\nNEET TRAP: Learn uses and environmental concerns separately; do not confuse chloroform, iodoform, DDT and CFCs.",
+      "QUICK REVISION: Organic Compounds Containing Halogens — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Leaving-group ability and substrate structure help predict substitution pathways."
+  ],
+  [
+    "Chemistry",
+    "Organic Compounds Containing Oxygen",
+    [
+      "KEY LINE: Alcohols contain R–OH, phenols have –OH directly on an aromatic ring, and ethers contain R–O–R′.\nEXPLANATION: Their structures lead to different acidity and reaction behaviour.\nEXAMPLE: Phenol is more acidic than ethanol because phenoxide ion is resonance stabilised.\nNEET TRAP: Do not classify phenol as an ordinary alcohol.",
+      "KEY LINE: Aldehydes and ketones contain carbonyl group; aldehydes are generally more reactive towards nucleophilic addition than ketones.\nEXPLANATION: Aldehydes have less steric hindrance and less electron donation from alkyl groups.\nEXAMPLE: Tollens’ reagent gives silver mirror with many aldehydes but not ordinary ketones.\nNEET TRAP: Distinguish aldehyde tests from general carbonyl tests such as 2,4-DNP.",
+      "KEY LINE: Carboxylic acids are acidic because the carboxylate conjugate base is resonance stabilised.\nEXPLANATION: Electron-withdrawing groups increase acidity by stabilising negative charge.\nEXAMPLE: Chloroacetic acid is stronger than acetic acid.\nNEET TRAP: Compare substituent effects and distance; inductive effect decreases with distance.",
+      "QUICK REVISION: Organic Compounds Containing Oxygen — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Functional groups are the reaction-centres of organic molecules; identify them before predicting products."
+  ],
+  [
+    "Chemistry",
+    "Organic Compounds Containing Nitrogen",
+    [
+      "KEY LINE: Amines are derivatives of ammonia in which one or more H atoms are replaced by alkyl/aryl groups.\nEXPLANATION: Nitrogen lone pair makes amines basic and nucleophilic.\nEXAMPLE: Methylamine accepts a proton to form methylammonium ion.\nNEET TRAP: Basicity order depends on solvent and whether amines are in gas or aqueous phase; do not apply one universal order blindly.",
+      "KEY LINE: Primary, secondary and tertiary amines contain one, two and three carbon groups attached to nitrogen respectively.\nEXPLANATION: Classification depends on substitution at nitrogen, not the carbon attached to it.\nEXAMPLE: (CH₃)₂NH is a secondary amine.\nNEET TRAP: Aniline is a primary aromatic amine; its lone pair is delocalised into the ring, reducing basicity.",
+      "KEY LINE: Aromatic primary amines form diazonium salts with nitrous acid at low temperature.\nEXPLANATION: Diazonium salts are versatile intermediates for replacing the diazonium group with other substituents.\nEXAMPLE: Benzenediazonium chloride can be used to prepare chlorobenzene or azo dyes under suitable conditions.\nNEET TRAP: Temperature control is important; aryl diazonium salts are commonly prepared around 273–278 K.",
+      "QUICK REVISION: Organic Compounds Containing Nitrogen — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Aniline is less basic than many aliphatic amines because its nitrogen lone pair is partly delocalised into the benzene ring."
+  ],
+  [
+    "Chemistry",
+    "Biomolecules (Chemistry)",
+    [
+      "KEY LINE: Carbohydrates include monosaccharides, oligosaccharides and polysaccharides.\nEXPLANATION: Monosaccharides cannot be hydrolysed into simpler carbohydrate units; oligosaccharides yield a few units.\nEXAMPLE: Glucose and fructose are monosaccharides; sucrose is a disaccharide.\nNEET TRAP: Sucrose is non-reducing; maltose and lactose are reducing sugars.",
+      "KEY LINE: Amino acids join through peptide bonds to form polypeptides and proteins.\nEXPLANATION: Protein structure is described at primary, secondary, tertiary and quaternary levels.\nEXAMPLE: Denaturation of egg protein on heating changes its higher-order structure.\nNEET TRAP: Denaturation usually does not break primary peptide sequence under ordinary conditions.",
+      "KEY LINE: DNA contains deoxyribose and thymine; RNA contains ribose and uracil.\nEXPLANATION: Nucleic acids store, transmit or help express genetic information.\nEXAMPLE: mRNA carries a coding message from DNA to ribosomes.\nNEET TRAP: Vitamins are classified as fat-soluble (A, D, E, K) and water-soluble (B group, C).",
+      "QUICK REVISION: Biomolecules (Chemistry) — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Biomolecules connect chemistry to life: sugars supply energy, proteins perform functions, and nucleic acids carry information."
+  ],
+  [
+    "Chemistry",
+    "Principles Related to Practical Chemistry",
+    [
+      "KEY LINE: Functional-group tests use characteristic chemical reactions to identify alcohol/phenol, carbonyl, carboxyl and amino groups.\nEXPLANATION: A positive test is evidence, but confirmatory tests and controls matter.\nEXAMPLE: 2,4-DNP gives a precipitate with aldehydes and ketones.\nNEET TRAP: 2,4-DNP does not distinguish aldehyde from ketone; Tollens’/Fehling’s tests can help.",
+      "KEY LINE: Acid-base titration uses a suitable indicator whose transition range overlaps the equivalence-region pH change.\nEXPLANATION: Indicator colour change signals the end point, which should be close to equivalence point.\nEXAMPLE: Phenolphthalein is commonly used for strong acid–strong base titration depending on setup.\nNEET TRAP: End point and equivalence point are related but not exactly the same concept.",
+      "KEY LINE: Salt analysis identifies cations and anions through selective precipitation, complex formation and gas evolution.\nEXPLANATION: Reagent order and solubility rules help separate ions systematically.\nEXAMPLE: AgNO₃ gives characteristic precipitates with halide ions after suitable acidification.\nNEET TRAP: Record precipitate colour and solubility in excess reagent; many ions give similar initial observations.",
+      "QUICK REVISION: Principles Related to Practical Chemistry — revise the key definitions, core relationships/formulae, standard example and the NEET trap above."
+    ],
+    "Practical chemistry questions often ask reagent, observation, inference and balanced reaction together."
+  ],
+  [
+    "Biology",
+    "Animal Kingdom",
+    [
+      "KEY LINE: Animal classification uses level of organisation, symmetry, germ layers, coelom, segmentation and notochord.\nEXPLANATION: These body-plan features help distinguish major phyla.\nEXAMPLE: Porifera show cellular level; Cnidaria show tissue level; Platyhelminthes show organ level.\nNEET TRAP: Diploblastic animals have ectoderm and endoderm; triploblastic animals also have mesoderm.",
+      "KEY LINE: A true coelom is a body cavity completely lined by mesoderm; pseudocoelom is not completely lined.\nEXPLANATION: Coelom provides space for organ development and movement.\nEXAMPLE: Annelids are coelomate; Aschelminthes/Nematoda are pseudocoelomate in traditional NCERT grouping.\nNEET TRAP: Acoelomates lack a body cavity between body wall and gut.",
+      "KEY LINE: Chordates possess notochord, dorsal hollow nerve cord, pharyngeal gill slits and post-anal tail at some stage.\nEXPLANATION: These are defining chordate characters, though they may be modified or temporary.\nEXAMPLE: Humans show these features during embryonic development.\nNEET TRAP: Hemichordata are treated separately from chordates in NCERT classification.",
+      "QUICK REVISION: Animal Kingdom — revise the key definitions, core relationships/formulae, standard example and the NEET trap above.",
+      "DETAILED HINGLISH ANALYSIS:\nAnimal classification mein body-plan characters ko sequence mein analyse karo: organisation level, symmetry, germ layers, coelom, segmentation aur notochord. Diploblastic animals mein two germ layers; triploblastic mein three. Acoelomate mein body cavity absent, pseudocoelomate mein cavity mesoderm se fully lined nahi, true coelom mein cavity mesoderm se lined hoti hai. Notochord chordate identification ka key character hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nPlanaria acoelomate, Ascaris pseudocoelomate aur earthworm coelomate example hai. Starfish adult radial symmetry dikhata hai, lekin larva bilateral hota hai—life stage ko question mein carefully read karo.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "Use a comparison table for phyla: symmetry, germ layers, coelom, segmentation and examples."
+  ],
+  [
+    "Biology",
+    "Structural Organisation in Animals and Plants",
+    [
+      "KEY LINE: Meristematic tissues divide actively; permanent tissues are differentiated and usually lose the capacity to divide.\nEXPLANATION: Apical meristems increase length; lateral meristems increase girth.\nEXAMPLE: Vascular cambium contributes to secondary growth.\nNEET TRAP: Xylem and phloem are complex permanent tissues, not meristems.",
+      "KEY LINE: Root, stem and leaf modifications are adaptations for functions such as storage, support, climbing and protection.\nEXPLANATION: Same basic organ can take a modified form while retaining its origin.\nEXAMPLE: Potato is a stem tuber; sweet potato is a tuberous root.\nNEET TRAP: Potato “eyes” are buds, confirming stem nature.",
+      "KEY LINE: Plant families are identified using floral characters such as symmetry, ovary position, aestivation, placentation and fruit.\nEXPLANATION: Floral formula and diagram summarise key family features.\nEXAMPLE: Fabaceae typically has papilionaceous corolla and diadelphous stamens.\nNEET TRAP: Learn the NCERT family examples and diagnostic characters together.",
+      "QUICK REVISION: Structural Organisation in Animals and Plants — revise the key definitions, core relationships/formulae, standard example and the NEET trap above.",
+      "DETAILED HINGLISH ANALYSIS:\nPlant tissues ko meristematic aur permanent mein divide karte hain. Apical meristem length, lateral meristem girth aur intercalary meristem internode/leaf-base regions mein growth support karta hai. Animal tissues epithelial (covering), connective (support/transport), muscular (movement) aur nervous (coordination) hote hain. Tissue ka structure uske function ke saath linked hota hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nIntestinal epithelium absorption ke liye thin lining aur specialised surface provide karta hai; blood connective tissue hai kyunki cells plasma matrix mein suspended hote hain. Plant stem tip par apical meristem primary length increase karata hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "A potato tuber is a modified stem because it bears nodes, internodes and buds."
+  ],
+  [
+    "Biology",
+    "Cell Structure and Function",
+    [
+      "KEY LINE: Cell is the basic structural and functional unit of life; prokaryotes lack a membrane-bound nucleus.\nEXPLANATION: Eukaryotic DNA is enclosed in a nucleus; prokaryotic nucleoid is not membrane-bound.\nEXAMPLE: Bacteria are prokaryotic; plant and animal cells are eukaryotic.\nNEET TRAP: Prokaryotes still have ribosomes and plasma membrane.",
+      "KEY LINE: Mitochondria and plastids are semi-autonomous organelles with their own DNA and ribosomes.\nEXPLANATION: They can synthesise some of their proteins but depend on nuclear genes for many others.\nEXAMPLE: Chloroplasts carry out photosynthesis; mitochondria carry out aerobic respiration.\nNEET TRAP: Lysosomes are single-membrane digestive organelles; ribosomes are non-membranous.",
+      "KEY LINE: Mitosis produces two genetically similar daughter cells; meiosis reduces chromosome number and creates variation.\nEXPLANATION: Mitosis supports growth/repair; meiosis forms haploid cells in sexual life cycles.\nEXAMPLE: Skin-cell division is mitotic; gamete formation involves meiosis.\nNEET TRAP: DNA replication occurs in S phase before both mitosis and meiosis I, not between meiosis I and II.",
+      "QUICK REVISION: Cell Structure and Function — revise the key definitions, core relationships/formulae, standard example and the NEET trap above.",
+      "DETAILED HINGLISH ANALYSIS:\nCell membrane selectively permeable boundary hai; nucleus eukaryotes mein genetic material store karta hai. Mitochondria ATP production se, ribosomes protein synthesis se, ER synthesis/transport se, Golgi modification/packaging se aur lysosomes intracellular digestion se associated hain. Prokaryotes mein membrane-bound nucleus aur organelles absent, lekin ribosomes present hote hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nSecretory protein ka route: ribosome on rough ER → ER transport → Golgi modification/packing → vesicle → plasma membrane. Is pathway ko sequence-based questions mein use karo; mitochondria ko protein packaging organelle mat samajhna.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "Cell organelles are like specialised departments: nucleus stores instructions, ribosomes build proteins, mitochondria release usable energy."
+  ],
+  [
+    "Biology",
+    "Plant Physiology",
+    [
+      "KEY LINE: Light reactions occur in thylakoid membranes; Calvin cycle occurs in chloroplast stroma.\nEXPLANATION: Light reactions generate ATP and NADPH; Calvin cycle uses them to fix CO₂.\nEXAMPLE: Oxygen released in photosynthesis comes from splitting water during photolysis.\nNEET TRAP: The oxygen evolved is derived from H₂O, not CO₂.",
+      "KEY LINE: C₄ plants initially fix CO₂ into a four-carbon compound using PEP carboxylase.\nEXPLANATION: Spatial separation reduces photorespiration: mesophyll cells fix CO₂ and bundle-sheath cells run Calvin cycle.\nEXAMPLE: Maize and sugarcane are C₄ plants.\nNEET TRAP: C₄ pathway is an adaptation to reduce photorespiration, especially under hot/high-light conditions.",
+      "KEY LINE: Glycolysis occurs in cytoplasm; Krebs cycle in mitochondrial matrix; ETS on inner mitochondrial membrane.\nEXPLANATION: Glucose breakdown transfers energy to ATP and reduced coenzymes.\nEXAMPLE: Fermentation regenerates NAD⁺ when oxygen-dependent respiration is unavailable.\nNEET TRAP: Plants respire day and night; photosynthesis requires light.",
+      "QUICK REVISION: Plant Physiology — revise the key definitions, core relationships/formulae, standard example and the NEET trap above.",
+      "DETAILED HINGLISH ANALYSIS:\nPlant physiology ko water relations, mineral nutrition, transport, photosynthesis, respiration aur growth ke connected processes ki tarah padho. Water potential gradient water movement ki direction batata hai; xylem mainly water/mineral transport karta hai, phloem source se sink tak organic solutes move karta hai. Photosynthesis light energy ko chemical energy mein convert karta hai, jabki respiration organic molecules se usable energy release karta hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nRoot hair soil solution se water absorb karta hai; transpiration pull xylem mein upward movement support karta hai. Mature leaf source aur growing root sink ho sakta hai, isliye sucrose phloem se leaf se root tak move kar sakta hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "Photosynthesis stores light energy in organic molecules; respiration releases energy from those molecules."
+  ],
+  [
+    "Biology",
+    "Human Physiology",
+    [
+      "KEY LINE: Alveoli provide a large, thin, moist surface for gas exchange; O₂ diffuses into blood and CO₂ into alveoli.\nEXPLANATION: Diffusion follows partial-pressure gradients.\nEXAMPLE: Haemoglobin transports most oxygen in blood.\nNEET TRAP: Most CO₂ is transported as bicarbonate ions, not simply dissolved in plasma.",
+      "KEY LINE: Human heart shows double circulation: pulmonary and systemic circuits.\nEXPLANATION: Blood passes through the heart twice in one complete circuit, helping keep oxygenated and deoxygenated blood separate.\nEXAMPLE: Right ventricle sends blood to lungs; left ventricle sends it to body.\nNEET TRAP: Arteries carry blood away from heart; veins carry blood towards heart—oxygen content does not define artery/vein.",
+      "KEY LINE: Nephron forms urine by glomerular filtration, selective reabsorption and tubular secretion.\nEXPLANATION: Useful substances return to blood while wastes and excess ions/water are removed.\nEXAMPLE: ADH increases water reabsorption in collecting ducts.\nNEET TRAP: Filtration occurs at glomerulus; most selective reabsorption occurs along renal tubules.",
+      "QUICK REVISION: Human Physiology — revise the key definitions, core relationships/formulae, standard example and the NEET trap above.",
+      "DETAILED HINGLISH ANALYSIS:\nHuman physiology ko organ-system integration ke roop mein samjho. Digestion food ko absorbable molecules mein todta hai; respiration gases exchange karta hai; circulation materials transport karta hai; kidneys internal fluid composition regulate karti hain; nervous aur endocrine systems coordination karte hain. Homeostasis ka matlab internal conditions ko functional range mein maintain karna hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nExercise ke dauran muscles ko zyada oxygen aur glucose chahiye: breathing rate aur cardiac output badhte hain. Cells mein nutrients se energy release hoti hai, CO₂ blood ke through lungs tak aata hai aur exhale hota hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "Human physiology questions often test pathways, locations, direction of flow and hormone effects."
+  ],
+  [
+    "Biology",
+    "Reproduction",
+    [
+      "KEY LINE: Double fertilisation in angiosperms includes syngamy and triple fusion.\nEXPLANATION: One male gamete fuses with egg to form zygote; the other fuses with polar nuclei/secondary nucleus to form primary endosperm nucleus.\nEXAMPLE: Endosperm nourishes the developing embryo.\nNEET TRAP: Syngamy gives diploid zygote; triple fusion usually gives triploid primary endosperm nucleus.",
+      "KEY LINE: Human spermatogenesis occurs in seminiferous tubules; oogenesis begins before birth and proceeds in stages.\nEXPLANATION: Meiosis produces haploid gametes; hormonal regulation coordinates maturation.\nEXAMPLE: In a typical 28-day cycle, ovulation occurs around mid-cycle, though timing varies.\nNEET TRAP: Primary oocyte is arrested in prophase I; secondary oocyte is arrested in metaphase II until fertilisation.",
+      "KEY LINE: Reproductive health includes contraception, prevention of STIs and informed healthcare.\nEXPLANATION: Methods differ in mechanism and effectiveness; barrier methods can reduce STI transmission risk.\nEXAMPLE: Condoms act as barrier contraception and reduce risk of many sexually transmitted infections.\nNEET TRAP: Contraception methods do not all protect against STIs; distinguish pregnancy prevention from infection prevention.",
+      "QUICK REVISION: Reproduction — revise the key definitions, core relationships/formulae, standard example and the NEET trap above.",
+      "DETAILED HINGLISH ANALYSIS:\nReproduction continuity of species maintain karta hai. Asexual reproduction mein one parent aur no gamete fusion; sexual reproduction mein gamete formation, fusion aur genetic variation hoti hai. Angiosperms mein pollen tube male gametes deliver karti hai; double fertilisation mein syngamy zygote aur triple fusion primary endosperm nucleus banata hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nFlower mein pollen stigma par land karta hai, pollen tube style se ovule tak grow karti hai. Ek male gamete egg se fuse hota hai; doosra polar nuclei/secondary nucleus se fuse hota hai. Dono events ko double fertilisation ke naam se yaad rakho.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "Flowering plants and humans both use specialised gametes, fertilisation and embryo development, but their life cycles differ."
+  ],
+  [
+    "Biology",
+    "Genetics and Evolution",
+    [
+      "KEY LINE: Mendel’s law of segregation states that allele pairs separate during gamete formation.\nEXPLANATION: Each gamete receives one allele of a gene; fertilisation restores the pair.\nEXAMPLE: Aa × Aa gives genotype ratio 1 AA : 2 Aa : 1 aa under complete dominance.\nNEET TRAP: Phenotypic 3:1 ratio applies to a monohybrid cross with complete dominance and suitable assumptions.",
+      "KEY LINE: DNA replication is semiconservative; each daughter DNA molecule contains one parental and one newly synthesised strand.\nEXPLANATION: Complementary base pairing guides copying.\nEXAMPLE: Meselson–Stahl experiment supported semiconservative replication.\nNEET TRAP: DNA polymerase synthesises new DNA in 5′→3′ direction.",
+      "KEY LINE: Hardy–Weinberg equilibrium: p²+2pq+q²=1 for two alleles.\nEXPLANATION: Allele frequencies remain constant in an ideal large, randomly mating population without evolutionary forces.\nEXAMPLE: Mutation, migration, genetic drift, recombination and natural selection can alter frequencies.\nNEET TRAP: p+q=1; p² and q² are homozygote frequencies, 2pq heterozygote frequency.",
+      "QUICK REVISION: Genetics and Evolution — revise the key definitions, core relationships/formulae, standard example and the NEET trap above.",
+      "DETAILED HINGLISH ANALYSIS:\nInheritance ko alleles, chromosomes aur meiosis ke through samjho. Segregation mein allele pair gamete formation ke waqt separate hota hai; independent assortment unlinked genes ke allele pairs ke independent distribution ko describe karta hai. Evolution population-level heritable change across generations hai; natural selection existing variation par act karta hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nTt plant ke gametes T aur t bante hain, dono equal probability se—ye segregation hai. Agar do genes unlinked hon, dihybrid cross mein combinations independently distribute ho sakte hain; linkage ho toh expected ratios change ho sakte hain.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "A Punnett square is a probability tool: list possible gametes and combine alleles systematically."
+  ],
+  [
+    "Biology",
+    "Biology and Human Welfare",
+    [
+      "KEY LINE: Innate immunity is non-specific; acquired immunity is specific and can develop memory.\nEXPLANATION: Barriers and phagocytes act early; B and T lymphocytes provide specific responses.\nEXAMPLE: Vaccination exposes the immune system to an antigen safely to develop immune memory.\nNEET TRAP: Antibodies are produced by plasma cells derived from B lymphocytes; cell-mediated immunity involves T cells.",
+      "KEY LINE: Antibiotics act against bacteria, not viruses.\nEXPLANATION: Antibiotics target bacterial structures or processes that viruses do not possess independently.\nEXAMPLE: Antibiotics do not treat the common cold caused by viruses.\nNEET TRAP: Do not confuse pathogen type, disease name and transmission route.",
+      "KEY LINE: Microbes are used in food processing, industrial production, sewage treatment, biogas and biological control.\nEXPLANATION: Microbial metabolism can produce useful products or break down wastes.\nEXAMPLE: Lactobacillus converts milk into curd; methanogens help produce biogas.\nNEET TRAP: Match organism, product and application precisely from NCERT.",
+      "QUICK REVISION: Biology and Human Welfare — revise the key definitions, core relationships/formulae, standard example and the NEET trap above.",
+      "DETAILED HINGLISH ANALYSIS:\nHealth aur disease ko host, pathogen aur environment ke interaction se samjho. Innate immunity rapid, non-specific defence hai; acquired immunity antigen-specific hoti hai aur memory develop kar sakti hai. Vaccination immune system ko antigen exposure dekar future response prepare kar sakti hai. Microbes food, industry, sewage treatment aur biocontrol mein useful bhi hote hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nVaccine ke baad memory cells develop ho sakte hain; later same pathogen encounter par response faster/stronger ho sakta hai. Antibiotics bacteria ke against kaam karte hain, viruses ke against directly effective nahi hote.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "Microbes can be pathogens, but many are useful in food, medicine, agriculture and waste treatment."
+  ],
+  [
+    "Biology",
+    "Biotechnology and Its Applications",
+    [
+      "KEY LINE: Recombinant DNA technology joins DNA fragments from different sources using enzymes and vectors.\nEXPLANATION: Restriction endonucleases cut DNA at specific sequences; ligase joins DNA fragments.\nEXAMPLE: A plasmid can carry a gene into a bacterial host.\nNEET TRAP: Restriction enzymes cut; DNA ligase seals phosphodiester backbone gaps.",
+      "KEY LINE: PCR amplifies a selected DNA segment through denaturation, primer annealing and extension.\nEXPLANATION: Repeated temperature cycles and thermostable DNA polymerase generate many copies.\nEXAMPLE: Taq polymerase is used in standard PCR.\nNEET TRAP: Primers define the region to be amplified; PCR needs template, primers, nucleotides and polymerase.",
+      "KEY LINE: Bt crops express insecticidal Cry proteins derived from Bacillus thuringiensis.\nEXPLANATION: In susceptible insect gut, protoxin is activated and damages epithelial cells.\nEXAMPLE: Bt cotton targets certain insect pests.\nNEET TRAP: Different cry genes target different insect groups; do not assume one toxin works against all insects.",
+      "QUICK REVISION: Biotechnology and Its Applications — revise the key definitions, core relationships/formulae, standard example and the NEET trap above.",
+      "DETAILED HINGLISH ANALYSIS:\nBiotechnology mein desired DNA ko isolate, cut, join aur host mein introduce kiya jata hai. Restriction enzymes specific recognition sequences par DNA cut karte hain; ligase fragments join karta hai; vector DNA ko host cell tak le jaata hai. Applications medicine, agriculture, diagnostics aur industry mein hain. Safety, specificity aur ethical oversight bhi important hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nInsulin production mein human insulin gene ko suitable vector ke through host cells mein introduce karke protein produce karaya ja sakta hai. Recombinant product ko purify aur quality-check karna zaroori hota hai; vector sirf “carrier” role nahi, replication/selection features bhi provide karta hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "Biotechnology uses molecular tools to produce medicines, improve crops and study genes."
+  ],
+  [
+    "Biology",
+    "Ecology and Environment",
+    [
+      "KEY LINE: Population interactions include mutualism (+/+), competition (−/−), predation (+/−), parasitism (+/−) and commensalism (+/0).\nEXPLANATION: Signs describe effect on each interacting species’ fitness.\nEXAMPLE: Lichen is mutualism; tiger-deer is predation.\nNEET TRAP: Predation and parasitism both have +/− signs but differ in interaction pattern and duration.",
+      "KEY LINE: Energy flow in an ecosystem is unidirectional; only a fraction transfers to the next trophic level.\nEXPLANATION: Much energy is lost as heat and through metabolism; the 10% law is a broad ecological approximation.\nEXAMPLE: Producers capture solar energy; herbivores obtain only a fraction of it.\nNEET TRAP: Pyramid of energy is always upright; number and biomass pyramids may be inverted.",
+      "KEY LINE: Biodiversity includes genetic, species and ecosystem diversity.\nEXPLANATION: Conservation can be in situ (natural habitat) or ex situ (outside natural habitat).\nEXAMPLE: National parks are in situ; seed banks and botanical gardens are ex situ.\nNEET TRAP: Hotspots are regions with high endemism and high habitat loss; learn criteria and examples from NCERT.",
+      "QUICK REVISION: Ecology and Environment — revise the key definitions, core relationships/formulae, standard example and the NEET trap above.",
+      "DETAILED HINGLISH ANALYSIS:\nEcology organism, population, community aur ecosystem levels par interactions study karti hai. Abiotic factors distribution aur survival influence karte hain; population growth resources se limited hoti hai. Energy trophic levels ke through unidirectionally flow karti hai, jabki nutrients biogeochemical cycles mein recycle hote hain. Biodiversity ecosystem stability aur services support karti hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nGrass → grasshopper → frog → snake food chain mein energy har trophic transfer par reduce hoti hai; matter decomposers ke through nutrients ke roop mein environment mein return kar sakta hai. Energy recycle nahi hoti, nutrients recycle hote hain.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "A food web links multiple food chains and shows that ecosystem feeding relationships are interconnected."
+  ],
+  [
+    "Physics",
+    "Motion in a Straight Line",
+    [
+      "KEY LINE: Position, displacement and distance are different quantities.",
+      "EXPLANATION: Distance is total path length and scalar; displacement is final position minus initial position and has direction. Average velocity uses displacement/time, while average speed uses distance/time.",
+      "EXAMPLE: A student walks 5 m east and 5 m west: distance is 10 m, displacement is zero.",
+      "NEET TRAP: Zero displacement does not mean zero distance or zero average speed."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Motion in a Straight Line."
+  ],
+  [
+    "Physics",
+    "Motion in a Plane",
+    [
+      "KEY LINE: Vector components are resolved along mutually perpendicular axes.",
+      "EXPLANATION: For a vector A at angle θ, Ax=A cosθ and Ay=A sinθ. In projectile motion, horizontal acceleration is zero and vertical acceleration is −g when upward is positive.",
+      "EXAMPLE: A ball thrown horizontally keeps its horizontal velocity (ignoring air resistance) while gaining downward speed.",
+      "NEET TRAP: At the highest point of projectile motion, vertical velocity is zero but acceleration is still g downward."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Motion in a Plane."
+  ],
+  [
+    "Physics",
+    "Solids",
+    [
+      "KEY LINE: Stress is restoring force per unit area; strain is fractional deformation.",
+      "EXPLANATION: Within the elastic limit, stress is proportional to strain. Young modulus = longitudinal stress/longitudinal strain; larger modulus means greater stiffness.",
+      "EXAMPLE: A steel wire stretches less than a rubber thread under comparable stress.",
+      "NEET TRAP: Modulus is a material property; extension also depends on dimensions and applied force."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Solids."
+  ],
+  [
+    "Physics",
+    "Fluids",
+    [
+      "KEY LINE: Pressure in a static fluid increases with depth: P=P₀+ρgh.",
+      "EXPLANATION: Buoyant force equals the weight of displaced fluid. Continuity for incompressible flow is Av=constant; Bernoulli links pressure, speed and height along ideal streamline flow.",
+      "EXAMPLE: A wide river section has slower flow than a narrow section for the same volume flow rate.",
+      "NEET TRAP: Bernoulli equation assumes ideal-flow conditions; do not apply blindly to viscous turbulent flow."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Fluids."
+  ],
+  [
+    "Physics",
+    "Thermal Properties",
+    [
+      "KEY LINE: Heat is energy transferred due to temperature difference; temperature measures thermal state.",
+      "EXPLANATION: Q=mcΔT for temperature change without phase change. During a phase change, Q=mL and temperature remains constant for a pure substance at fixed pressure.",
+      "EXAMPLE: Ice at its melting point absorbs heat to melt without rising in temperature until melting finishes.",
+      "NEET TRAP: Use latent heat, not mcΔT, for a phase change."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Thermal Properties."
+  ],
+  [
+    "Physics",
+    "Moving Charges",
+    [
+      "KEY LINE: Magnetic force on a moving charge is F=q(v×B).",
+      "EXPLANATION: Magnitude is |q|vB sinθ. The force is perpendicular to velocity, so it changes direction but does no work in a uniform magnetic field.",
+      "EXAMPLE: A charged particle entering a uniform B field perpendicular to it follows a circular path.",
+      "NEET TRAP: A stationary charge experiences no magnetic force; parallel motion gives zero magnetic force."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Moving Charges."
+  ],
+  [
+    "Physics",
+    "Magnetism & Matter",
+    [
+      "KEY LINE: Magnetic field lines form closed loops and never intersect.",
+      "EXPLANATION: Diamagnetic materials are weakly repelled, paramagnetic materials weakly attracted, and ferromagnetic materials strongly attracted and can retain magnetisation.",
+      "EXAMPLE: Bismuth is diamagnetic; aluminium is paramagnetic; iron is ferromagnetic.",
+      "NEET TRAP: Relative permeability and susceptibility distinguish material responses; do not call all attracted materials ferromagnetic."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Magnetism & Matter."
+  ],
+  [
+    "Physics",
+    "Ray Optics",
+    [
+      "KEY LINE: Use a consistent sign convention in mirror and lens formulae.",
+      "EXPLANATION: For thin lenses, 1/f=1/v−1/u; magnification m=v/u. Power P=1/f when f is in metres, measured in dioptres.",
+      "EXAMPLE: A convex lens can form a real inverted image when the object is beyond its focal point.",
+      "NEET TRAP: Convert focal length to metres before calculating power; sign indicates converging/diverging behaviour."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Ray Optics."
+  ],
+  [
+    "Physics",
+    "Wave Optics",
+    [
+      "KEY LINE: Interference is redistribution of intensity due to superposition of coherent waves.",
+      "EXPLANATION: In YDSE, fringe width β=λD/d. Diffraction becomes prominent when aperture size is comparable to wavelength.",
+      "EXAMPLE: Closely spaced slits produce wider fringes for a larger wavelength.",
+      "NEET TRAP: Coherent sources need a constant phase difference, not necessarily zero phase difference."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Wave Optics."
+  ],
+  [
+    "Chemistry",
+    "Chemical Equilibrium",
+    [
+      "KEY LINE: At equilibrium, forward and reverse reaction rates are equal; concentrations need not be equal.",
+      "EXPLANATION: For aA+bB⇌cC+dD, Kc=[C]^c[D]^d/[A]^a[B]^b. Pure solids and liquids are omitted from K expressions.",
+      "EXAMPLE: Adding reactant shifts equilibrium toward products, but K remains unchanged at fixed temperature.",
+      "NEET TRAP: A catalyst changes the time to reach equilibrium, not K or equilibrium composition."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Chemical Equilibrium."
+  ],
+  [
+    "Chemistry",
+    "Ionic Equilibrium",
+    [
+      "KEY LINE: pH=−log[H⁺] for dilute aqueous solutions.",
+      "EXPLANATION: Weak acids and bases partially ionise. A buffer resists pH change; for an acidic buffer, pH=pKa+log([salt]/[acid]).",
+      "EXAMPLE: A mixture of acetic acid and sodium acetate acts as an acidic buffer.",
+      "NEET TRAP: Strong acid dilution changes pH; buffer calculations require the conjugate pair ratio."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Ionic Equilibrium."
+  ],
+  [
+    "Chemistry",
+    "Organic Reaction Mechanism (GOC)",
+    [
+      "KEY LINE: Inductive effect operates through sigma bonds and decreases with distance.",
+      "EXPLANATION: Resonance delocalises electrons through conjugated orbitals. Hyperconjugation involves delocalisation of σ electrons into an adjacent empty or partially filled p orbital or π system.",
+      "EXAMPLE: Resonance stabilises the carboxylate ion by spreading negative charge over two oxygen atoms.",
+      "NEET TRAP: Compare stability using the relevant effects and structure; never rank species from one effect alone."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Organic Reaction Mechanism (GOC)."
+  ],
+  [
+    "Chemistry",
+    "Alcohols and Phenols",
+    [
+      "KEY LINE: Phenols are more acidic than ordinary alcohols because phenoxide ion is resonance-stabilised.",
+      "EXPLANATION: Alcohols can undergo oxidation, dehydration and substitution depending on structure and conditions. Phenols undergo electrophilic substitution readily because –OH activates the ring.",
+      "EXAMPLE: Phenol gives a coloured complex with neutral FeCl₃ in the standard qualitative test.",
+      "NEET TRAP: Do not treat phenol as an ordinary alcohol in acidity or reaction questions."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Alcohols and Phenols."
+  ],
+  [
+    "Chemistry",
+    "Aldehydes and Ketones",
+    [
+      "KEY LINE: The carbonyl carbon is electrophilic because the C=O bond is polar.",
+      "EXPLANATION: Aldehydes are generally more readily oxidised than ketones. Nucleophilic addition occurs at the carbonyl carbon.",
+      "EXAMPLE: Tollens’ reagent gives a silver mirror with many aldehydes but not ordinary ketones.",
+      "NEET TRAP: Distinguish aldehyde tests from tests that detect both aldehydes and methyl ketones."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Aldehydes and Ketones."
+  ],
+  [
+    "Chemistry",
+    "Carboxylic Acids",
+    [
+      "KEY LINE: Carboxylic acids are acidic because the carboxylate conjugate base is resonance-stabilised.",
+      "EXPLANATION: Electron-withdrawing groups increase acidity by stabilising the negative charge; electron-donating groups generally reduce it.",
+      "EXAMPLE: Chloroacetic acid is stronger than acetic acid due to the −I effect of chlorine.",
+      "NEET TRAP: Compare substituent effects and distance from −COOH before ranking acidity."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Carboxylic Acids."
+  ],
+  [
+    "Chemistry",
+    "Amines",
+    [
+      "KEY LINE: Amines are basic because nitrogen has a lone pair available for protonation.",
+      "EXPLANATION: Basic strength depends on electron availability, solvation and steric effects; order can differ between gas phase and aqueous solution.",
+      "EXAMPLE: Aniline is less basic than ammonia because the nitrogen lone pair is delocalised into the benzene ring.",
+      "NEET TRAP: Do not use one universal basicity order without checking phase and substituents."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Amines."
+  ],
+  [
+    "Biology",
+    "Morphology of Flowering Plants",
+    [
+      "KEY LINE: A flower is a modified shoot specialised for sexual reproduction.",
+      "EXPLANATION: Root, stem and leaf modifications perform storage, support, protection or vegetative propagation. Floral whorls are calyx, corolla, androecium and gynoecium.",
+      "EXAMPLE: Potato is a stem tuber; sweet potato is a modified root.",
+      "NEET TRAP: Potato eyes are buds, supporting its stem identity.",
+      "DETAILED HINGLISH ANALYSIS:\nPlant morphology external form aur structure study karti hai. Root, stem, leaf, inflorescence, flower, fruit aur seed ko identify karte waqt modifications ko function se connect karo. Flower ke four whorls calyx, corolla, androecium aur gynoecium hain; ovary position aur placentation important identification characters hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nPotato stem tuber hai, sweet potato modified root; dono storage organs hain par origin different hai. Pea tendril leaf modification aur cucumber tendril stem modification ka example ho sakta hai—origin identify karna exam trap hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Morphology of Flowering Plants."
+  ],
+  [
+    "Biology",
+    "Anatomy of Flowering Plants",
+    [
+      "KEY LINE: Xylem mainly conducts water and minerals; phloem translocates organic solutes.",
+      "EXPLANATION: Dicot stems commonly show vascular bundles in a ring and open bundles; monocot stems commonly have scattered closed bundles.",
+      "EXAMPLE: Cambium in an open vascular bundle supports secondary growth.",
+      "NEET TRAP: Do not confuse vascular bundle arrangement in dicot and monocot stems.",
+      "DETAILED HINGLISH ANALYSIS:\nAnatomy internal tissue arrangement ka study hai. Dicot aur monocot root/stem/leaf mein vascular bundle arrangement aur tissue distribution compare karo. Xylem water/mineral transport aur support; phloem organic solute transport karta hai. Secondary growth vascular cambium aur cork cambium ki activity se girth increase karti hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nDicot stem mein vascular bundles generally ring mein aur open hote hain; monocot stem mein bundles scattered aur generally closed. Root mein xylem exarch aur stem mein commonly endarch arrangement hota hai—diagram-based questions mein orientation check karo.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Anatomy of Flowering Plants."
+  ],
+  [
+    "Biology",
+    "Cell Cycle and Cell Division",
+    [
+      "KEY LINE: Interphase includes G₁, S and G₂; DNA replication occurs in S phase.",
+      "EXPLANATION: Mitosis maintains chromosome number and supports growth/repair. Meiosis halves chromosome number and creates variation through crossing over and independent assortment.",
+      "EXAMPLE: Human gametes are haploid after meiosis; a zygote becomes diploid after fertilisation.",
+      "NEET TRAP: DNA content doubles in S phase, but chromosome number does not double.",
+      "DETAILED HINGLISH ANALYSIS:\nCell cycle interphase aur M phase mein divide hota hai. G1 mein growth, S mein DNA replication aur G2 mein division preparation hoti hai. Mitosis chromosome number maintain karke genetically similar daughter cells banata hai; meiosis chromosome number half karke variation generate karta hai. Crossing over prophase I ke pachytene stage mein hota hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nHuman somatic cell mitosis ke baad 46-chromosome daughter cells banata hai; meiosis se gametes mein 23 chromosomes hote hain. DNA S phase mein double hota hai, lekin chromosome count ko chromatids ke count ke saath confuse mat karo.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Cell Cycle and Cell Division."
+  ],
+  [
+    "Biology",
+    "Photosynthesis",
+    [
+      "KEY LINE: Light reactions occur in thylakoid membranes; the Calvin cycle occurs in the stroma.",
+      "EXPLANATION: Light reactions generate ATP and NADPH and release O₂ by splitting water. Rubisco fixes CO₂ in the Calvin cycle.",
+      "EXAMPLE: In C₄ plants, initial CO₂ fixation occurs in mesophyll cells and the Calvin cycle in bundle-sheath cells.",
+      "NEET TRAP: Released oxygen comes from water, not carbon dioxide.",
+      "DETAILED HINGLISH ANALYSIS:\nPhotosynthesis chloroplast mein hoti hai. Light reactions thylakoid membrane par ATP, NADPH aur O₂ generate karti hain; O₂ water splitting se aata hai. Calvin cycle stroma mein CO₂ fixation karke carbohydrate precursors banata hai. C3 aur C4 pathways ko first stable product, anatomy aur photorespiration ke basis par compare karo.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nBright light mein chlorophyll light energy absorb karta hai; water photolysis se electrons/protons aur oxygen milte hain. Calvin cycle ko directly light absorb karne ki zaroorat nahi, par ATP/NADPH light reactions se chahiye.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Photosynthesis."
+  ],
+  [
+    "Biology",
+    "Respiration in Plants",
+    [
+      "KEY LINE: Glycolysis occurs in the cytoplasm and converts glucose to pyruvate.",
+      "EXPLANATION: Aerobic respiration uses mitochondrial pathways and oxygen as the terminal electron acceptor; fermentation regenerates NAD⁺ without oxygen.",
+      "EXAMPLE: Yeast can form ethanol and CO₂ during alcoholic fermentation.",
+      "NEET TRAP: Glycolysis itself does not directly require oxygen.",
+      "DETAILED HINGLISH ANALYSIS:\nCellular respiration organic molecules ko oxidise karke ATP release karti hai. Glycolysis cytoplasm mein glucose ko pyruvate mein convert karti hai. Aerobic pathway mein pyruvate mitochondria mein oxidise hota hai; electron transport chain inner mitochondrial membrane par proton gradient se ATP synthesis drive karti hai. Fermentation oxygen absence mein incomplete breakdown hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nYeast anaerobic condition mein pyruvate se ethanol aur CO₂ bana sakta hai; human muscle cells mein oxygen supply low hone par lactate formation ho sakti hai. Fermentation ko complete aerobic oxidation mat samjho.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Respiration in Plants."
+  ],
+  [
+    "Biology",
+    "Plant Growth and Development",
+    [
+      "KEY LINE: Growth is irreversible increase in size, mass or cell number.",
+      "EXPLANATION: Auxin promotes cell elongation, gibberellins support stem elongation and seed germination, cytokinins promote cell division, ABA is associated with stress and dormancy, and ethylene promotes fruit ripening.",
+      "EXAMPLE: Ethylene treatment can synchronise fruit ripening.",
+      "NEET TRAP: Plant hormones have multiple context-dependent effects; learn hallmark roles and exceptions.",
+      "DETAILED HINGLISH ANALYSIS:\nPlant growth generally irreversible increase in size/dry mass/cell number hai. Meristems active division karte hain; growth phases include cell division, elongation and maturation. Auxin, gibberellin, cytokinin, ethylene aur ABA growth/development regulate karte hain. Photoperiodism aur vernalisation flowering timing influence karte hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nShoot tip par auxin lateral buds ki growth suppress kar sakta hai (apical dominance); tip remove karne par lateral branching increase ho sakti hai. Ethylene fruit ripening promote karta hai, jabki ABA stress responses aur dormancy se linked hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Plant Growth and Development."
+  ],
+  [
+    "Biology",
+    "Breathing and Exchange of Gases",
+    [
+      "KEY LINE: Gas exchange occurs by diffusion down partial-pressure gradients.",
+      "EXPLANATION: Alveoli provide a large, thin, moist surface with rich blood supply. Most oxygen is transported bound to haemoglobin; most CO₂ is transported as bicarbonate.",
+      "EXAMPLE: Increased CO₂ in tissues favours oxygen unloading from haemoglobin.",
+      "NEET TRAP: Most CO₂ is not carried simply dissolved in plasma.",
+      "DETAILED HINGLISH ANALYSIS:\nBreathing ventilation hai, cellular respiration energy release process hai—dono alag terms hain. Alveoli thin, moist aur richly vascularised surface provide karte hain. Gas diffusion partial-pressure gradients ke along hota hai. Haemoglobin oxygen transport karta hai; CO₂ blood mein dissolved, bicarbonate aur carbamino forms mein transport hota hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nAlveolar PO₂ blood ke PO₂ se higher hota hai, isliye oxygen alveoli se blood mein diffuse karti hai. Tissues mein oxygen pressure lower hone se haemoglobin oxygen release karta hai; direction gradient decide karta hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Breathing and Exchange of Gases."
+  ],
+  [
+    "Biology",
+    "Body Fluids and Circulation",
+    [
+      "KEY LINE: The human heart has four chambers and shows double circulation.",
+      "EXPLANATION: The SA node normally initiates the heartbeat; the AV node delays impulse transmission before ventricular activation. Plasma, RBCs, WBCs and platelets have distinct roles.",
+      "EXAMPLE: Pulmonary circulation carries blood between heart and lungs.",
+      "NEET TRAP: Arteries carry blood away from the heart; they are not always oxygenated.",
+      "DETAILED HINGLISH ANALYSIS:\nHuman circulation closed, double aur complete hai. Heart ke four chambers blood ko pulmonary aur systemic circuits mein pump karte hain. SA node normal pacemaker hai; valves backflow prevent karte hain. Plasma transport medium hai; RBC oxygen, WBC defence aur platelets clotting mein role play karte hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nRight ventricle blood lungs bhejta hai; left ventricle oxygenated blood body mein pump karta hai. Pulmonary artery deoxygenated blood carry karti hai aur pulmonary vein oxygenated blood—artery/vein ko oxygen level se nahi, heart se direction se define karo.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Body Fluids and Circulation."
+  ],
+  [
+    "Biology",
+    "Excretory Products and Their Elimination",
+    [
+      "KEY LINE: The nephron is the structural and functional unit of the kidney.",
+      "EXPLANATION: Ultrafiltration occurs at the glomerulus; selective reabsorption and secretion modify tubular fluid. ADH increases water reabsorption in collecting ducts.",
+      "EXAMPLE: Dehydration raises ADH release and helps conserve water.",
+      "NEET TRAP: Filtration is not the same as urine formation; tubular processing is essential.",
+      "DETAILED HINGLISH ANALYSIS:\nKidneys nitrogenous wastes remove karne ke saath water, ions aur pH regulate karti hain. Nephron mein glomerular filtration, selective reabsorption aur tubular secretion urine formation ke main steps hain. ADH collecting duct water permeability increase karta hai; aldosterone sodium reabsorption influence karta hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nGlomerulus mein blood pressure filtration drive karta hai; useful glucose normally proximal tubule mein reabsorb hota hai. Dehydration par ADH increase hone se more water reabsorb hota hai aur urine concentrated hota hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Excretory Products and Their Elimination."
+  ],
+  [
+    "Biology",
+    "Locomotion and Movement",
+    [
+      "KEY LINE: Skeletal muscle contraction follows the sliding filament model.",
+      "EXPLANATION: Calcium exposes actin binding sites via troponin-tropomyosin regulation; myosin heads use ATP to generate movement.",
+      "EXAMPLE: During contraction, sarcomere length decreases while actin and myosin filament lengths remain essentially constant.",
+      "NEET TRAP: A-band length remains constant; I-band and H-zone shorten.",
+      "DETAILED HINGLISH ANALYSIS:\nSkeletal muscle contraction sliding filament mechanism se hota hai: actin filaments myosin ke relative slide karte hain, sarcomere shorten hota hai. Calcium troponin se bind karke tropomyosin shift karata hai; ATP myosin cross-bridge cycle ke liye required hai. Bones support/protection aur muscles movement provide karte hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nNerve signal aane par sarcoplasmic reticulum se Ca²⁺ release hota hai. Calcium binding actin sites expose karti hai; myosin head actin se bind, power stroke aur ATP-dependent detachment karta hai. Muscle contraction mein actin/myosin filaments ki length shorten nahi hoti.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Locomotion and Movement."
+  ],
+  [
+    "Biology",
+    "Neural Control and Coordination",
+    [
+      "KEY LINE: A nerve impulse is an electrochemical signal involving changes in membrane potential.",
+      "EXPLANATION: Depolarisation commonly involves Na⁺ influx; repolarisation involves K⁺ efflux. Chemical synapses transmit signals using neurotransmitters.",
+      "EXAMPLE: At a neuromuscular junction, acetylcholine helps initiate muscle fibre excitation.",
+      "NEET TRAP: Synaptic transmission across a typical chemical synapse is unidirectional.",
+      "DETAILED HINGLISH ANALYSIS:\nNeuron resting potential ion gradients aur selective membrane permeability se maintain hota hai. Threshold par voltage-gated Na⁺ channels open hote hain aur depolarisation hoti hai; K⁺ efflux repolarisation mein help karta hai. Synapse electrical ya chemical ho sakta hai; neurotransmitter postsynaptic response trigger karta hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nMyelinated axon mein impulse nodes of Ranvier ke beech jump karta dikhta hai (saltatory conduction), jis se conduction faster hoti hai. Synaptic transmission mein neurotransmitter release presynaptic terminal se hota hai, phir receptor bind karta hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Neural Control and Coordination."
+  ],
+  [
+    "Biology",
+    "Chemical Coordination and Integration",
+    [
+      "KEY LINE: Endocrine glands release hormones into blood to act on target tissues.",
+      "EXPLANATION: Peptide hormones usually bind membrane receptors; steroid hormones commonly bind intracellular receptors and alter gene expression.",
+      "EXAMPLE: Insulin lowers blood glucose by promoting uptake and storage.",
+      "NEET TRAP: Hormones act only on cells with appropriate receptors.",
+      "DETAILED HINGLISH ANALYSIS:\nEndocrine glands hormones blood mein release karti hain; hormone sirf target cells par effect karta hai jinke paas suitable receptors hon. Peptide hormones generally membrane receptors use karte hain; steroid hormones intracellular receptors se act kar sakte hain. Negative feedback hormone levels ko regulate karta hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nThyroid hormone metabolism influence karta hai; insulin blood glucose reduce karne mein help karta hai, glucagon glucose increase karta hai. Blood glucose rise par insulin release aur fall par glucagon release—opposing action ka example.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Chemical Coordination and Integration."
+  ],
+  [
+    "Biology",
+    "Human Reproduction",
+    [
+      "KEY LINE: Fertilisation in humans normally occurs at the ampullary-isthmic junction of the oviduct.",
+      "EXPLANATION: Spermatogenesis occurs in seminiferous tubules; oogenesis begins before birth and resumes cyclically after puberty. Implantation follows early embryonic development.",
+      "EXAMPLE: The corpus luteum secretes progesterone that supports the uterine lining.",
+      "NEET TRAP: Ovulation releases a secondary oocyte, not a fully completed ovum.",
+      "DETAILED HINGLISH ANALYSIS:\nMale reproductive system sperm production aur delivery; female system ovum production, fertilisation, implantation aur development support karta hai. Menstrual cycle hormones ke feedback se regulate hota hai. Fertilisation normally ampullary-isthmic junction mein hoti hai; cleavage ke baad blastocyst uterus mein implant karta hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nOvulation ke around LH surge ovum release trigger karta hai. Fertilisation ke baad zygote cleavage se morula/blastocyst banta hai; implantation uterus ke endometrium mein hota hai. Fertilisation site aur implantation site ko mix mat karo.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Human Reproduction."
+  ],
+  [
+    "Biology",
+    "Reproductive Health",
+    [
+      "KEY LINE: Reproductive health includes physical, emotional, behavioural and social well-being.",
+      "EXPLANATION: Contraceptive methods include natural, barrier, IUD, hormonal and surgical methods. ART procedures assist conception in selected infertility cases.",
+      "EXAMPLE: Barrier methods can reduce risk of both pregnancy and some sexually transmitted infections.",
+      "NEET TRAP: Contraception and protection from STIs are not identical for every method.",
+      "DETAILED HINGLISH ANALYSIS:\nReproductive health physical, emotional, behavioural aur social well-being cover karti hai. Contraception pregnancy prevention ke liye; barrier methods STI risk bhi reduce kar sakte hain. ART infertility management mein use hoti hain. Awareness, consent, safe healthcare aur medically accurate information essential hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nCondom barrier method hai jo sperm entry prevent karta hai aur STI transmission ka risk bhi reduce karta hai. Oral contraceptive pills hormonal regulation se ovulation/implantation-related processes influence karti hain; methods ke mechanisms alag hote hain.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Reproductive Health."
+  ],
+  [
+    "Biology",
+    "Molecular Basis of Inheritance",
+    [
+      "KEY LINE: DNA replication is semiconservative.",
+      "EXPLANATION: Transcription makes RNA from a DNA template; translation reads mRNA codons to assemble a polypeptide. Genetic code is triplet, degenerate and nearly universal.",
+      "EXAMPLE: A change in a coding sequence may alter a codon and affect the amino-acid sequence.",
+      "NEET TRAP: The template strand and coding strand have different sequences; mRNA resembles the coding strand with U replacing T.",
+      "DETAILED HINGLISH ANALYSIS:\nDNA double helix antiparallel strands aur complementary base pairing rakhta hai: A-T aur G-C. Replication semiconservative hai; transcription DNA se RNA aur translation mRNA code se polypeptide banata hai. Genetic code triplet, degenerate aur nearly universal hai. Gene expression regulation phenotype influence karti hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nReplication mein har parental DNA strand new complementary strand ke template ka kaam karti hai; isliye har daughter DNA mein one old and one new strand hoti hai. Transcription nucleus mein eukaryotes mein hota hai; translation ribosome par.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Molecular Basis of Inheritance."
+  ],
+  [
+    "Biology",
+    "Evolution",
+    [
+      "KEY LINE: Evolution involves heritable changes in populations across generations.",
+      "EXPLANATION: Mutation, recombination, gene flow, genetic drift and natural selection can change allele frequencies. Hardy–Weinberg equilibrium describes a non-evolving ideal population.",
+      "EXAMPLE: Antibiotic resistance can rise when resistant variants leave more offspring under selection.",
+      "NEET TRAP: Individuals are selected; populations evolve.",
+      "DETAILED HINGLISH ANALYSIS:\nEvolution population ke heritable allele frequencies/traits mein generations ke across change hai. Mutation aur recombination variation provide karte hain; natural selection, genetic drift, gene flow aur isolation population evolution influence karte hain. Hardy–Weinberg equilibrium ideal conditions ka model hai; deviations evolutionary forces suggest kar sakte hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nAntibiotic resistance tab spread ho sakti hai jab resistant variants survive aur reproduce karte hain; antibiotic bacteria ko “resistance sikhata” nahi. Selection existing variation par act karta hai—ye common conceptual trap hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Evolution."
+  ],
+  [
+    "Biology",
+    "Microbes in Human Welfare",
+    [
+      "KEY LINE: Microorganisms are used in food production, industry, sewage treatment and biocontrol.",
+      "EXPLANATION: Lactic acid bacteria help curd formation; methanogens produce biogas; microbes in activated sludge reduce organic load.",
+      "EXAMPLE: Yeast fermentation is used in bread making.",
+      "NEET TRAP: Match each microbe to its actual product or process; do not mix biogas microbes with lactic acid bacteria.",
+      "DETAILED HINGLISH ANALYSIS:\nMicrobes food fermentation, industrial products, sewage treatment, biogas aur biocontrol mein useful hain. Primary treatment physical removal, secondary treatment microbial degradation; activated sludge flocs organic matter break down karte hain. Methanogens anaerobic digestion mein methane-rich biogas banane mein role play karte hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nCurd formation mein Lactobacillus milk sugar ferment karke lactic acid banata hai, jo milk proteins coagulate karne mein help karta hai. Sewage aeration tank mein microbes organic load reduce karte hain; final disinfection alag step ho sakta hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Microbes in Human Welfare."
+  ],
+  [
+    "Biology",
+    "Biotechnology: Principles and Processes",
+    [
+      "KEY LINE: Restriction enzymes cut DNA at specific recognition sequences.",
+      "EXPLANATION: Cloning vectors need an origin of replication, selectable marker and cloning site. PCR amplifies DNA using primers, thermostable polymerase and repeated temperature cycles.",
+      "EXAMPLE: A plasmid can carry a gene into a bacterial host for cloning.",
+      "NEET TRAP: DNA ligase joins DNA fragments; restriction endonuclease cuts them.",
+      "DETAILED HINGLISH ANALYSIS:\nRecombinant DNA workflow: DNA isolation → restriction digestion → desired fragment/vector ligation → host transformation → selection/screening → expression/product recovery. PCR target DNA amplify karta hai; thermostable DNA polymerase repeated heating/cooling cycles mein kaam karta hai. Bioreactors controlled conditions provide karte hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nPCR mein denaturation strands separate karta hai, annealing primers bind karata hai, extension polymerase new DNA banata hai. Primers target region define karte hain; PCR DNA amplify karta hai, protein directly nahi.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Biotechnology: Principles and Processes."
+  ],
+  [
+    "Biology",
+    "Organisms and Populations",
+    [
+      "KEY LINE: Population attributes include density, natality, mortality and age distribution.",
+      "EXPLANATION: Organisms respond to abiotic factors through regulation, conformity, migration or suspension. Population interactions include competition, predation, parasitism, mutualism and commensalism.",
+      "EXAMPLE: Lichens show mutualism between a fungus and a photosynthetic partner.",
+      "NEET TRAP: Interaction signs matter: mutualism (+,+), competition (−,−), predation (+,−).",
+      "DETAILED HINGLISH ANALYSIS:\nPopulation same species ke individuals ka group hai jo defined area/time mein rehte hain. Density, natality, mortality, age distribution aur sex ratio population attributes hain. Interactions (+/+), (+/−), (−/−), (+/0) outcomes se classify kiye jaate hain; abiotic stress tolerance distribution affect karti hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nPredation mein predator benefit aur prey harmed (+/−); competition mein dono species affected negatively (−/−); commensalism mein one benefits and other largely unaffected (+/0). Sign pairs ko examples ke saath yaad karo.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Organisms and Populations."
+  ],
+  [
+    "Biology",
+    "Ecosystem",
+    [
+      "KEY LINE: Energy flow through an ecosystem is unidirectional.",
+      "EXPLANATION: Producers capture energy; consumers transfer it across trophic levels; decomposers recycle nutrients. The 10% law is a broad ecological rule for energy transfer.",
+      "EXAMPLE: Grass → grasshopper → frog → snake is a simple food chain.",
+      "NEET TRAP: Nutrients cycle, but energy does not cycle back to producers.",
+      "DETAILED HINGLISH ANALYSIS:\nEcosystem biotic community aur abiotic environment ka interacting unit hai. Producers solar energy capture karte hain; consumers transfer aur decomposers nutrient recycling karte hain. Energy flow unidirectional aur trophic transfer inefficient hota hai; ecological pyramids number, biomass ya energy represent karte hain.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nGrassland food chain mein grass producer, deer primary consumer aur tiger secondary/tertiary consumer ho sakta hai. Energy har transfer par heat ke roop mein dissipate hoti hai, isliye energy pyramid upright hota hai.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Ecosystem."
+  ],
+  [
+    "Biology",
+    "Biodiversity and Conservation",
+    [
+      "KEY LINE: Biodiversity exists at genetic, species and ecosystem levels.",
+      "EXPLANATION: In-situ conservation protects organisms in natural habitats; ex-situ conservation protects them outside natural habitats. Species-area relationship is commonly expressed as S=CAᶻ.",
+      "EXAMPLE: National parks are in-situ conservation; seed banks are ex-situ conservation.",
+      "NEET TRAP: A zoo is ex-situ, while a biosphere reserve is in-situ conservation.",
+      "DETAILED HINGLISH ANALYSIS:\nBiodiversity genetic, species aur ecosystem levels par hoti hai. Species richness aur evenness community diversity influence karte hain. Threats include habitat loss/fragmentation, overexploitation, alien species invasion aur co-extinction. In-situ conservation natural habitat mein; ex-situ conservation habitat ke bahar controlled settings mein hoti hai.\n\nHOW TO THINK IN NEET: Pehle definition/structure identify karo, phir process ka sequence aur cause-effect link karo. Options mein absolute words (always/only/never) ko NCERT context se verify karo.",
+      "DAILY-LIFE / EXAM EXAMPLE WALKTHROUGH:\nNational park aur biosphere reserve in-situ conservation examples hain; botanical garden, seed bank aur zoological park ex-situ examples hain. Habitat ko protect karna in-situ hai, individual organisms ko facility mein conserve karna ex-situ.\n\nEXAM CHECK: Diagram, location, sequence, function aur exception ko alag-alag identify karke answer eliminate karo. Similar terms ko ek dusre ka substitute mat samjho."
+    ],
+    "NEET focus: connect the core concept with NCERT diagrams, definitions, examples and common assertion-reason traps in Biodiversity and Conservation."
+  ]
+]
