@@ -204,11 +204,10 @@ internal fun AiTutorScreen() {
         }
     }
     // JARVIS has its own visual identity; the Notes/Books experience remains separate.
-    val palette = LocalAppPalette.current
-    val ink = palette.ink
-    val panel = palette.surface
-    val cyan = palette.ink
-    val brand = Brush.linearGradient(listOf(AppInk, AppLavender))
+    val ink = Color(0xFFEAF6FF)
+    val panel = Color(0xFF101F32)
+    val cyan = Color(0xFF36E5FF)
+    val brand = Brush.linearGradient(listOf(Color(0xFF07111F), Color(0xFF12365A), Color(0xFF07516A)))
 
     LaunchedEffect(chat.size, busy) {
         if (chat.isNotEmpty()) list.animateScrollToItem(if (busy) chat.size else chat.size - 1)
@@ -283,282 +282,139 @@ internal fun AiTutorScreen() {
         }
     }
 
-    val clipboard = androidx.compose.ui.platform.LocalClipboardManager.current
-    Column(Modifier.fillMaxSize().background(palette.bg)) {
-        // Minimal ChatGPT/Gemini-style top bar
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .background(palette.bg)
-                .padding(horizontal = 16.dp, vertical = 12.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(
-                Modifier
-                    .size(36.dp)
-                    .background(if (palette.isDark) palette.lavender else palette.ink, RoundedCornerShape(12.dp)),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    "J",
-                    color = if (palette.isDark) palette.onAccent else Color.White,
-                    fontSize = 18.sp,
-                    fontWeight = FontWeight.ExtraBold
-                )
-            }
-            Column(Modifier.weight(1f).padding(start = 10.dp)) {
-                Text("JARVIS", color = palette.ink, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 0.2.sp)
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
-                    Box(
-                        Modifier
-                            .size(6.dp)
-                            .background(if (busy) palette.yellow else Color(0xFF34C759), CircleShape)
-                    )
-                    Text(
-                        if (busy) "Thinking..." else "Online · AI Companion",
-                        color = palette.muted,
-                        fontSize = 11.sp,
-                        fontWeight = FontWeight.Medium
-                    )
+    Column(Modifier.fillMaxSize().background(Color(0xFF07111F))) {
+        Column(Modifier.fillMaxWidth().background(brand).padding(horizontal = 16.dp, vertical = 12.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(42.dp).background(Color(0xFF123B55), CircleShape), contentAlignment = Alignment.Center) {
+                    Text("J", color = cyan, fontSize = 21.sp, fontWeight = FontWeight.ExtraBold)
                 }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-                IconButton(
-                    onClick = { showHistory = true },
-                    enabled = !busy,
-                    modifier = Modifier.size(38.dp)
-                ) { Icon(Icons.Default.History, "Chat history", tint = palette.muted, modifier = Modifier.size(20.dp)) }
-                IconButton(
-                    onClick = { archiveCurrentChat(); chat.clear(); prompt = ""; photo = null },
-                    enabled = !busy,
-                    modifier = Modifier.size(38.dp)
-                ) { Icon(Icons.Default.Edit, "New chat", tint = palette.muted, modifier = Modifier.size(19.dp)) }
-                IconButton(
-                    onClick = { roast = roastLevel(context); settings = true },
-                    modifier = Modifier.size(38.dp)
-                ) { Icon(Icons.Default.Settings, "Settings", tint = palette.muted, modifier = Modifier.size(19.dp)) }
+                Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                    Text("JARVIS", color = Color.White, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                    Text(if (busy) "ANALYSING • SOCH RAHA HOON..." else "AI STUDY COMPANION • ONLINE MODE", color = Color(0xFF9BC7D9), fontSize = 10.sp, letterSpacing = 0.5.sp)
+                }
+                IconButton(onClick = { showHistory = true }, enabled = !busy) { Icon(Icons.Default.History, "Chat history", tint = Color.White) }
+                IconButton(onClick = { archiveCurrentChat(); chat.clear(); prompt = ""; photo = null }, enabled = !busy) { Icon(Icons.Default.Edit, "New chat", tint = Color.White) }
+                IconButton(onClick = { roast = roastLevel(context); settings = true }) { Icon(Icons.Default.Settings, "Settings", tint = Color.White) }
             }
         }
-        HorizontalDivider(color = palette.border, thickness = 0.6.dp)
-
         if (chat.isEmpty()) {
-            Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = 28.dp), contentAlignment = Alignment.Center) {
-                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Box(
-                        Modifier
-                            .size(64.dp)
-                            .background(palette.lavender, RoundedCornerShape(20.dp)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text("J", color = palette.onAccent, fontSize = 32.sp, fontWeight = FontWeight.ExtraBold)
+            Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Box(Modifier.size(92.dp).background(Color(0xFF102C43), CircleShape), contentAlignment = Alignment.Center) {
+                        Text("J", color = cyan, fontSize = 46.sp, fontWeight = FontWeight.ExtraBold)
                     }
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        "Aaj kya sochein, Rishi?",
-                        color = palette.ink,
-                        fontSize = 25.sp,
-                        lineHeight = 30.sp,
-                        fontWeight = FontWeight.ExtraBold,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                    )
-                    Text(
-                        "Ask a doubt, plan a chapter, or just talk.",
-                        color = palette.muted,
-                        fontSize = 14.sp,
-                        lineHeight = 20.sp,
-                        textAlign = androidx.compose.ui.text.style.TextAlign.Center
-                    )
+                    Text("JARVIS READY", color = cyan, fontSize = 11.sp, fontWeight = FontWeight.Bold, letterSpacing = 2.sp)
+                    Text("Aaj kya scene hai?", color = ink, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+                    Text("Kuch bhi pooch bhai — padhai, planning ya bakchodi.", color = Color(0xFF9BC7D9), fontSize = 13.sp)
+                    listOf("NEET ka ek tough sawaal samjha", "Mera study plan bana", "Aaj mood off hai").forEach { idea ->
+                        SuggestionChip(onClick = { prompt = idea },
+                            label = { Text(idea, color = Color(0xFFBFEFFF)) },
+                            colors = SuggestionChipDefaults.suggestionChipColors(containerColor = panel, labelColor = Color(0xFFBFEFFF)))
+                    }
                 }
             }
         } else {
-            LazyColumn(
-                Modifier.weight(1f).fillMaxWidth(),
-                state = list,
-                contentPadding = PaddingValues(horizontal = 16.dp, vertical = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(20.dp)
-            ) {
+            LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = list, contentPadding = PaddingValues(16.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 items(chat) { m ->
-                    if (m.fromUser) {
-                        // Right-aligned soft pill user bubble (ChatGPT / Gemini style)
-                        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterEnd) {
-                            SelectionContainer {
-                                Text(
-                                    m.text,
-                                    color = palette.ink,
-                                    fontSize = 15.sp,
-                                    lineHeight = 22.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    fontFamily = AiFont,
-                                    modifier = Modifier
-                                        .widthIn(max = 290.dp)
-                                        .background(palette.surfaceSoft, RoundedCornerShape(22.dp, 6.dp, 22.dp, 22.dp))
-                                        .padding(horizontal = 16.dp, vertical = 11.dp)
-                                )
-                            }
+                    Box(Modifier.fillMaxWidth(), contentAlignment = if (m.fromUser) Alignment.CenterEnd else Alignment.CenterStart) {
+                        Column {
+                        SelectionContainer {
+                            Text(m.text, color = if (m.error) Color(0xFFFF8A80) else Color(0xFFEAF6FF), fontSize = 16.sp, lineHeight = 24.sp, fontWeight = FontWeight.SemiBold, fontFamily = AiFont,
+                                modifier = if (m.fromUser) Modifier.padding(start = 48.dp)
+                                    .background(Color(0xFF12445A), RoundedCornerShape(20.dp, 4.dp, 20.dp, 20.dp))
+                                    .padding(horizontal = 16.dp, vertical = 10.dp)
+                                else Modifier.padding(end = 20.dp)
+                                    .background(panel, RoundedCornerShape(4.dp, 20.dp, 20.dp, 20.dp))
+                                    .padding(horizontal = 16.dp, vertical = 12.dp))
                         }
-                    } else {
-                        // Clean full-width editorial AI response (no heavy card box)
-                        Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                                Box(
-                                    Modifier
-                                        .size(22.dp)
-                                        .background(palette.lavender, CircleShape),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Text("J", color = palette.onAccent, fontSize = 11.sp, fontWeight = FontWeight.ExtraBold)
-                                }
-                                Text("JARVIS", color = palette.ink, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
-                            }
-                            SelectionContainer {
-                                Text(
-                                    m.text,
-                                    color = if (m.error) Color(0xFFE05263) else palette.ink,
-                                    fontSize = 15.sp,
-                                    lineHeight = 23.sp,
-                                    fontWeight = FontWeight.Medium,
-                                    fontFamily = AiFont,
-                                    modifier = Modifier
-                                        .padding(end = 22.dp)
-                                        .background(palette.surface, RoundedCornerShape(6.dp, 20.dp, 20.dp, 20.dp))
-                                        .border(1.dp, palette.border, RoundedCornerShape(6.dp, 20.dp, 20.dp, 20.dp))
-                                        .padding(horizontal = 15.dp, vertical = 12.dp)
-                                )
-                            }
-                            Row(
-                                Modifier.padding(start = 24.dp),
-                                verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(2.dp)
-                            ) {
-                                IconButton(
-                                    onClick = { speak(m.text) },
-                                    modifier = Modifier.size(32.dp)
-                                ) {
-                                    Icon(Icons.Default.VolumeUp, "Speak", tint = palette.muted, modifier = Modifier.size(16.dp))
-                                }
-                                IconButton(
-                                    onClick = {
-                                        clipboard.setText(androidx.compose.ui.text.AnnotatedString(m.text))
-                                        status = "Copied"
-                                    },
-                                    modifier = Modifier.size(32.dp)
-                                ) {
-                                    Icon(Icons.Default.ContentCopy, "Copy", tint = palette.muted, modifier = Modifier.size(15.dp))
-                                }
-                            }
+                        if (!m.fromUser) TextButton(onClick = { speak(m.text) }) {
+                            Icon(Icons.Default.VolumeUp, null, Modifier.size(16.dp))
+                            Text(" Speak in my voice", fontSize = 12.sp)
+                        }
                         }
                     }
                 }
-                if (busy) {
-                    item {
-                        Row(
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                            modifier = Modifier.padding(start = 2.dp)
-                        ) {
-                            CircularProgressIndicator(
-                                modifier = Modifier.size(14.dp),
-                                strokeWidth = 2.dp,
-                                color = palette.lavender
-                            )
-                            Text("Thinking...", color = palette.muted, fontSize = 13.sp, fontWeight = FontWeight.Medium)
-                        }
-                    }
-                }
+                if (busy) item { Text("JARVIS process kar raha hai...", color = cyan, fontSize = 12.sp) }
             }
         }
-
-        if (status.isNotEmpty()) {
-            Text(
-                status,
-                color = palette.muted,
-                fontSize = 11.sp,
-                modifier = Modifier.padding(horizontal = 20.dp, vertical = 2.dp)
-            )
+        if (status.isNotEmpty()) Text(status, color = Color(0xFF9BC7D9), fontSize = 11.sp, modifier = Modifier.padding(horizontal = 16.dp))
+        Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+            if (photo != null) TextButton(onClick = { photo = null }) { Text("Photo lagi hai ✕") }
+            if (prompt.isNotBlank()) TextButton(onClick = {
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://www.google.com/search?tbm=isch&q=" + Uri.encode(prompt))))
+            }) { Text("Photos dhoondo") }
         }
-        if (photo != null) {
-            Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
-                AssistChip(
-                    onClick = { photo = null },
-                    label = { Text("Photo attached  ✕", fontSize = 11.sp, fontWeight = FontWeight.Bold) }
-                )
-            }
-        }
-
-        // Floating pill composer (ChatGPT / Gemini mobile style)
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 14.dp, vertical = 10.dp)
-                .background(palette.surface, RoundedCornerShape(28.dp))
-                .border(1.dp, palette.border, RoundedCornerShape(28.dp))
-                .padding(start = 6.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
-            verticalAlignment = Alignment.Bottom
-        ) {
+        Row(Modifier.fillMaxWidth().padding(12.dp), verticalAlignment = Alignment.Bottom) {
             Box {
-                IconButton(onClick = { attach = true }, modifier = Modifier.size(42.dp)) {
-                    Icon(Icons.Default.Add, "Attach photo", tint = palette.muted, modifier = Modifier.size(21.dp))
-                }
+                IconButton(onClick = { attach = true }, modifier = Modifier.size(52.dp)) { Icon(Icons.Default.Add, "Photo lagao") }
                 DropdownMenu(expanded = attach, onDismissRequest = { attach = false }) {
-                    DropdownMenuItem(text = { Text("Take photo") }, onClick = {
+                    DropdownMenuItem(text = { Text("📷 Photo kheecho") }, onClick = {
                         attach = false
                         try { takePhoto.launch(cameraUri) } catch (e: Exception) { status = "Camera nahi khula: ${e.message}" }
                     })
-                    DropdownMenuItem(text = { Text("Choose from gallery") }, onClick = { attach = false; pickPhoto.launch("image/*") })
+                    DropdownMenuItem(text = { Text("🖼️ Gallery se lagao") }, onClick = { attach = false; pickPhoto.launch("image/*") })
                 }
             }
-            TextField(
-                value = prompt,
-                onValueChange = { prompt = it },
-                placeholder = { Text("Message JARVIS...", color = palette.muted, fontSize = 14.sp) },
-                modifier = Modifier.weight(1f),
-                maxLines = 5,
+            IconButton(onClick = {
+                val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                    putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN")
+                    putExtra(RecognizerIntent.EXTRA_PROMPT, "Bolo bhai, JARVIS sun raha hai")
+                }
+                try { voiceInput.launch(intent) } catch (_: Exception) { status = "Voice typing is device par available nahi hai" }
+            }, modifier = Modifier.size(44.dp)) { Icon(Icons.Default.Mic, "Voice input", tint = cyan) }
+            OutlinedTextField(value = prompt, onValueChange = { prompt = it },
+                placeholder = { Text("JARVIS se kuch bhi poochho...", color = Color(0xFF8AA9B9)) },
+                modifier = Modifier.weight(1f), maxLines = 5, shape = RoundedCornerShape(28.dp),
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send),
                 keyboardActions = KeyboardActions(onSend = { send() }),
-                colors = TextFieldDefaults.colors(
-                    focusedTextColor = palette.ink,
-                    unfocusedTextColor = palette.ink,
-                    cursorColor = if (palette.isDark) palette.lavender else palette.ink,
-                    focusedContainerColor = Color.Transparent,
-                    unfocusedContainerColor = Color.Transparent,
-                    focusedIndicatorColor = Color.Transparent,
-                    unfocusedIndicatorColor = Color.Transparent
-                )
-            )
-            IconButton(
-                onClick = {
-                    val intent = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
-                        putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
-                        putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN")
-                        putExtra(RecognizerIntent.EXTRA_PROMPT, "Bolo Rishi, JARVIS sun raha hai")
-                    }
-                    try { voiceInput.launch(intent) } catch (_: Exception) { status = "Voice typing is device par available nahi hai" }
-                },
-                modifier = Modifier.size(42.dp)
-            ) {
-                Icon(Icons.Default.Mic, "Voice input", tint = palette.muted, modifier = Modifier.size(20.dp))
+                colors = OutlinedTextFieldDefaults.colors(
+                    focusedTextColor = ink, unfocusedTextColor = ink,
+                    focusedBorderColor = cyan, unfocusedBorderColor = Color(0xFF31536A),
+                    cursorColor = cyan, focusedContainerColor = panel, unfocusedContainerColor = panel
+                ))
+            Spacer(Modifier.width(8.dp))
+            FilledIconButton(onClick = { send() }, enabled = !busy && (prompt.isNotBlank() || photo != null),
+                modifier = Modifier.size(52.dp), shape = CircleShape,
+                colors = IconButtonDefaults.filledIconButtonColors(containerColor = Color(0xFF087E9A), contentColor = Color.White)) {
+                Icon(Icons.Default.ArrowUpward, "Bhejo")
             }
-            val canSend = !busy && (prompt.isNotBlank() || photo != null)
-            IconButton(
-                onClick = { send() },
-                enabled = canSend,
-                modifier = Modifier
-                    .size(40.dp)
-                    .padding(bottom = 1.dp)
-                    .background(
-                        if (canSend) (if (palette.isDark) palette.lavender else palette.ink) else palette.surfaceSoft,
-                        CircleShape
-                    )
-            ) {
-                Icon(
-                    Icons.Default.ArrowUpward,
-                    "Send",
-                    tint = if (canSend) (if (palette.isDark) palette.onAccent else Color.White) else palette.muted,
-                    modifier = Modifier.size(19.dp)
-                )
+        }
+        if (chat.isNotEmpty()) {
+            Row(Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("Explain simply", "Give NEET tips", "Roast me").forEach { idea ->
+                    SuggestionChip(onClick = { prompt = idea }, label = { Text(idea, fontSize = 11.sp) },
+                        colors = SuggestionChipDefaults.suggestionChipColors(containerColor = panel, labelColor = Color(0xFFBFEFFF)))
+                }
             }
         }
     }
+
+    if (showHistory) AlertDialog(
+        onDismissRequest = { showHistory = false },
+        title = { Text("Recent chats") },
+        text = {
+            if (savedChats.isEmpty()) Text("Abhi koi saved chat nahi hai. New Chat shuru karo aur baad mein yahan milegi.")
+            else LazyColumn(Modifier.heightIn(max = 420.dp)) {
+                items(savedChats, key = { it.id }) { session ->
+                    TextButton(onClick = {
+                        chat.clear()
+                        chat.addAll(session.messages)
+                        prompt = ""
+                        photo = null
+                        showHistory = false
+                    }, modifier = Modifier.fillMaxWidth()) {
+                        Column(Modifier.fillMaxWidth()) {
+                            Text(session.title, maxLines = 1, fontWeight = FontWeight.SemiBold)
+                            Text("${session.messages.size} messages", fontSize = 11.sp, color = Color.Gray)
+                        }
+                    }
+                }
+            }
+        },
+        confirmButton = { TextButton(onClick = { showHistory = false }) { Text("Close") } }
+    )
 
     if (settings) AlertDialog(
         onDismissRequest = { settings = false },
