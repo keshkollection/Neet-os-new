@@ -22,7 +22,6 @@ import org.json.JSONArray
 import java.time.LocalDate
 
 @Composable
-@Composable
 internal fun BooksScreen(onExit: () -> Unit) {
     val context = LocalContext.current
     val file = remember { context.filesDir.resolve("books.json") }
