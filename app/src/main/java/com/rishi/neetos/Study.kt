@@ -48,6 +48,9 @@ private fun record(c: Context, q: Question, correct: Boolean) {
         .putInt("att:${q.subject}", p.getInt("att:${q.subject}", 0) + 1)
         .putInt("cor:${q.subject}", p.getInt("cor:${q.subject}", 0) + if (correct) 1 else 0)
         .putStringSet("mistakes", wrong)
+        .putInt("chapter_att:${q.subject}:${q.chapter}", p.getInt("chapter_att:${q.subject}:${q.chapter}", 0) + 1)
+        .putInt("chapter_cor:${q.subject}:${q.chapter}", p.getInt("chapter_cor:${q.subject}:${q.chapter}", 0) + if (correct) 1 else 0)
+        .putStringSet("study_days", p.getStringSet("study_days", emptySet()).orEmpty() + java.time.LocalDate.now().toString())
         .apply()
 }
 
@@ -112,7 +115,7 @@ internal fun Quiz(questions: List<Question>, timeLimitSeconds: Int? = null, defe
     }
     val q = questions[index]
     Page {
-        item { ScreenHeading("Question ${index + 1} of ${questions.size}", "${q.subject} · ${q.chapter}" + if (q.topic.isNotBlank()) " · ${q.topic}" else "") }
+        item { ScreenHeading("Question ${index + 1} of ${questions.size}", "${q.subject} · ${q.chapter}" + if (q.topic.isNotBlank() && !q.options[q.answer].startsWith(q.topic.take(40))) " · ${q.topic}" else "") }
         if (timeLimitSeconds != null) item {
             val mins = (remaining.coerceAtLeast(0) / 60).toString().padStart(2, '0')
             val secs = (remaining.coerceAtLeast(0) % 60).toString().padStart(2, '0')

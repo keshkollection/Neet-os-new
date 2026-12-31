@@ -18,6 +18,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
@@ -29,16 +30,18 @@ import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private val Bg = Color(0xFFFFFFFF)
+private val Bg = Color(0xFFF7F5F0)
 internal val Surface = Color(0xFFFFFFFF)
-internal val Surface2 = Color(0xFFF7F6F2)
-private val Purple = Color(0xFF172B45)
-private val Cyan = Color(0xFFA17C43)
+internal val Surface2 = Color(0xFFE9E7FF)
+private val Purple = Color(0xFF4F3CC9)
+private val Cyan = Color(0xFFE8710A)
 internal val Muted = Color(0xFF77766F)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        ReminderScheduler.sync(this)
+        migrateMistakes(this)
         setContent { NeetOsApp() }
     }
 }
@@ -64,7 +67,7 @@ private data class Tab(val label: String, val icon: ImageVector)
 private val tabs = listOf(
     Tab("Routine", Icons.Default.CalendarMonth), Tab("Home", Icons.Default.Home),
     Tab("Study", Icons.Default.MenuBook), Tab("Plan", Icons.Default.Bolt),
-    Tab("Tools", Icons.Default.Build), Tab("AI Tutor", Icons.Default.SmartToy)
+    Tab("Tools", Icons.Default.Build), Tab("JARVIS", Icons.Default.SmartToy)
 )
 
 @Composable
@@ -79,11 +82,12 @@ private fun NeetOsApp() {
                         icon = { Icon(tab.icon, contentDescription = tab.label) },
                         label = { Text(tab.label, fontSize = 10.sp) },
                         colors = NavigationBarItemDefaults.colors(selectedIconColor = Purple,
-                            selectedTextColor = Color(0xFF171A21), indicatorColor = Color(0xFFE8ECFF), unselectedIconColor = Muted))
+                            selectedTextColor = Color(0xFF171A21), indicatorColor = Color(0xFFE9E7FF), unselectedIconColor = Muted))
                 }
             }
         }) { padding ->
             Column(Modifier.fillMaxSize().padding(padding).background(Bg)) {
+                if (selected != 5) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
                     horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                     Column {
@@ -94,7 +98,8 @@ private fun NeetOsApp() {
                         Icon(Icons.Default.Person, null, tint = Purple)
                     }
                 }
-                if (showProfile) InfoCard("Profile & cloud account", "Data is saved only on this phone. Cloud sign-in is not available yet.")
+                }
+                if (showProfile && selected != 5) InfoCard("Profile & cloud account", "Data is saved only on this phone. Cloud sign-in is not available yet.")
                 when (selected) {
                     1 -> HomeScreen(onPractice = { selected = 3 }, onRoutine = { selected = 0 }, onSyllabus = { selected = 2 })
                     0 -> RoutineScreen()
@@ -114,9 +119,23 @@ private fun HomeScreen(onPractice: () -> Unit, onRoutine: () -> Unit, onSyllabus
     val greeting = when (LocalTime.now().hour) { in 5..11 -> "Good morning"; in 12..16 -> "Good afternoon"; else -> "Good evening" }
     LazyColumn(contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                Column { Text("$greeting, Rishi", color = Color(0xFF171A21), fontSize = 21.sp, fontWeight = FontWeight.Bold); Text("Small steps. Consistent progress.", color = Muted, fontSize = 12.sp) }
-                Text(today, color = Cyan, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+            Column(Modifier.fillMaxWidth()
+                .background(Brush.linearGradient(listOf(Color(0xFF4F3CC9), Color(0xFF8B5CF6))), RoundedCornerShape(24.dp))
+                .padding(20.dp)) {
+                Text(today, color = Color(0xFFFFD166), fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                Text("$greeting, future doctor", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
+                Text("Aaj ka target pakdo.", color = Color.White, fontSize = 13.sp)
+                Spacer(Modifier.height(14.dp))
+                Button(onClick = onPractice, colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFF4F3CC9))) {
+                    Text("Practice shuru karo", fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+        item {
+            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                Tile("Study", Icons.Default.MenuBook, Color(0xFF0E8A6B), Modifier.weight(1f), onSyllabus)
+                Tile("Plan", Icons.Default.Bolt, Color(0xFFD9620B), Modifier.weight(1f), onPractice)
+                Tile("Routine", Icons.Default.CalendarMonth, Color(0xFFC2367A), Modifier.weight(1f), onRoutine)
             }
         }
         item {
@@ -128,26 +147,20 @@ private fun HomeScreen(onPractice: () -> Unit, onRoutine: () -> Unit, onSyllabus
                     }
                     Text("Week ${thisWeek().title}", color = Color(0xFF171A21), fontSize = 17.sp, fontWeight = FontWeight.Bold)
                     Text(thisWeek().text, color = Muted, fontSize = 12.sp)
-                    Text("Plan editing and cloud sync are not available yet", color = Muted, fontSize = 10.sp)
+                    Text("Consistency beats intensity. Complete one block at a time.", color = Muted, fontSize = 10.sp)
                 }
             }
         }
+        item { ExtrasPanel() }
         item { SectionTitle("QUICK OVERVIEW") }
         item {
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                MetricCard("Study target", "10h", "planned", Modifier.weight(1f), Purple)
+                MetricCard("Daily target", "${LocalContext.current.let { todayPrefs(it).getInt("done", 0) }} / ${LocalContext.current.let { reminderPrefs(it).getInt("target", 3) }}", "blocks done · set in Tools", Modifier.weight(1f), Purple)
                 MetricCard("Questions", "${LocalContext.current.getSharedPreferences("neetos", Context.MODE_PRIVATE).let { p -> syllabus.map { it.first }.distinct().sumOf { p.getInt("att:$it", 0) } }}", "attempted", Modifier.weight(1f), Cyan)
-                MetricCard("Streak", "—", "starts today", Modifier.weight(1f), Color(0xFFA17C43))
             }
         }
         item { SectionTitle("YOUR NEXT TASKS") }
         items(listOf("Biology · 7:00–9:00", "Lecture · 10:00–1:00", "Revision + DPP · 2:30–4:30", "Next chapter · 6:00–8:30", "Practice + recall · 9:30–11:00")) { TaskRow(it) }
-        item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                ActionCard("Plan", "DPP, revision, mock", Icons.Default.Bolt, Modifier.weight(1f), onPractice)
-                ActionCard("Study", "Chapters + DPP", Icons.Default.MenuBook, Modifier.weight(1f), onSyllabus)
-            }
-        }
         item { Text("Routine follows your latest study timing. Tick each block after completing it.", color = Muted, fontSize = 10.sp) }
     }
 }
@@ -199,6 +212,16 @@ private fun RoutineScreen() {
 @Composable private fun MetricCard(label: String, value: String, detail: String, modifier: Modifier, accent: Color) { Column(modifier.background(Surface, RoundedCornerShape(14.dp)).padding(11.dp)) { Text(label, color = Muted, fontSize = 10.sp); Text(value, color = accent, fontSize = 20.sp, fontWeight = FontWeight.Bold); Text(detail, color = Muted, fontSize = 9.sp) } }
 @Composable private fun ActionCard(title: String, detail: String, icon: ImageVector, modifier: Modifier, onClick: () -> Unit) { Column(modifier.background(Surface, RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(13.dp)) { Icon(icon, null, tint = Purple); Spacer(Modifier.height(8.dp)); Text(title, color = Color(0xFF171A21), fontWeight = FontWeight.Bold, fontSize = 13.sp); Text(detail, color = Muted, fontSize = 10.sp) } }
 @Composable private fun PracticeTile(title: String, detail: String, icon: ImageVector, action: String) { Row(Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(14.dp)).padding(14.dp), verticalAlignment = Alignment.CenterVertically) { Icon(icon, null, tint = Purple, modifier = Modifier.size(25.dp)); Spacer(Modifier.width(12.dp)); Column(Modifier.weight(1f)) { Text(title, color = Color(0xFF171A21), fontWeight = FontWeight.Bold, fontSize = 14.sp); Text(detail, color = Muted, fontSize = 11.sp) }; Text(action, color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold) } }
+@Composable
+private fun Tile(label: String, icon: ImageVector, color: Color, modifier: Modifier, onClick: () -> Unit) {
+    Column(modifier.background(color, RoundedCornerShape(18.dp)).clickable(onClick = onClick).padding(vertical = 16.dp),
+        horizontalAlignment = Alignment.CenterHorizontally) {
+        Icon(icon, null, tint = Color.White)
+        Spacer(Modifier.height(6.dp))
+        Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+    }
+}
+
 @Composable internal fun InfoCard(title: String, detail: String) { Column(Modifier.fillMaxWidth().background(Surface2, RoundedCornerShape(14.dp)).padding(14.dp)) { Text(title, color = Color(0xFF171A21), fontWeight = FontWeight.Bold, fontSize = 13.sp); Spacer(Modifier.height(4.dp)); Text(detail, color = Muted, fontSize = 11.sp, lineHeight = 16.sp) } }
 
 internal val syllabus = listOf(

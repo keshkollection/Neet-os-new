@@ -34,6 +34,7 @@ internal fun ToolsScreen() {
     BackHandler(page != "hub") { page = "hub" }
 
     when (page) {
+        "reminders" -> ReminderScreen { page = "hub" }
         "mistakes" -> {
             val missed = remember(refresh) { prefs.getStringSet("mistakes", emptySet()).orEmpty().toSet() }
             Page {
@@ -129,11 +130,60 @@ internal fun ToolsScreen() {
         }
         "stats" -> Page {
             item { TextButton(onClick = { page = "hub" }) { Text("‹ Study tools") } }
-            item { ScreenHeading("Analytics", "All attempts saved on this phone") }
+            item { ScreenHeading("Analytics", "Subject and chapter performance from saved attempts") }
             items(listOf("Biology", "Physics", "Chemistry")) { subject ->
                 val total = prefs.getInt("att:$subject", 0)
                 val right = prefs.getInt("cor:$subject", 0)
                 InfoCard(subject, if (total == 0) "No attempts yet" else "${right * 100 / total}% accuracy · $right of $total correct")
+            }
+            item { SectionTitle("CHAPTER ACCURACY · LOWEST FIRST") }
+            val chapters = bank.map { it.subject to it.chapter }.distinct().mapNotNull { (subject, chapter) ->
+                val total = prefs.getInt("chapter_att:$subject:$chapter", 0)
+                val right = prefs.getInt("chapter_cor:$subject:$chapter", 0)
+                if (total == 0) null else Triple("$subject · $chapter", right * 100 / total, total)
+            }.sortedBy { it.second }
+            if (chapters.isEmpty()) item { InfoCard("Not enough data", "Question attempts ke baad chapter-wise accuracy aur weak areas yahan dikhenge.") }
+            items(chapters) { (name, accuracy, total) -> InfoCard(name, "$accuracy% accuracy · $total attempts${if (accuracy < 60) " · Needs revision" else ""}") }
+        }
+        "flashcards" -> {
+            val cards = remember { bank.filter { it.options.size >= 2 && it.why.isNotBlank() }.distinctBy { it.text }.take(100) }
+            var index by remember { mutableIntStateOf(0) }
+            var reveal by remember { mutableStateOf(false) }
+            Page {
+                item { TextButton(onClick = { page = "hub" }) { Text("‹ Study tools") } }
+                item { ScreenHeading("Active Recall", "Question first · reveal answer · explain the concept") }
+                if (cards.isEmpty()) item { InfoCard("No cards available", "Add reviewed questions to the bank to create recall cards.") }
+                else {
+                    val q = cards[index.coerceIn(cards.indices)]
+                    item { InfoCard("CARD ${index + 1} / ${cards.size} · ${q.subject}", "${q.chapter}\n\n${q.text}") }
+                    if (reveal) item { InfoCard("ANSWER · ${q.options[q.answer]}", q.why) }
+                    item { Button(onClick = { reveal = !reveal }, modifier = Modifier.fillMaxWidth()) { Text(if (reveal) "Hide answer" else "Reveal answer") } }
+                    item { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                        OutlinedButton(onClick = { index = (index - 1).coerceAtLeast(0); reveal = false }, enabled = index > 0) { Text("Previous") }
+                        Button(onClick = { index = (index + 1) % cards.size; reveal = false }) { Text("Next card") }
+                    } }
+                    item { Text("Cards are generated from the current question bank; review source/content before relying on them for exam facts.", color = Muted, fontSize = 11.sp) }
+                }
+            }
+        }
+        "heatmap" -> {
+            val days = prefs.getStringSet("study_days", emptySet()).orEmpty()
+            val today = LocalDate.now()
+            val range = (0..83).map { today.minusDays((83 - it).toLong()) }
+            Page {
+                item { TextButton(onClick = { page = "hub" }) { Text("‹ Study tools") } }
+                item { ScreenHeading("Study Consistency", "Last 84 days · days with at least one recorded quiz attempt") }
+                item { InfoCard("Active days", "${range.count { it.toString() in days }} of 84 days recorded. This tracks quiz activity, not total study hours.") }
+                items(range.chunked(7)) { week ->
+                    Row(horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                        week.forEach { day ->
+                            val active = day.toString() in days
+                            Column(Modifier.weight(1f).height(35.dp).background(if (active) Color(0xFF4F8A70) else Color(0xFFE7E8EC), RoundedCornerShape(5.dp)), verticalArrangement = Arrangement.Center, horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                                Text(day.dayOfMonth.toString(), fontSize = 9.sp, color = if (active) Color.White else Muted)
+                            }
+                        }
+                    }
+                }
             }
         }
         "formula" -> Page {
@@ -148,13 +198,16 @@ internal fun ToolsScreen() {
         }
         else -> Page {
             item { ScreenHeading("Study Tools", "Extra tools connected to your existing NEET-OS data") }
+            item { Tile("Alarm & JARVIS reminders", "Morning alarm · hourly nudges · roast intensity · daily target") { page = "reminders" } }
             item { Tile("Smart Revision", "Due topics from your Study Plan · 1/3/7/15/30-day checkpoints") { page = "revision" } }
             item { Tile("DPP Coverage Audit", "${bank.size} bundled questions · check every topic against the 20-question target") { page = "coverage" } }
             item { Tile("Mistake Notebook", "${prefs.getStringSet("mistakes", emptySet()).orEmpty().size} saved incorrect questions · review and clear when learned") { page = "mistakes" } }
             item { Tile("PYQ Bank", "${bank.count { it.type.equals("pyq", true) }} PYQ-tagged questions in the current bank") { page = "pyq" } }
             item { Tile("NCERT Biology Practice", "Practice available Biology questions; exact line mapping is pending") { page = "ncert" } }
             item { Tile("Formula & Reaction Bank", "Physics formulas, Chemistry basics and Biology recall cards") { page = "formula" } }
-            item { Tile("Analytics", "Subject-wise attempts and accuracy") { page = "stats" } }
+            item { Tile("Analytics + Weak Chapter Detector", "Subject and chapter accuracy · lowest-performing chapters first") { page = "stats" } }
+            item { Tile("Active Recall Flashcards", "Reveal answers and explanations from your existing question bank") { page = "flashcards" } }
+            item { Tile("Study Consistency Heatmap", "84-day activity calendar based on recorded quiz attempts") { page = "heatmap" } }
         }
     }
 }

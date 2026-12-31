@@ -1,6 +1,8 @@
 package com.rishi.neetos
 
 import androidx.activity.compose.BackHandler
+import android.content.Intent
+import androidx.core.content.FileProvider
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.clickable
@@ -20,6 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.json.JSONArray
 import java.time.LocalDate
+import java.io.File
 
 @Composable
 internal fun BooksScreen(onExit: () -> Unit) {
@@ -28,6 +31,9 @@ internal fun BooksScreen(onExit: () -> Unit) {
     var json by remember { mutableStateOf(if (file.exists()) file.readText() else context.assets.open("books.json").bufferedReader().use { it.readText() }) }
     var open by remember { mutableIntStateOf(-1) }
     var lab by remember { mutableStateOf(false) }
+    var diagrams by remember { mutableStateOf(false) }
+    var diagramsFor by remember { mutableStateOf<String?>(null) }
+    val withDiagrams = remember { chaptersWithDiagrams(context) }
     var message by remember { mutableStateOf("${JSONArray(json).length()} note sections available") }
     val prefs = remember { context.getSharedPreferences("neetos_notes_marks", android.content.Context.MODE_PRIVATE) }
     var markColor by remember { mutableStateOf("#FFF59D") }
@@ -43,15 +49,41 @@ internal fun BooksScreen(onExit: () -> Unit) {
         } catch (_: Exception) { message = "Invalid notes file. Existing notes were kept." }
     }
     val all = remember(json) { JSONArray(json).let { a -> List(a.length()) { a.getJSONArray(it) } } }
-    BackHandler { when { lab -> lab = false; open >= 0 -> open = -1; else -> onExit() } }
+    BackHandler { when { diagrams -> diagrams = false; lab -> lab = false; open >= 0 -> open = -1; else -> onExit() } }
     if (lab) {
         RecallLab(all) { lab = false }
+        return
+    }
+    if (diagrams) {
+        DiagramLibrary(diagramsFor) { diagrams = false }
         return
     }
     val b = all.getOrNull(open)
     Page {
         if (b == null) {
             item { ScreenHeading("RISHI NOTES", "Your notes · NCERT first, then detailed Hinglish explanation") }
+            item {
+                Tile("Open NEET Master Short Notes 📚", "Class 11 + 12 · Biology, Physics & Chemistry · concise concepts, formulas, examples and NEET traps") {
+                    try {
+                        val target = File(context.cacheDir, "NEET_Master_Notes_Class11_12_All_Subjects.pdf")
+                        context.assets.open("NEET_Master_Notes_Class11_12_All_Subjects.pdf").use { input -> target.outputStream().use { output -> input.copyTo(output) } }
+                        val uri = FileProvider.getUriForFile(context, "${context.packageName}.files", target)
+                        val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/pdf").addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_ACTIVITY_NO_HISTORY)
+                        context.startActivity(Intent.createChooser(intent, "Open NEET Master Notes"))
+                    } catch (_: Exception) { message = "PDF viewer not available. The notes PDF is included in the app package." }
+                }
+            }
+            item {
+                Column(Modifier.fillMaxWidth().background(Color(0xFFF8FAFF), RoundedCornerShape(14.dp)).border(1.dp, Color(0xFFDCE5F4), RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Text("OFFICIAL NCERT SOURCE", color = Color(0xFF243B63), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                    Text("Textbook concepts ko apni official NCERT book se cross-check karo. Is app ke concept notes paraphrased hain; verified page/line citations abhi available nahi hain.", color = Color(0xFF526174), fontSize = 11.sp, lineHeight = 16.sp)
+                    TextButton(onClick = {
+                        try {
+                            context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://ncert.nic.in/textbook.php")))
+                        } catch (_: Exception) { message = "NCERT website open nahi hui. Browser mein ncert.nic.in/textbook.php kholo." }
+                    }) { Text("Open official NCERT textbooks ↗", color = Color(0xFF24559A), fontWeight = FontWeight.SemiBold) }
+                }
+            }
             item {
                 Column(Modifier.fillMaxWidth().background(Color(0xFFF4F6FA), RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("POINT HIGHLIGHTER", color = Color(0xFF171A21), fontWeight = FontWeight.Bold, fontSize = 12.sp)
@@ -65,12 +97,15 @@ internal fun BooksScreen(onExit: () -> Unit) {
                 }
             }
             item { InfoCard("Funny Memory Notes 😂", "Padhai ko yaadgaar banao: concept ko simple Hinglish mein samjho, daily-life example se connect karo, phir apna funny memory hook banao. Scientific facts aur NEET exceptions ko hamesha priority do.") }
+            item { Tile("Diagram & Explanation 🔬", "Biology · Physics · Chemistry · labelled diagrams · Hinglish explanation · Label Test") { diagramsFor = null; diagrams = true } }
             item { Tile("Funny Recall Lab 🎮", "Flashcards · rapid recall · spaced revision tracker") { lab = true } }
             item { Tile("Import updated notes", message) { picker.launch("*/*") } }
             items(all.size) { i -> Tile(all[i].getString(1), "${all[i].getString(0)} · ${all[i].getJSONArray(2).length()} topic notes") { open = i } }
         } else {
             item { TextButton(onClick = { open = -1 }) { Text("‹ All Study Material") } }
             item { ScreenHeading(b.getString(1), "Key concepts · explanation · example · NEET traps") }
+            val chapterKey = "${b.getString(0)}|${b.getString(1)}"
+            if (chapterKey in withDiagrams) item { Tile("Diagram dekho 🔬", "${b.getString(1)} ke labelled diagrams") { diagramsFor = chapterKey; diagrams = true } }
             item {
                 Column(Modifier.fillMaxWidth().background(Color(0xFFF4F6FA), RoundedCornerShape(14.dp)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text("HIGHLIGHT TOOL", color = Color(0xFF17243A), fontWeight = FontWeight.Bold, fontSize = 11.sp)
@@ -95,10 +130,7 @@ internal fun BooksScreen(onExit: () -> Unit) {
                 val markKey = "${b.getString(0)}:${b.getString(1)}:$i"
                 val savedMark = remember(marksVersion, markKey) { prefs.getString(markKey, null) }
                 val detail = buildString {
-                    if (explanation.isNotBlank()) append("\nEasy explanation: $explanation\n")
-                    if (example.isNotBlank()) append("\nDaily-life example: $example\n")
-                    if (trap.isNotBlank()) append("\nNEET trap: $trap")
-                    if (isBlank()) append(raw)
+                    append(explanation.ifBlank { if (key.isBlank()) raw else "" })
                 }
                 Column(
                     Modifier.fillMaxWidth()
@@ -123,7 +155,7 @@ internal fun BooksScreen(onExit: () -> Unit) {
                     }
                     Row(Modifier.fillMaxWidth().background(Color(0xFFF1F4F8), RoundedCornerShape(10.dp)).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         TextButton(onClick = { slide.intValue = 0 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(vertical = 4.dp)) {
-                            Text(if (slide.intValue == 0) "● NCERT PAGE" else "1 · NCERT", color = Color(0xFF243B63), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Text(if (slide.intValue == 0) "● NCERT CONCEPT" else "1 · NCERT", color = Color(0xFF243B63), fontSize = 10.sp, fontWeight = FontWeight.Bold)
                         }
                         TextButton(onClick = { slide.intValue = 1 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(vertical = 4.dp)) {
                             Text(if (slide.intValue == 1) "● RISHI NOTES" else "2 · EXPLAIN", color = Color(0xFF243B63), fontSize = 10.sp, fontWeight = FontWeight.Bold)
@@ -132,33 +164,38 @@ internal fun BooksScreen(onExit: () -> Unit) {
                     if (slide.intValue == 0) {
                         Column(Modifier.fillMaxWidth().background(Color(0xFFFFFEFA), RoundedCornerShape(12.dp)).border(1.dp, Color(0xFFE9E2D2), RoundedCornerShape(12.dp)).padding(13.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
                             Text("SLIDE 1  /  NCERT CONNECTION", color = Color(0xFF9A6B18), fontWeight = FontWeight.ExtraBold, fontSize = 10.sp, letterSpacing = 0.8.sp)
-                            Text("Read the textbook concept", color = Color(0xFF1F3558), fontWeight = FontWeight.Bold, fontSize = 16.sp, fontFamily = FontFamily.Cursive)
+                            Text("Read the textbook concept", color = Color(0xFF1F3558), fontWeight = FontWeight.Bold, fontSize = 16.sp, fontFamily = NotesHand)
                             Box(Modifier.fillMaxWidth().height(2.dp).background(Color(0xFFE8C86C)))
-                            Text(key.ifBlank { raw.lines().firstOrNull { it.isNotBlank() && !it.startsWith("EXPLANATION:") && !it.startsWith("EXAMPLE:") && !it.startsWith("NEET TRAP:") }?.removePrefix("KEY LINE:")?.trim().orEmpty() }, color = Color(0xFF202B3B), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 23.sp, fontFamily = FontFamily.Cursive,
-                                modifier = Modifier.fillMaxWidth().background(savedMark?.let { Color(android.graphics.Color.parseColor(it)) } ?: Color.Transparent, RoundedCornerShape(6.dp)).padding(5.dp))
+                            Text(key.ifBlank { raw.lines().firstOrNull { it.isNotBlank() && !it.startsWith("EXPLANATION:") && !it.startsWith("EXAMPLE:") && !it.startsWith("NEET TRAP:") }?.removePrefix("KEY LINE:")?.trim().orEmpty() }, color = Color(0xFF202B3B), fontWeight = FontWeight.SemiBold, fontSize = 15.sp, lineHeight = 23.sp, fontFamily = NotesHand,
+                                modifier = Modifier.fillMaxWidth().background(savedMark?.let { Color(android.graphics.Color.parseColor(it)) } ?: Color(0xFFFFF59D), RoundedCornerShape(6.dp)).padding(5.dp))
                             Box(Modifier.fillMaxWidth().background(Color(0xFFFFF1B8), RoundedCornerShape(7.dp)).padding(9.dp)) {
-                                Text("★ IMPORTANT NCERT POINT", color = Color(0xFF6F5112), fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                                    Text("★ SHORT REVISION NOTES", color = Color(0xFF6F5112), fontWeight = FontWeight.Bold, fontSize = 11.sp)
+                                    explanation.split(". ").filter { it.isNotBlank() }.forEach { Text("• ${it.trim().removeSuffix(".")}", color = Color(0xFF3D3320), fontSize = 13.sp, lineHeight = 19.sp) }
+                                }
                             }
-                            Text("This is an NCERT-aligned paraphrase, not a verbatim textbook extract. Match it with the corresponding passage in your official NCERT book.", color = Color(0xFF667085), fontSize = 10.sp, lineHeight = 15.sp)
+                            Text("PARAPHRASED REVISION NOTE, not textbook text. Verified NCERT page reference: not yet available. Match it with your official NCERT book.", color = Color(0xFF667085), fontSize = 10.sp, lineHeight = 15.sp)
                         }
                     } else {
                         // Keep slide text readable even if a parent screen applies a white/dark-theme content colour.
                         CompositionLocalProvider(LocalContentColor provides Color(0xFF202B3B)) {
                         Column(Modifier.fillMaxWidth().background(Color(0xFFF8FAFF), RoundedCornerShape(12.dp)).border(1.dp, Color(0xFFDCE5F4), RoundedCornerShape(12.dp)).padding(13.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                             Text("SLIDE 2  /  RISHI NOTES EXPLANATION", color = Color(0xFF24559A), fontWeight = FontWeight.ExtraBold, fontSize = 10.sp, letterSpacing = 0.6.sp)
-                            Text("Samjho step-by-step ✍️", color = Color(0xFF172F55), fontWeight = FontWeight.Bold, fontSize = 17.sp, fontFamily = FontFamily.Cursive)
+                            Text("Samjho step-by-step ✍️", color = Color(0xFF172F55), fontWeight = FontWeight.Bold, fontSize = 17.sp, fontFamily = NotesHand)
                             Box(Modifier.fillMaxWidth().height(2.dp).background(Color(0xFF3D70B2)))
-                            Text(detail.trim(), color = Color(0xFF202B3B), fontSize = 14.sp, lineHeight = 22.sp, fontFamily = FontFamily.Cursive)
+                            Text(detail.trim(), color = Color(0xFF202B3B), fontSize = 14.sp, lineHeight = 22.sp, fontFamily = NotesHand)
                             if (example.isNotBlank()) {
                                 Column(Modifier.fillMaxWidth().background(Color(0xFFEAF6EE), RoundedCornerShape(9.dp)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                     Text("REAL-LIFE EXAMPLE", color = Color(0xFF28734A), fontWeight = FontWeight.ExtraBold, fontSize = 10.sp)
-                                    Text(example, color = Color(0xFF203B2D), fontSize = 13.sp, lineHeight = 20.sp, fontFamily = FontFamily.Cursive)
+                                    Text(example, color = Color(0xFF203B2D), fontSize = 13.sp, lineHeight = 20.sp, fontFamily = NotesHand)
                                 }
                             }
                             Column(Modifier.fillMaxWidth().background(Color(0xFFFFF0F0), RoundedCornerShape(9.dp)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text("NEET ALERT  ⚠", color = Color(0xFFB33C3C), fontWeight = FontWeight.ExtraBold, fontSize = 10.sp)
-                                Text(trap.ifBlank { "Is concept ko NCERT ke examples aur exceptions ke saath revise karo." }, color = Color(0xFF542929), fontSize = 13.sp, lineHeight = 20.sp, fontFamily = FontFamily.Cursive)
+                                Text(trap.ifBlank { "Is concept ko NCERT ke examples aur exceptions ke saath revise karo." }, color = Color(0xFF542929), fontSize = 13.sp, lineHeight = 20.sp, fontFamily = NotesHand)
                             }
+                            val words = keywords(key.ifBlank { explanation })
+                            if (words.isNotEmpty()) Text("KEY WORDS  •  ${words.joinToString(" · ")}", color = Color(0xFF243B63), fontSize = 12.sp, lineHeight = 18.sp)
                             Text("MEMORY HOOK  •  ${funnyHook(b.getString(1))}", color = Color(0xFF8A5A13), fontWeight = FontWeight.Bold, fontSize = 12.sp, lineHeight = 18.sp)
                         }
                         }
@@ -229,6 +266,11 @@ private data class RecallCard(val subject: String, val chapter: String, val topi
     val back: String get() = raw
 }
 
+private val commonWords = setOf("about", "after", "also", "because", "before", "between", "called", "their", "there", "these", "which", "while", "where", "when", "with", "from", "into", "that", "this", "only", "other", "through", "during", "such", "show", "shows", "each", "have")
+
+private fun keywords(text: String): List<String> = text.split(Regex("[^A-Za-z0-9\\-]+"))
+    .filter { it.length > 4 && it.lowercase() !in commonWords }.distinctBy { it.lowercase() }.take(6)
+
 private fun funnyHook(chapter: String): String = when {
     chapter.contains("Photosynthesis", true) -> "Plant ka apna solar-powered kitchen—light aayi, chef mode ON!"
     chapter.contains("Cell", true) -> "Cell ko mini-city samjho: har organelle ki apni duty!"
@@ -237,3 +279,6 @@ private fun funnyHook(chapter: String): String = when {
     chapter.contains("Motion", true) -> "Motion mein position badli, warna object bas pose de raha hai."
     else -> "Is chapter ke concept ko ek funny daily-life scene se jodo—aur fact bilkul sahi rakho!"
 }
+
+// Saaf, seedhi student jaisi likhawat (cursive nahi)
+private val NotesHand = FontFamily(android.graphics.Typeface.create("casual", android.graphics.Typeface.NORMAL))

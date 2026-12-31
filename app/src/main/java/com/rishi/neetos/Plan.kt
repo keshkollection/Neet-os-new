@@ -45,10 +45,14 @@ fun PlanScreen() {
     val picker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) message = try {
             val text = context.contentResolver.openInputStream(uri)!!.bufferedReader().use { it.readText() }
-            val count = parse(text).size
+            val parsed = parse(text)
+            require(parsed.isNotEmpty()) { "No questions found" }
+            require(parsed.all { it.options.size == 4 && it.answer in 0..3 && it.text.isNotBlank() && it.why.isNotBlank() }) {
+                "Every imported MCQ must have 4 options, a valid answer and an explanation"
+            }
             context.filesDir.resolve("imported.json").writeText(text)
             refresh++
-            "$count questions imported"
+            "${parsed.size} validated questions imported"
         } catch (e: Exception) {
             "Import failed: check the file format"
         }
