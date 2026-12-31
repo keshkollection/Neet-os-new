@@ -33,7 +33,7 @@ internal fun BooksScreen(onExit: () -> Unit) {
     var lab by remember { mutableStateOf(false) }
     var diagrams by remember { mutableStateOf(false) }
     var diagramsFor by remember { mutableStateOf<String?>(null) }
-    val withDiagrams = chapterIdsWithDiagrams(context)
+    val withDiagrams = chaptersWithDiagrams(context)
     var message by remember { mutableStateOf("${JSONArray(json).length()} note sections available") }
     val prefs = remember { context.getSharedPreferences("neetos_notes_marks", android.content.Context.MODE_PRIVATE) }
     var markColor by remember { mutableStateOf("#FFF59D") }
