@@ -3,6 +3,10 @@ package com.rishi.neetos
 import android.content.Context
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -57,7 +61,7 @@ private fun record(c: Context, q: Question, correct: Boolean) {
 @Composable
 internal fun Tile(title: String, detail: String, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(16.dp)).clickable(onClick = onClick).padding(16.dp)) {
-        Text(title, color = Color(0xFF171A21), fontWeight = FontWeight.Bold, fontSize = 16.sp)
+        Text(title, color = AppInk, fontWeight = FontWeight.Bold, fontSize = 16.sp)
         Text(detail, color = Muted, fontSize = 12.sp)
     }
 }
@@ -114,44 +118,214 @@ internal fun Quiz(questions: List<Question>, timeLimitSeconds: Int? = null, defe
         return
     }
     val q = questions[index]
+    val palette = LocalAppPalette.current
+    val letters = listOf("A", "B", "C", "D")
+    val progress = (index + 1).toFloat() / questions.size.coerceAtLeast(1).toFloat()
     Page {
-        item { ScreenHeading("Question ${index + 1} of ${questions.size}", "${q.subject} · ${q.chapter}" + if (q.topic.isNotBlank() && !q.options[q.answer].startsWith(q.topic.take(40))) " · ${q.topic}" else "") }
-        if (timeLimitSeconds != null) item {
-            val mins = (remaining.coerceAtLeast(0) / 60).toString().padStart(2, '0')
-            val secs = (remaining.coerceAtLeast(0) % 60).toString().padStart(2, '0')
-            Text("TIME LEFT  $mins:$secs", color = Color(0xFFA17C43), fontWeight = FontWeight.Bold, textAlign = TextAlign.End, modifier = androidx.compose.ui.Modifier.fillMaxWidth())
-        }
-        item { Text(q.text, color = Color(0xFF171A21), fontSize = 17.sp, fontWeight = FontWeight.Bold) }
-        items(q.options.size) { i ->
-            val colour = when {
-                checked && i == q.answer -> Color(0xFFD9F5E5)
-                checked && i == picked -> Color(0xFFFFE0E5)
-                picked == i -> Color(0xFFE8ECFF)
-                else -> Surface2
-            }
-            Text(q.options[i], color = Color(0xFF171A21), modifier = Modifier.fillMaxWidth().background(colour, RoundedCornerShape(12.dp)).clickable(enabled = !checked) { picked = i }.padding(14.dp))
-        }
-        if (checked) item {
-            InfoCard(if (picked == q.answer) "Sahi hai!" else "Galat, koi nahi", q.why)
-            TextButton(onClick = { askDoubt(context, q) }) { Text("Ask doubt") }
-        }
+        // Play Store-grade Quiz HUD: progress + timer + score badge
         item {
-            Button(enabled = picked >= 0, modifier = Modifier.fillMaxWidth(), onClick = {
-                if (deferAnswers) {
-                    selectedAnswers[index] = picked
-                    index++; picked = -1; checked = false
-                } else if (!checked) {
-                    val correct = picked == q.answer
-                    score += if (correct) 4 else -1
-                    record(context, q, correct)
-                    if (correct) correctCount++ else missed.add(q)
-                    checked = true
-                } else {
-                    index++; picked = -1; checked = false
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        "Q${index + 1} / ${questions.size}",
+                        color = palette.ink,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        if (timeLimitSeconds != null) {
+                            val mins = (remaining.coerceAtLeast(0) / 60).toString().padStart(2, '0')
+                            val secs = (remaining.coerceAtLeast(0) % 60).toString().padStart(2, '0')
+                            Text(
+                                "$mins:$secs",
+                                color = palette.onAccent,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.ExtraBold,
+                                modifier = Modifier
+                                    .background(palette.yellow, RoundedCornerShape(50))
+                                    .padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                        Text(
+                            "Score $score",
+                            color = palette.onAccent,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.ExtraBold,
+                            modifier = Modifier
+                                .background(palette.lavender, RoundedCornerShape(50))
+                                .padding(horizontal = 10.dp, vertical = 4.dp)
+                        )
+                    }
                 }
-            }) { Text(if (deferAnswers) "Save & Next" else if (checked) "Next" else "Check answer") }
+                LinearProgressIndicator(
+                    progress = { progress },
+                    modifier = Modifier.fillMaxWidth().height(7.dp).clip(RoundedCornerShape(50)),
+                    color = palette.pink,
+                    trackColor = palette.surfaceSoft
+                )
+            }
         }
-        item { TextButton(onClick = { if (deferAnswers) selectedAnswers[index] = -1 else missed.add(q); index++; picked = -1; checked = false }, enabled = !checked) { Text("Skip") } }
+        // Question card with subject chip
+        item {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .background(palette.surface, RoundedCornerShape(24.dp))
+                    .border(1.dp, palette.border, RoundedCornerShape(24.dp))
+                    .padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Text(
+                    "${q.subject} · ${q.chapter}",
+                    color = palette.onAccent,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier
+                        .background(palette.surfaceSoft, RoundedCornerShape(50))
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                )
+                Text(
+                    q.text,
+                    color = palette.ink,
+                    fontSize = 17.sp,
+                    lineHeight = 24.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
+        // Lettered option tiles (A / B / C / D)
+        items(q.options.size) { i ->
+            val isCorrectOpt = checked && i == q.answer
+            val isWrongPick = checked && i == picked && i != q.answer
+            val isSelected = !checked && picked == i
+            val bgColor = when {
+                isCorrectOpt -> if (palette.isDark) Color(0xFF1F4432) else Color(0xFFD9F5E5)
+                isWrongPick -> if (palette.isDark) Color(0xFF4A2128) else Color(0xFFFFE0E5)
+                isSelected -> palette.surfaceSoft
+                else -> palette.surface
+            }
+            val borderColor = when {
+                isCorrectOpt -> Color(0xFF2E9E66)
+                isWrongPick -> Color(0xFFD84C63)
+                isSelected -> if (palette.isDark) palette.lavender else palette.ink
+                else -> palette.border
+            }
+            val textColor = when {
+                isCorrectOpt -> if (palette.isDark) Color(0xFFD9F5E5) else Color(0xFF163D2A)
+                isWrongPick -> if (palette.isDark) Color(0xFFFFE0E5) else Color(0xFF5A1D27)
+                else -> palette.ink
+            }
+            val badgeBg = when {
+                isCorrectOpt -> Color(0xFF2E9E66)
+                isWrongPick -> Color(0xFFD84C63)
+                isSelected -> if (palette.isDark) palette.lavender else palette.ink
+                else -> palette.surfaceSoft
+            }
+            val badgeText = when {
+                isCorrectOpt -> Color.White
+                isWrongPick -> Color.White
+                isSelected -> if (palette.isDark) palette.onAccent else Color.White
+                else -> palette.ink
+            }
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .pressBounce(0.98f)
+                    .background(bgColor, RoundedCornerShape(18.dp))
+                    .border(if (isSelected || isCorrectOpt || isWrongPick) 1.6.dp else 1.dp, borderColor, RoundedCornerShape(18.dp))
+                    .clickable(enabled = !checked) { picked = i }
+                    .padding(horizontal = 14.dp, vertical = 13.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Box(
+                    Modifier.size(30.dp).background(badgeBg, CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        if (isCorrectOpt) "✓" else if (isWrongPick) "✕" else letters.getOrElse(i) { "${i + 1}" },
+                        color = badgeText,
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+                Text(q.options[i], color = textColor, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
+            }
+        }
+        // Structured explanation card
+        if (checked) item {
+            val ok = picked == q.answer
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .background(if (ok) palette.mint else palette.pink, RoundedCornerShape(20.dp))
+                    .padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Text(
+                    if (ok) "CORRECT  ·  +4 MARKS" else "REVIEW  ·  −1 MARK",
+                    color = palette.onAccent,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    letterSpacing = 0.8.sp
+                )
+                Text(q.why, color = palette.onAccent, fontSize = 13.sp, lineHeight = 19.sp, fontWeight = FontWeight.Medium)
+                TextButton(
+                    onClick = { askDoubt(context, q) },
+                    contentPadding = PaddingValues(0.dp)
+                ) {
+                    Text("Ask JARVIS about this →", color = palette.onAccent, fontSize = 12.sp, fontWeight = FontWeight.ExtraBold)
+                }
+            }
+        }
+        // Clean bottom actions
+        item {
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (!checked) {
+                    OutlinedButton(
+                        onClick = {
+                            if (deferAnswers) selectedAnswers[index] = -1 else missed.add(q)
+                            index++; picked = -1; checked = false
+                        },
+                        shape = RoundedCornerShape(50),
+                        modifier = Modifier.height(48.dp)
+                    ) { Text("Skip", fontWeight = FontWeight.Bold) }
+                }
+                Button(
+                    enabled = picked >= 0,
+                    modifier = Modifier.weight(1f).height(48.dp),
+                    shape = RoundedCornerShape(50),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (palette.isDark) palette.lavender else palette.ink,
+                        contentColor = if (palette.isDark) palette.onAccent else Color.White
+                    ),
+                    onClick = {
+                        if (deferAnswers) {
+                            selectedAnswers[index] = picked
+                            index++; picked = -1; checked = false
+                        } else if (!checked) {
+                            val correct = picked == q.answer
+                            score += if (correct) 4 else -1
+                            record(context, q, correct)
+                            if (correct) correctCount++ else missed.add(q)
+                            checked = true
+                        } else {
+                            index++; picked = -1; checked = false
+                        }
+                    }
+                ) {
+                    Text(
+                        if (deferAnswers) "Save & Next →" else if (checked) "Next question →" else "Check answer",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+            }
+        }
     }
 }
 
@@ -206,7 +380,7 @@ fun StudyScreen() {
             Column(Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(14.dp)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Checkbox(checked = done["$open/$chapter"], onCheckedChange = { done["$open/$chapter"] = it })
-                    Text(chapter, color = Color(0xFF171A21), fontSize = 13.sp, modifier = Modifier.weight(1f))
+                    Text(chapter, color = AppInk, fontSize = 13.sp, modifier = Modifier.weight(1f))
                     if (chapterQuestions.isNotEmpty()) TextButton(onClick = { quiz = chapterQuestions }) { Text("DPP (${chapterQuestions.size})") }
                 }
                 Text("${entry.topics.size} listed study topics · ${chapterQuestions.size} questions currently available", color = Muted, fontSize = 10.sp, modifier = Modifier.padding(start = 12.dp))

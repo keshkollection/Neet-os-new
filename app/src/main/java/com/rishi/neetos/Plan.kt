@@ -1,5 +1,7 @@
 package com.rishi.neetos
 
+import androidx.compose.foundation.background
+import androidx.compose.ui.unit.sp
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -64,7 +66,14 @@ fun PlanScreen() {
     val mock = if (today.monthValue in 3..4) bank else week.flatMap { of(it) }.distinct()
 
     Page {
-        item { ScreenHeading("Study Plan", "Topic-wise DPP · next-day revision · timed mock · offline bank") }
+        item {
+            androidx.compose.foundation.layout.Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                androidx.compose.material3.Text("Study ", fontSize = 30.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold)
+                androidx.compose.material3.Text("plan", fontSize = 30.sp, fontWeight = androidx.compose.ui.text.font.FontWeight.ExtraBold,
+                    modifier = androidx.compose.ui.Modifier.background(AppLavender, androidx.compose.foundation.shape.RoundedCornerShape(10.dp)).padding(horizontal = 8.dp))
+            }
+        }
+        item { WeekChart() }
         item { InfoCard("This week: ${thisWeek().title}", thisWeek().text) }
         item { InfoCard("Offline question bank", "${bank.size} total MCQs · ${bank.count { it.type == "dpp" }} DPP · ${bank.count { it.type == "neet" }} NEET-style · ${bank.count { it.type == "pyq" }} verified PYQs. No question is labelled as a verified PYQ without a traceable exam source.") }
         item {

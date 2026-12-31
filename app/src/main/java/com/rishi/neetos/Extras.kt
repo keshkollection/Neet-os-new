@@ -1,5 +1,6 @@
 package com.rishi.neetos
 
+import androidx.compose.ui.unit.sp
 import android.app.DatePickerDialog
 import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -67,6 +68,17 @@ private fun streakOf(days: Set<String>): Int {
     return count
 }
 
+@OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
+@Composable
+private fun PastelCard(title: String, sub: String, color: androidx.compose.ui.graphics.Color, ink: androidx.compose.ui.graphics.Color = AppInk, onClick: () -> Unit) {
+    androidx.compose.material3.Surface(onClick = onClick, modifier = Modifier.fillMaxWidth(), color = color, contentColor = ink, shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)) {
+        Column(Modifier.padding(16.dp)) {
+            Text(title, fontWeight = FontWeight.ExtraBold, fontSize = 18.sp)
+            Text(sub, fontSize = 12.sp)
+        }
+    }
+}
+
 @Composable
 internal fun ExtrasPanel() {
     val context = LocalContext.current
@@ -78,6 +90,7 @@ internal fun ExtrasPanel() {
     var question by remember { mutableStateOf("") }
     var answer by remember { mutableStateOf("") }
     var showBook by remember { mutableStateOf(false) }
+    var showAddMistake by remember { mutableStateOf(false) }
     var status by remember { mutableStateOf("") }
     var lastBackup by remember { mutableStateOf(prefs.getString("last_backup", "") ?: "") }
     val list = (0 until mistakes.length()).map { mistakes.getJSONObject(it) }
@@ -104,34 +117,44 @@ internal fun ExtrasPanel() {
 
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         val left = if (exam.isEmpty()) null else ChronoUnit.DAYS.between(LocalDate.now(), LocalDate.parse(exam))
-        InfoCard("NEET countdown", if (left == null) "Exam date set karo" else "$left din bache hain ($exam)")
-        OutlinedButton(onClick = {
+        PastelCard("NEET countdown", if (left == null) "Exam date set karne ke liye tap karo" else "$left din bache hain", AppInk, androidx.compose.ui.graphics.Color.White) {
             val now = LocalDate.now()
             DatePickerDialog(context, { _, y, m, d ->
                 exam = LocalDate.of(y, m + 1, d).toString()
                 prefs.edit().putString("exam", exam).apply()
             }, now.year, now.monthValue - 1, now.dayOfMonth).show()
-        }) { Text("Date chuno") }
-
-        InfoCard("Streak", "${streakOf(days)} din")
+        }
         val today = LocalDate.now().toString()
-        Button(enabled = today !in days, onClick = {
+        PastelCard("Study streak: ${streakOf(days)} din", if (today in days) "Aaj ho gaya" else "Aaj padh liya? Tap karo", AppYellow) {
             days = days + today
             prefs.edit().putStringSet("days", days).apply()
-        }) { Text(if (today in days) "Aaj ho gaya" else "Aaj padh liya") }
-
+        }
         val weak = list.groupingBy { it.getString("c") }.eachCount().entries.sortedByDescending { it.value }.take(5)
-        InfoCard("Weak chapters", if (weak.isEmpty()) "Galtiyan add karoge to yahan dikhega" else weak.joinToString("\n") { "${it.key}: ${it.value} galti" })
+        PastelCard("Galtiyan revise karo", if (weak.isEmpty()) "Neeche Galti notebook mein pehli galti likho" else weak.joinToString("\n") { "${it.key}: ${it.value} galti" }, AppPink) { showBook = true }
 
-        Text("Galti notebook", fontWeight = FontWeight.Bold)
-        OutlinedTextField(chapter, { chapter = it }, Modifier.fillMaxWidth(), label = { Text("Chapter") }, singleLine = true)
-        OutlinedTextField(question, { question = it }, Modifier.fillMaxWidth(), label = { Text("Galat sawaal") })
-        OutlinedTextField(answer, { answer = it }, Modifier.fillMaxWidth(), label = { Text("Sahi jawab / wajah") })
-        Button(enabled = chapter.isNotBlank() && question.isNotBlank(), onClick = {
-            saveMistakes(list + JSONObject().put("c", chapter.trim()).put("q", question.trim()).put("a", answer.trim()))
-            question = ""
-            answer = ""
-        }) { Text("Galti save karo") }
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
+        ) {
+            Text("Galti notebook (${list.size})", fontWeight = FontWeight.ExtraBold)
+            TextButton(onClick = { showAddMistake = !showAddMistake }) {
+                Text(if (showAddMistake) "Close" else "+ Add mistake", fontWeight = FontWeight.Bold)
+            }
+        }
+        androidx.compose.animation.AnimatedVisibility(visible = showAddMistake) {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedTextField(chapter, { chapter = it }, Modifier.fillMaxWidth(), label = { Text("Chapter") }, singleLine = true)
+                OutlinedTextField(question, { question = it }, Modifier.fillMaxWidth(), label = { Text("Galat sawaal") })
+                OutlinedTextField(answer, { answer = it }, Modifier.fillMaxWidth(), label = { Text("Sahi jawab / wajah") })
+                Button(enabled = chapter.isNotBlank() && question.isNotBlank(), onClick = {
+                    saveMistakes(list + JSONObject().put("c", chapter.trim()).put("q", question.trim()).put("a", answer.trim()))
+                    question = ""
+                    answer = ""
+                    showAddMistake = false
+                }) { Text("Galti save karo") }
+            }
+        }
         TextButton(onClick = { showBook = !showBook }) { Text(if (showBook) "Chhupao" else "Saari galtiyan (${list.size})") }
         if (showBook) list.forEachIndexed { index, item ->
             var reveal by remember(item.toString()) { mutableStateOf(false) }

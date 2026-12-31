@@ -4,8 +4,16 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -14,28 +22,35 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
+import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.LightMode
+import androidx.compose.material.icons.outlined.Notifications
+import androidx.compose.material.icons.outlined.Schedule
+import androidx.compose.material.icons.rounded.NorthEast
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.platform.LocalView
+import androidx.core.view.WindowCompat
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import java.time.LocalDate
-import java.time.LocalTime
-import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-private val Bg = Color(0xFFF7F5F0)
-internal val Surface = Color(0xFFFFFFFF)
-internal val Surface2 = Color(0xFFE9E7FF)
-private val Purple = Color(0xFF4F3CC9)
-private val Cyan = Color(0xFFE8710A)
-internal val Muted = Color(0xFF77766F)
+private val Bg = AppBg
+internal val Surface = AppSurface
+internal val Surface2 = AppSurfaceSoft
+private val Purple = AppInk
+private val Cyan = AppInk
+internal val Muted = AppMuted
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -65,48 +80,179 @@ internal fun rememberTicks(prefix: String): Ticks {
 
 private data class Tab(val label: String, val icon: ImageVector)
 private val tabs = listOf(
-    Tab("Routine", Icons.Default.CalendarMonth), Tab("Home", Icons.Default.Home),
-    Tab("Study", Icons.Default.MenuBook), Tab("Plan", Icons.Default.Bolt),
-    Tab("Tools", Icons.Default.Build), Tab("JARVIS", Icons.Default.SmartToy)
+    Tab("Routine", Icons.Default.CalendarMonth),
+    Tab("Home", Icons.Default.Home),
+    Tab("Study", Icons.Default.MenuBook),
+    Tab("Plan", Icons.Default.Bolt),
+    Tab("Tools", Icons.Default.Build),
+    Tab("JARVIS", Icons.Default.SmartToy)
 )
 
 @Composable
 private fun NeetOsApp() {
-    var selected by remember { mutableIntStateOf(0) }
+    val context = LocalContext.current
+    val themePrefs = remember { context.getSharedPreferences("neetos_theme", Context.MODE_PRIVATE) }
+    var darkMode by remember { mutableStateOf(themePrefs.getBoolean("dark", false)) }
+    val palette = if (darkMode) DarkPalette else LightPalette
+    var selected by remember { mutableIntStateOf(1) }
     var showProfile by remember { mutableStateOf(false) }
-    MaterialTheme(colorScheme = lightColorScheme(primary = Purple, background = Bg, surface = Surface, onBackground = Color(0xFF171A21), onSurface = Color(0xFF171A21))) {
-        Scaffold(containerColor = Bg, bottomBar = {
-            NavigationBar(containerColor = Surface, contentColor = Muted) {
-                tabs.forEachIndexed { index, tab ->
-                    NavigationBarItem(selected = selected == index, onClick = { selected = index },
-                        icon = { Icon(tab.icon, contentDescription = tab.label) },
-                        label = { Text(tab.label, fontSize = 10.sp) },
-                        colors = NavigationBarItemDefaults.colors(selectedIconColor = Purple,
-                            selectedTextColor = Color(0xFF171A21), indicatorColor = Color(0xFFE9E7FF), unselectedIconColor = Muted))
-                }
-            }
-        }) { padding ->
-            Column(Modifier.fillMaxSize().padding(padding).background(Bg)) {
-                if (selected != 5) {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Column {
-                        Text("RISHI NOTES", color = Color(0xFF172B45), fontSize = 21.sp, fontWeight = FontWeight.ExtraBold, letterSpacing = 1.2.sp)
-                        Text("LEARN • UNDERSTAND • REMEMBER", color = Muted, fontSize = 8.sp, letterSpacing = 0.6.sp)
+
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
+            window.statusBarColor = palette.bg.toArgb()
+            window.navigationBarColor = palette.bg.toArgb()
+            val controller = WindowCompat.getInsetsController(window, view)
+            controller.isAppearanceLightStatusBars = !darkMode
+            controller.isAppearanceLightNavigationBars = !darkMode
+        }
+    }
+
+    CompositionLocalProvider(LocalAppPalette provides palette) {
+        MaterialTheme(colorScheme = colorSchemeFor(palette), typography = RishiTypography) {
+            Scaffold(
+                containerColor = palette.bg,
+                bottomBar = {
+                    Box(
+                        Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .padding(horizontal = 16.dp, vertical = 10.dp)
+                    ) {
+                        Row(
+                            Modifier
+                                .fillMaxWidth()
+                                .height(64.dp)
+                                .shadow(12.dp, RoundedCornerShape(36.dp), clip = false)
+                                .clip(RoundedCornerShape(36.dp))
+                                .background(palette.navBg)
+                                .padding(horizontal = 10.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            tabs.forEachIndexed { index, tab ->
+                                if (index == 0) return@forEachIndexed
+                                val isSelected = selected == index || (index == 1 && selected == 0)
+                                val pillColor by animateColorAsState(
+                                    targetValue = if (isSelected) palette.lavender else Color.Transparent,
+                                    animationSpec = tween(220),
+                                    label = "navPill"
+                                )
+                                val iconTint by animateColorAsState(
+                                    targetValue = if (isSelected) palette.onAccent else palette.navInactive,
+                                    animationSpec = tween(220),
+                                    label = "navTint"
+                                )
+                                Box(
+                                    Modifier
+                                        .size(46.dp)
+                                        .clip(CircleShape)
+                                        .background(pillColor)
+                                        .clickable { selected = index },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        imageVector = tab.icon,
+                                        contentDescription = tab.label,
+                                        tint = iconTint,
+                                        modifier = Modifier.size(22.dp)
+                                    )
+                                }
+                            }
+                        }
                     }
-                    Box(Modifier.size(40.dp).background(Surface2, CircleShape).clickable { showProfile = !showProfile }, contentAlignment = Alignment.Center) {
-                        Icon(Icons.Default.Person, null, tint = Purple)
+                }
+            ) { padding ->
+                Column(Modifier.fillMaxSize().padding(padding).background(palette.bg)) {
+                    if (selected != 5 && selected != 1) {
+                        Row(
+                            Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Column {
+                                Text(
+                                    "RISHI NOTES",
+                                    color = palette.ink,
+                                    fontSize = 21.sp,
+                                    fontWeight = FontWeight.ExtraBold,
+                                    letterSpacing = 1.sp
+                                )
+                                Text(
+                                    "LEARN • UNDERSTAND • REMEMBER",
+                                    color = palette.muted,
+                                    fontSize = 8.sp,
+                                    letterSpacing = 0.6.sp
+                                )
+                            }
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                Box(
+                                    Modifier
+                                        .size(40.dp)
+                                        .clip(CircleShape)
+                                        .background(palette.surface)
+                                        .border(1.dp, palette.border, CircleShape)
+                                        .clickable {
+                                            darkMode = !darkMode
+                                            themePrefs.edit().putBoolean("dark", darkMode).apply()
+                                        },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        if (darkMode) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
+                                        contentDescription = "Toggle theme",
+                                        tint = palette.ink,
+                                        modifier = Modifier.size(19.dp)
+                                    )
+                                }
+                                Box(
+                                    Modifier
+                                        .size(40.dp)
+                                        .clip(CircleShape)
+                                        .background(palette.surface)
+                                        .border(1.dp, palette.border, CircleShape)
+                                        .clickable { showProfile = !showProfile },
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(Icons.Default.Person, null, tint = palette.ink, modifier = Modifier.size(19.dp))
+                                }
+                            }
+                        }
                     }
-                }
-                }
-                if (showProfile && selected != 5) InfoCard("Profile & cloud account", "Data is saved only on this phone. Cloud sign-in is not available yet.")
-                when (selected) {
-                    1 -> HomeScreen(onPractice = { selected = 3 }, onRoutine = { selected = 0 }, onSyllabus = { selected = 2 })
-                    0 -> RoutineScreen()
-                    2 -> StudyScreen()
-                    3 -> PlanScreen()
-                    4 -> ToolsScreen()
-                    else -> AiTutorScreen()
+                    if (showProfile && selected != 5) {
+                        Box(Modifier.padding(horizontal = 18.dp, vertical = 4.dp)) {
+                            InfoCard(
+                                "Profile & cloud account",
+                                "Data is saved only on this phone. Cloud sign-in is not available yet."
+                            )
+                        }
+                    }
+                    BackHandler(enabled = selected == 0) { selected = 1 }
+                    Crossfade(
+                        targetState = selected,
+                        animationSpec = tween(durationMillis = 200),
+                        label = "tabCrossfade"
+                    ) { tab ->
+                        when (tab) {
+                            1 -> HomeScreen(
+                                darkMode = darkMode,
+                                onToggleTheme = {
+                                    darkMode = !darkMode
+                                    themePrefs.edit().putBoolean("dark", darkMode).apply()
+                                },
+                                onPractice = { selected = 3 },
+                                onRoutine = { selected = 0 },
+                                onSyllabus = { selected = 2 },
+                                onTools = { selected = 4 }
+                            )
+                            0 -> RoutineScreen()
+                            2 -> StudyScreen()
+                            3 -> PlanScreen()
+                            4 -> ToolsScreen()
+                            else -> AiTutorScreen()
+                        }
+                    }
                 }
             }
         }
@@ -114,59 +260,391 @@ private fun NeetOsApp() {
 }
 
 @Composable
-private fun HomeScreen(onPractice: () -> Unit, onRoutine: () -> Unit, onSyllabus: () -> Unit) {
-    val today = LocalDate.now().format(DateTimeFormatter.ofPattern("dd MMM", Locale.ENGLISH)).uppercase()
-    val greeting = when (LocalTime.now().hour) { in 5..11 -> "Good morning"; in 12..16 -> "Good afternoon"; else -> "Good evening" }
-    LazyColumn(contentPadding = PaddingValues(horizontal = 18.dp, vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+private fun HomeScreen(
+    darkMode: Boolean,
+    onToggleTheme: () -> Unit,
+    onPractice: () -> Unit,
+    onRoutine: () -> Unit,
+    onSyllabus: () -> Unit,
+    onTools: () -> Unit
+) {
+    val palette = LocalAppPalette.current
+    val context = LocalContext.current
+    var showAlerts by remember { mutableStateOf(false) }
+
+    val daysSet = remember {
+        context.getSharedPreferences("neetos_extra", Context.MODE_PRIVATE)
+            .getStringSet("days", emptySet()) ?: emptySet()
+    }
+    val streak = remember(daysSet) {
+        var day = LocalDate.now()
+        if (day.toString() !in daysSet) day = day.minusDays(1)
+        var count = 0
+        while (day.toString() in daysSet) { count++; day = day.minusDays(1) }
+        count
+    }
+
+    if (showAlerts) {
+        AlertDialog(
+            onDismissRequest = { showAlerts = false },
+            containerColor = palette.surface,
+            shape = RoundedCornerShape(24.dp),
+            title = { Text("Study Updates", fontWeight = FontWeight.ExtraBold, color = palette.ink) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("Current streak: $streak day${if (streak == 1) "" else "s"}", color = palette.ink, fontWeight = FontWeight.Bold)
+                    Text("Manage study reminders, alarms, and daily targets inside Tools.", color = palette.muted, fontSize = 13.sp)
+                }
+            },
+            confirmButton = {
+                Button(
+                    onClick = { showAlerts = false; onTools() },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (palette.isDark) palette.lavender else palette.ink,
+                        contentColor = if (palette.isDark) palette.onAccent else Color.White
+                    ),
+                    shape = RoundedCornerShape(50)
+                ) { Text("Open Tools") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showAlerts = false }) { Text("Close", color = palette.muted) }
+            }
+        )
+    }
+
+    LazyColumn(
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 10.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
         item {
-            Column(Modifier.fillMaxWidth()
-                .background(Brush.linearGradient(listOf(Color(0xFF4F3CC9), Color(0xFF8B5CF6))), RoundedCornerShape(24.dp))
-                .padding(20.dp)) {
-                Text(today, color = Color(0xFFFFD166), fontSize = 12.sp, fontWeight = FontWeight.Bold)
-                Text("$greeting, future doctor", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
-                Text("Aaj ka target pakdo.", color = Color.White, fontSize = 13.sp)
-                Spacer(Modifier.height(14.dp))
-                Button(onClick = onPractice, colors = ButtonDefaults.buttonColors(containerColor = Color.White, contentColor = Color(0xFF4F3CC9))) {
-                    Text("Practice shuru karo", fontWeight = FontWeight.Bold)
+            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        Modifier.size(44.dp).background(palette.lavender, CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("R", color = palette.onAccent, fontSize = 18.sp, fontWeight = FontWeight.ExtraBold)
+                    }
+                    Column(Modifier.weight(1f).padding(start = 12.dp)) {
+                        Text("Hey, Rishi", color = palette.ink, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+                        Text("NEET aspirant", fontSize = 12.sp, color = palette.muted)
+                    }
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Box(
+                            Modifier
+                                .size(42.dp)
+                                .clip(CircleShape)
+                                .background(palette.surface)
+                                .border(1.dp, palette.border, CircleShape)
+                                .clickable(onClick = onToggleTheme),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = if (darkMode) Icons.Outlined.LightMode else Icons.Outlined.DarkMode,
+                                contentDescription = "Toggle dark mode",
+                                tint = palette.ink,
+                                modifier = Modifier.size(19.dp)
+                            )
+                        }
+                        Box(
+                            Modifier
+                                .size(42.dp)
+                                .clip(CircleShape)
+                                .background(palette.surface)
+                                .border(1.dp, palette.border, CircleShape)
+                                .clickable { showAlerts = true },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Outlined.Notifications,
+                                contentDescription = "Reminders & streak",
+                                tint = palette.ink,
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    }
+                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    "Ready to",
+                    color = palette.ink,
+                    fontSize = 31.sp,
+                    lineHeight = 35.sp,
+                    fontWeight = FontWeight.ExtraBold
+                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        "padhai",
+                        color = palette.onAccent,
+                        fontSize = 31.sp,
+                        lineHeight = 35.sp,
+                        fontWeight = FontWeight.ExtraBold,
+                        modifier = Modifier
+                            .background(palette.lavender, RoundedCornerShape(10.dp))
+                            .padding(horizontal = 10.dp, vertical = 2.dp)
+                    )
+                    Text(
+                        " today?",
+                        color = palette.ink,
+                        fontSize = 31.sp,
+                        lineHeight = 35.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
                 }
             }
         }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Tile("Study", Icons.Default.MenuBook, Color(0xFF0E8A6B), Modifier.weight(1f), onSyllabus)
-                Tile("Plan", Icons.Default.Bolt, Color(0xFFD9620B), Modifier.weight(1f), onPractice)
-                Tile("Routine", Icons.Default.CalendarMonth, Color(0xFFC2367A), Modifier.weight(1f), onRoutine)
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .pressBounce(0.97f)
+                    .clip(RoundedCornerShape(26.dp))
+                    .background(palette.pink)
+                    .clickable(onClick = onPractice)
+                    .padding(horizontal = 20.dp, vertical = 18.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        "NEET\npractice set",
+                        color = palette.onAccent,
+                        fontSize = 22.sp,
+                        lineHeight = 26.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                    Text(
+                        "30 questions, +4 / −1",
+                        color = Color(0xFF2D2433),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Button(
+                        onClick = onPractice,
+                        shape = RoundedCornerShape(50),
+                        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = palette.onAccent, contentColor = Color.White),
+                        modifier = Modifier.height(38.dp)
+                    ) {
+                        Text("Start →", fontSize = 13.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+                Spacer(Modifier.width(12.dp))
+                TargetBullseye(modifier = Modifier.size(74.dp), tint = palette.onAccent)
             }
         }
         item {
-            Box(Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(20.dp)).padding(16.dp)) {
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            val tried = context.getSharedPreferences("neetos", Context.MODE_PRIVATE)
+                .let { p -> syllabus.map { it.first }.distinct().sumOf { p.getInt("att:$it", 0) } }
+            val ticks = rememberTicks("routine:${LocalDate.now()}:")
+            val done = (0..8).count { ticks["$it"] }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                ActivityStatCard(
+                    value = "$tried",
+                    label = "Questions tried",
+                    icon = Icons.Default.MenuBook,
+                    containerColor = palette.lavender,
+                    modifier = Modifier.weight(1f),
+                    onClick = onSyllabus
+                )
+                ActivityStatCard(
+                    value = "$done/9",
+                    label = "Routine done",
+                    icon = Icons.Outlined.Schedule,
+                    containerColor = palette.yellow,
+                    modifier = Modifier.weight(1f),
+                    onClick = onRoutine
+                )
+            }
+        }
+        item { WeekChart() }
+        item {
+            Box(
+                Modifier
+                    .fillMaxWidth()
+                    .background(palette.surface, RoundedCornerShape(24.dp))
+                    .border(1.dp, palette.border, RoundedCornerShape(24.dp))
+                    .padding(18.dp)
+            ) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text("TODAY'S FOCUS", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-                        Text("VIEW PLAN", modifier = Modifier.clickable(onClick = onRoutine), color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                        Text("TODAY'S FOCUS", color = palette.muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
+                        Text(
+                            "VIEW PLAN",
+                            modifier = Modifier.clickable(onClick = onRoutine),
+                            color = palette.ink,
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
                     }
-                    Text("Week ${thisWeek().title}", color = Color(0xFF171A21), fontSize = 17.sp, fontWeight = FontWeight.Bold)
-                    Text(thisWeek().text, color = Muted, fontSize = 12.sp)
-                    Text("Consistency beats intensity. Complete one block at a time.", color = Muted, fontSize = 10.sp)
+                    Text("Week ${thisWeek().title}", color = palette.ink, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(thisWeek().text, color = palette.muted, fontSize = 12.sp)
                 }
             }
         }
         item { ExtrasPanel() }
         item { SectionTitle("QUICK OVERVIEW") }
         item {
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                MetricCard("Daily target", "${LocalContext.current.let { todayPrefs(it).getInt("done", 0) }} / ${LocalContext.current.let { reminderPrefs(it).getInt("target", 3) }}", "blocks done · set in Tools", Modifier.weight(1f), Purple)
-                MetricCard("Questions", "${LocalContext.current.getSharedPreferences("neetos", Context.MODE_PRIVATE).let { p -> syllabus.map { it.first }.distinct().sumOf { p.getInt("att:$it", 0) } }}", "attempted", Modifier.weight(1f), Cyan)
+            val doneBlocks = todayPrefs(context).getInt("done", 0)
+            val targetBlocks = reminderPrefs(context).getInt("target", 3)
+            val attempted = context.getSharedPreferences("neetos", Context.MODE_PRIVATE)
+                .let { p -> syllabus.map { it.first }.distinct().sumOf { p.getInt("att:$it", 0) } }
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                MetricCard("Daily target", "$doneBlocks / $targetBlocks", "blocks done · set in Tools", Modifier.weight(1f), palette.ink)
+                MetricCard("Questions", "$attempted", "attempted", Modifier.weight(1f), palette.ink)
             }
         }
         item { SectionTitle("YOUR NEXT TASKS") }
-        items(listOf("Biology · 7:00–9:00", "Lecture · 10:00–1:00", "Revision + DPP · 2:30–4:30", "Next chapter · 6:00–8:30", "Practice + recall · 9:30–11:00")) { TaskRow(it) }
-        item { Text("Routine follows your latest study timing. Tick each block after completing it.", color = Muted, fontSize = 10.sp) }
+        items(
+            listOf(
+                "Biology · 7:00–9:00",
+                "Lecture · 10:00–1:00",
+                "Revision + DPP · 2:30–4:30",
+                "Next chapter · 6:00–8:30",
+                "Practice + recall · 9:30–11:00"
+            )
+        ) { TaskRow(it) }
+    }
+}
+
+@Composable
+private fun subjectColor(name: String): Color {
+    val palette = LocalAppPalette.current
+    return when (name) {
+        "Biology" -> palette.mint
+        "Physics" -> palette.lavender
+        "Chemistry", "Extra practice" -> palette.sky
+        "Break", "Lunch + rest", "Dinner + break" -> palette.yellow
+        else -> palette.surface
+    }
+}
+
+@Composable
+private fun ActivityStatCard(
+    value: String,
+    label: String,
+    icon: ImageVector,
+    containerColor: Color,
+    modifier: Modifier,
+    onClick: () -> Unit
+) {
+    val palette = LocalAppPalette.current
+    Column(
+        modifier
+            .pressBounce(0.95f)
+            .clip(RoundedCornerShape(24.dp))
+            .background(containerColor)
+            .clickable(onClick = onClick)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Box(
+                Modifier.size(38.dp).background(Color.White, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(icon, contentDescription = null, tint = palette.onAccent, modifier = Modifier.size(19.dp))
+            }
+            Box(
+                Modifier.size(34.dp).background(palette.onAccent, CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(Icons.Rounded.NorthEast, contentDescription = null, tint = Color.White, modifier = Modifier.size(17.dp))
+            }
+        }
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(label, color = Color(0xFF2B2838), fontSize = 12.sp, fontWeight = FontWeight.SemiBold)
+            Text(value, color = palette.onAccent, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
+        }
+    }
+}
+
+@Composable
+internal fun WeekChart() {
+    val palette = LocalAppPalette.current
+    val prefs = LocalContext.current.getSharedPreferences("neetos", Context.MODE_PRIVATE)
+    val days = (6 downTo 0).map { LocalDate.now().minusDays(it.toLong()) }
+    val today = LocalDate.now()
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(palette.surface, RoundedCornerShape(24.dp))
+            .border(1.dp, palette.border, RoundedCornerShape(24.dp))
+            .padding(18.dp)
+    ) {
+        val weekTotal = days.sumOf { d -> (0..8).count { prefs.getBoolean("routine:$d:$it", false) } }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text("Last 7 days", color = palette.ink, fontSize = 17.sp, fontWeight = FontWeight.ExtraBold)
+            Text(
+                "$weekTotal/63 blocks",
+                color = palette.onAccent,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier
+                    .background(palette.lavender, RoundedCornerShape(50))
+                    .padding(horizontal = 10.dp, vertical = 4.dp)
+            )
+        }
+        Spacer(Modifier.height(14.dp))
+        Row(
+            Modifier.fillMaxWidth().height(92.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.Bottom
+        ) {
+            days.forEach { d ->
+                val n = (0..8).count { prefs.getBoolean("routine:$d:$it", false) }
+                val isToday = d == today
+                val targetHeight = (10 + n * 7).coerceAtMost(66).dp
+                val barHeight by animateDpAsState(
+                    targetValue = targetHeight,
+                    animationSpec = spring(stiffness = Spring.StiffnessMediumLow, dampingRatio = Spring.DampingRatioNoBouncy),
+                    label = "barHeight"
+                )
+                val dayLabel = d.dayOfWeek.name.take(3).lowercase(Locale.ENGLISH)
+                    .replaceFirstChar { it.uppercase(Locale.ENGLISH) }
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Bottom,
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Box(
+                        Modifier
+                            .width(24.dp)
+                            .height(barHeight)
+                            .clip(RoundedCornerShape(10.dp))
+                            .background(if (isToday) palette.pink else palette.surfaceSoft)
+                            .then(
+                                if (isToday) Modifier.border(1.8.dp, palette.ink, RoundedCornerShape(10.dp))
+                                else Modifier
+                            )
+                    )
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        dayLabel,
+                        color = if (isToday) palette.ink else palette.muted,
+                        fontSize = 10.sp,
+                        fontWeight = if (isToday) FontWeight.ExtraBold else FontWeight.SemiBold
+                    )
+                }
+            }
+        }
     }
 }
 
 @Composable
 private fun RoutineScreen() {
+    val palette = LocalAppPalette.current
     val rows = listOf(
         Triple("7:00 – 9:00 AM", "Biology", "Lecture + NCERT line-by-line + topic DPP"),
         Triple("9:00 – 10:00 AM", "Break", "Breakfast + short rest"),
@@ -183,46 +661,113 @@ private fun RoutineScreen() {
     LazyColumn(contentPadding = PaddingValues(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         item { ScreenHeading("My Routine", "Your daily study plan · tap a task when completed") }
         item {
-            Column(Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(14.dp)).padding(14.dp)) {
+            Column(Modifier.fillMaxWidth().background(palette.navBg, RoundedCornerShape(24.dp)).padding(18.dp)) {
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("TODAY'S COMPLETION", color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold)
-                    Text("$done / ${rows.size}", color = Cyan, fontWeight = FontWeight.Bold)
+                    Text("Today's progress", color = palette.lavender, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                    Text("$done of ${rows.size} done", color = palette.lavender, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
                 }
-                LinearProgressIndicator(progress = { done.toFloat() / rows.size }, modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(7.dp), color = Purple, trackColor = Surface2)
+                Text("${done * 100 / rows.size}%", color = Color.White, fontSize = 30.sp, fontWeight = FontWeight.ExtraBold)
+                LinearProgressIndicator(
+                    progress = { done.toFloat() / rows.size },
+                    modifier = Modifier.fillMaxWidth().padding(top = 10.dp).height(7.dp).clip(RoundedCornerShape(4.dp)),
+                    color = palette.pink,
+                    trackColor = Color(0xFF2E2B3A)
+                )
             }
         }
         items(rows.size) { i ->
             val (time, subject, detail) = rows[i]
-            Row(Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(14.dp)).padding(horizontal = 10.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Checkbox(checked = completed["$i"], onCheckedChange = { completed["$i"] = it }, colors = CheckboxDefaults.colors(checkedColor = Purple))
-                Column(Modifier.width(112.dp)) { Text(time, color = Purple, fontSize = 10.sp, fontWeight = FontWeight.Bold) }
+            val cardColor = subjectColor(subject)
+            val isNeutralSurface = cardColor == palette.surface
+            val textColor = if (isNeutralSurface) palette.ink else palette.onAccent
+            val subTextColor = if (isNeutralSurface) palette.muted else Color(0xFF343140)
+            Row(
+                Modifier
+                    .fillMaxWidth()
+                    .pressBounce(0.98f)
+                    .background(cardColor, RoundedCornerShape(22.dp))
+                    .then(if (isNeutralSurface) Modifier.border(1.dp, palette.border, RoundedCornerShape(22.dp)) else Modifier)
+                    .clickable { completed["$i"] = !completed["$i"] }
+                    .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 6.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 Column(Modifier.weight(1f)) {
-                    Text(subject, color = Color(0xFF171A21), fontWeight = FontWeight.SemiBold)
-                    Text(detail, color = Muted, fontSize = 11.sp)
+                    Text(time, color = textColor.copy(alpha = 0.7f), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(subject, color = textColor, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold)
+                    Text(detail, color = subTextColor, fontSize = 12.sp)
                 }
+                Checkbox(
+                    checked = completed["$i"],
+                    onCheckedChange = { completed["$i"] = it },
+                    colors = CheckboxDefaults.colors(checkedColor = textColor, checkmarkColor = if (isNeutralSurface && palette.isDark) palette.onAccent else Color.White)
+                )
             }
         }
-        item { InfoCard("Routine editor", "Your latest study timing is loaded. Completion tracking is saved on this phone; editable time slots and cloud sync are still pending.") }
+        item {
+            InfoCard(
+                "Routine editor",
+                "Your latest study timing is loaded. Completion tracking is saved on this phone; editable time slots and cloud sync are still pending."
+            )
+        }
     }
 }
 
-@Composable internal fun ScreenHeading(title: String, subtitle: String) { Column(Modifier.padding(bottom = 4.dp)) { Text(title, color = Color(0xFF171A21), fontSize = 23.sp, fontWeight = FontWeight.Bold); Text(subtitle, color = Muted, fontSize = 12.sp) } }
-@Composable internal fun SectionTitle(title: String) { Text(title, color = Muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp) }
-@Composable private fun TaskRow(text: String) { Row(Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(12.dp)).padding(12.dp), verticalAlignment = Alignment.CenterVertically) { Icon(Icons.Default.RadioButtonUnchecked, null, tint = Purple, modifier = Modifier.size(17.dp)); Spacer(Modifier.width(10.dp)); Text(text, color = Color(0xFF171A21), fontSize = 12.sp) } }
-@Composable private fun MetricCard(label: String, value: String, detail: String, modifier: Modifier, accent: Color) { Column(modifier.background(Surface, RoundedCornerShape(14.dp)).padding(11.dp)) { Text(label, color = Muted, fontSize = 10.sp); Text(value, color = accent, fontSize = 20.sp, fontWeight = FontWeight.Bold); Text(detail, color = Muted, fontSize = 9.sp) } }
-@Composable private fun ActionCard(title: String, detail: String, icon: ImageVector, modifier: Modifier, onClick: () -> Unit) { Column(modifier.background(Surface, RoundedCornerShape(14.dp)).clickable(onClick = onClick).padding(13.dp)) { Icon(icon, null, tint = Purple); Spacer(Modifier.height(8.dp)); Text(title, color = Color(0xFF171A21), fontWeight = FontWeight.Bold, fontSize = 13.sp); Text(detail, color = Muted, fontSize = 10.sp) } }
-@Composable private fun PracticeTile(title: String, detail: String, icon: ImageVector, action: String) { Row(Modifier.fillMaxWidth().background(Surface, RoundedCornerShape(14.dp)).padding(14.dp), verticalAlignment = Alignment.CenterVertically) { Icon(icon, null, tint = Purple, modifier = Modifier.size(25.dp)); Spacer(Modifier.width(12.dp)); Column(Modifier.weight(1f)) { Text(title, color = Color(0xFF171A21), fontWeight = FontWeight.Bold, fontSize = 14.sp); Text(detail, color = Muted, fontSize = 11.sp) }; Text(action, color = Cyan, fontSize = 10.sp, fontWeight = FontWeight.Bold) } }
-@Composable
-private fun Tile(label: String, icon: ImageVector, color: Color, modifier: Modifier, onClick: () -> Unit) {
-    Column(modifier.background(color, RoundedCornerShape(18.dp)).clickable(onClick = onClick).padding(vertical = 16.dp),
-        horizontalAlignment = Alignment.CenterHorizontally) {
-        Icon(icon, null, tint = Color.White)
-        Spacer(Modifier.height(6.dp))
-        Text(label, color = Color.White, fontSize = 13.sp, fontWeight = FontWeight.Bold)
+@Composable internal fun ScreenHeading(title: String, subtitle: String) {
+    val palette = LocalAppPalette.current
+    Column(Modifier.padding(bottom = 4.dp)) {
+        Text(title, color = palette.ink, fontSize = 24.sp, fontWeight = FontWeight.ExtraBold)
+        Text(subtitle, color = palette.muted, fontSize = 12.sp)
     }
 }
 
-@Composable internal fun InfoCard(title: String, detail: String) { Column(Modifier.fillMaxWidth().background(Surface2, RoundedCornerShape(14.dp)).padding(14.dp)) { Text(title, color = Color(0xFF171A21), fontWeight = FontWeight.Bold, fontSize = 13.sp); Spacer(Modifier.height(4.dp)); Text(detail, color = Muted, fontSize = 11.sp, lineHeight = 16.sp) } }
+@Composable internal fun SectionTitle(title: String) {
+    val palette = LocalAppPalette.current
+    Text(title, color = palette.muted, fontSize = 10.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+}
+
+@Composable private fun TaskRow(text: String) {
+    val palette = LocalAppPalette.current
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .background(palette.surface, RoundedCornerShape(18.dp))
+            .border(1.dp, palette.border, RoundedCornerShape(18.dp))
+            .padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(Icons.Default.RadioButtonUnchecked, null, tint = palette.ink, modifier = Modifier.size(17.dp))
+        Spacer(Modifier.width(10.dp))
+        Text(text, color = palette.ink, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+    }
+}
+
+@Composable private fun MetricCard(label: String, value: String, detail: String, modifier: Modifier, accent: Color) {
+    val palette = LocalAppPalette.current
+    Column(
+        modifier
+            .background(palette.surface, RoundedCornerShape(22.dp))
+            .border(1.dp, palette.border, RoundedCornerShape(22.dp))
+            .padding(14.dp)
+    ) {
+        Text(label, color = palette.muted, fontSize = 11.sp, fontWeight = FontWeight.SemiBold)
+        Text(value, color = accent, fontSize = 22.sp, fontWeight = FontWeight.ExtraBold)
+        Text(detail, color = palette.muted, fontSize = 9.sp)
+    }
+}
+
+@Composable internal fun InfoCard(title: String, detail: String) {
+    val palette = LocalAppPalette.current
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(palette.surfaceSoft, RoundedCornerShape(20.dp))
+            .padding(14.dp)
+    ) {
+        Text(title, color = palette.ink, fontWeight = FontWeight.ExtraBold, fontSize = 13.sp)
+        Spacer(Modifier.height(4.dp))
+        Text(detail, color = palette.muted, fontSize = 11.sp, lineHeight = 16.sp)
+    }
+}
 
 internal val syllabus = listOf(
     "Physics" to listOf("Units & Dimensions", "Dual Nature", "Atoms", "Kinematics", "Laws of Motion", "Work, Energy and Power", "Rotational Motion", "Gravitation", "Properties of Solids and Liquids", "Thermodynamics (Physics)", "Kinetic Theory of Gases", "Oscillations and Waves", "Electrostatics", "Current Electricity", "Magnetic Effects of Current and Magnetism", "Electromagnetic Induction and AC", "Electromagnetic Waves", "Optics", "Electronic Devices", "Experimental Skills", "Motion in a Straight Line", "Motion in a Plane", "Solids", "Fluids", "Thermal Properties", "Moving Charges", "Magnetism & Matter", "Ray Optics", "Wave Optics"),

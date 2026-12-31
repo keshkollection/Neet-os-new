@@ -3,6 +3,8 @@ package com.rishi.neetos
 import android.content.Context
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.BitmapFactory
+import android.graphics.RectF
 import android.graphics.Typeface
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
@@ -103,9 +105,9 @@ internal fun DiagramLibrary(only: String? = null, onExit: () -> Unit) {
             item { SectionTitle(if (labelsVisible) "LABEL-BY-LABEL EXPLANATION" else "LABEL TEST · tap a number to reveal") }
             itemsIndexed(current.labels) { i, part ->
                 val show = labelsVisible || revealed[i] == true
-                Column(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(12.dp)).border(1.dp, Color(0xFFE2E7EF), RoundedCornerShape(12.dp))
+                Column(Modifier.fillMaxWidth().background(Color.White, RoundedCornerShape(12.dp)).border(1.dp, AppBorder, RoundedCornerShape(12.dp))
                     .clickable { revealed[i] = true }.padding(12.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    Text("${i + 1}.  ${if (show) part.name else "?"}", color = Color(0xFF243B63), fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                    Text("${i + 1}.  ${if (show) part.name else "?"}", color = AppInk, fontWeight = FontWeight.Bold, fontSize = 14.sp)
                     if (show) Text(part.text, color = Color(0xFF344054), fontSize = 12.sp, lineHeight = 18.sp)
                 }
             }
@@ -120,8 +122,8 @@ internal fun DiagramLibrary(only: String? = null, onExit: () -> Unit) {
 @Composable
 private fun LabelRecallCard(d: DiagramLesson) {
     var answer by remember(d.id) { mutableStateOf(false) }
-    Column(Modifier.fillMaxWidth().background(Color(0xFFF5F7FB), RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("ACTIVE RECALL", color = Color(0xFF243B63), fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
+    Column(Modifier.fillMaxWidth().background(AppSurfaceSoft, RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text("ACTIVE RECALL", color = AppInk, fontWeight = FontWeight.ExtraBold, fontSize = 11.sp)
         Text(d.prompt, color = Color(0xFF202B3B), fontWeight = FontWeight.SemiBold, fontSize = 14.sp)
         OutlinedButton(onClick = { answer = !answer }, modifier = Modifier.fillMaxWidth()) { Text(if (answer) "Hide answer" else "Reveal answer") }
         if (answer) {
@@ -134,25 +136,48 @@ private fun LabelRecallCard(d: DiagramLesson) {
 private fun colorOf(name: String): Int = when (name) {
     "navy" -> 0xFF243B63; "blue" -> 0xFF3C7FB1; "green" -> 0xFF3B9368; "red" -> 0xFFC45555
     "gold" -> 0xFFC49A48; "grey" -> 0xFF8A93A3; "purple" -> 0xFF6A51C8; "white" -> 0xFFFFFFFF
-    "paleblue" -> 0xFFDCEEF8; "palegreen" -> 0xFFE3F3E8; "palered" -> 0xFFF8E0E0; "palegold" -> 0xFFFBF0D0
+    "paleblue" -> 0xFFDCEEF8; "palegreen" -> 0xFFE3F3E8; "palered" -> 0xFFF8E0E0; "palegold" -> 0xFFFBF0D0; "palelavender" -> 0xFFEAE4FA; "palepink" -> 0xFFF9DAF5
     else -> 0xFF243B63
 }.toInt()
 
 @Composable
 private fun DiagramArtwork(d: DiagramLesson, zoom: Float) {
+    val context = LocalContext.current
+    val artworkBitmap = remember(d.id) {
+        try {
+            val assetId = when (d.id) {
+                "heart" -> "heart_3d"
+                "nephron" -> "nephron_3d"
+                "neuron" -> "neuron_3d"
+                "chloroplast" -> "chloroplast_3d"
+                "mito" -> "mito_3d"
+                "flower" -> "flower_anatomy"
+                else -> d.id
+            }
+            context.assets.open("diagrams_img/$assetId.png").use { BitmapFactory.decodeStream(it) }
+        } catch (_: Exception) {
+            null
+        }
+    }
     BoxWithConstraints(Modifier.fillMaxWidth()) {
         val width = maxWidth * zoom
         Box(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState())) {
             Canvas(Modifier.size(width, width * (240f / 360f))
-                .background(Color(0xFFFBFCFE), RoundedCornerShape(14.dp))
+                .background(if (artworkBitmap != null) Color.White else AppBg, RoundedCornerShape(14.dp))
                 .semantics { contentDescription = "${d.title}: numbered diagram. The parts are listed below." }) {
                 val canvas = drawContext.canvas.nativeCanvas
                 canvas.save()
                 canvas.scale(size.width / 360f, size.height / 240f)
-                drawShapes(canvas, d.shapes)
+                if (artworkBitmap != null) {
+                    canvas.drawBitmap(artworkBitmap, null, RectF(0f, 0f, 360f, 240f), Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG))
+                } else {
+                    drawShapes(canvas, d.shapes)
+                }
                 d.labels.forEachIndexed { i, part ->
                     val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-                    paint.color = 0xFF111827.toInt()
+                    paint.color = 0xFFFFFFFF.toInt()
+                    canvas.drawCircle(part.x, part.y, 9.5f, paint)
+                    paint.color = 0xFF16151C.toInt()
                     canvas.drawCircle(part.x, part.y, 8f, paint)
                     paint.color = 0xFFFFFFFF.toInt(); paint.textSize = 10f; paint.textAlign = Paint.Align.CENTER
                     canvas.drawText("${i + 1}", part.x, part.y + 3.5f, paint)
@@ -188,7 +213,7 @@ private fun drawShapes(canvas: android.graphics.Canvas, shapes: JSONArray) {
                 val t = if (kind == "o") f(2) - f(4) else f(2)
                 val r = if (kind == "o") f(1) + f(3) else f(3)
                 val b = if (kind == "o") f(2) + f(4) else f(4)
-                fun draw(p: Paint) = if (kind == "o") canvas.drawOval(l, t, r, b, p) else canvas.drawRect(l, t, r, b, p)
+                fun draw(p: Paint) = if (kind == "o") canvas.drawOval(l, t, r, b, p) else canvas.drawRoundRect(l, t, r, b, 10f, 10f, p)
                 if (!s.isNull(6)) draw(paint(s.getString(6), 0.0, fill = true))
                 draw(paint(s.getString(5), s.getDouble(7)))
             }

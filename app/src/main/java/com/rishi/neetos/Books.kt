@@ -33,7 +33,7 @@ internal fun BooksScreen(onExit: () -> Unit) {
     var lab by remember { mutableStateOf(false) }
     var diagrams by remember { mutableStateOf(false) }
     var diagramsFor by remember { mutableStateOf<String?>(null) }
-    val withDiagrams = chaptersWithDiagrams(context)
+    val withDiagrams = remember { chaptersWithDiagrams(context) }
     var message by remember { mutableStateOf("${JSONArray(json).length()} note sections available") }
     val prefs = remember { context.getSharedPreferences("neetos_notes_marks", android.content.Context.MODE_PRIVATE) }
     var markColor by remember { mutableStateOf("#FFF59D") }
@@ -74,23 +74,23 @@ internal fun BooksScreen(onExit: () -> Unit) {
                 }
             }
             item {
-                Column(Modifier.fillMaxWidth().background(Color(0xFFF8FAFF), RoundedCornerShape(14.dp)).border(1.dp, Color(0xFFDCE5F4), RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                    Text("OFFICIAL NCERT SOURCE", color = Color(0xFF243B63), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Column(Modifier.fillMaxWidth().background(Color(0xFFF8FAFF), RoundedCornerShape(14.dp)).border(1.dp, AppBorder, RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
+                    Text("OFFICIAL NCERT SOURCE", color = AppInk, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Text("Textbook concepts ko apni official NCERT book se cross-check karo. Is app ke concept notes paraphrased hain; verified page/line citations abhi available nahi hain.", color = Color(0xFF526174), fontSize = 11.sp, lineHeight = 16.sp)
                     TextButton(onClick = {
                         try {
                             context.startActivity(Intent(Intent.ACTION_VIEW, android.net.Uri.parse("https://ncert.nic.in/textbook.php")))
                         } catch (_: Exception) { message = "NCERT website open nahi hui. Browser mein ncert.nic.in/textbook.php kholo." }
-                    }) { Text("Open official NCERT textbooks ↗", color = Color(0xFF24559A), fontWeight = FontWeight.SemiBold) }
+                    }) { Text("Open official NCERT textbooks ↗", color = AppInk, fontWeight = FontWeight.SemiBold) }
                 }
             }
             item {
-                Column(Modifier.fillMaxWidth().background(Color(0xFFF4F6FA), RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text("POINT HIGHLIGHTER", color = Color(0xFF171A21), fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                Column(Modifier.fillMaxWidth().background(AppSurfaceSoft, RoundedCornerShape(14.dp)).padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text("POINT HIGHLIGHTER", color = AppInk, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                     Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
                         markColors.forEach { (hex, label) ->
                             val c = Color(android.graphics.Color.parseColor(hex))
-                            TextButton(onClick = { markColor = hex }) { Text(if (markColor == hex) "✓ $label" else label, color = Color(0xFF171A21), modifier = Modifier.background(c, RoundedCornerShape(8.dp)).padding(horizontal = 7.dp, vertical = 4.dp)) }
+                            TextButton(onClick = { markColor = hex }) { Text(if (markColor == hex) "✓ $label" else label, color = AppInk, modifier = Modifier.background(c, RoundedCornerShape(8.dp)).padding(horizontal = 7.dp, vertical = 4.dp)) }
                         }
                     }
                     Text("Selected colour applies when you tap a note point. Tap it again to remove the highlight.", color = Color(0xFF667085), fontSize = 10.sp)
@@ -107,13 +107,13 @@ internal fun BooksScreen(onExit: () -> Unit) {
             val chapterKey = "${b.getString(0)}|${b.getString(1)}"
             if (chapterKey in withDiagrams) item { Tile("Diagram dekho 🔬", "${b.getString(1)} ke labelled diagrams") { diagramsFor = chapterKey; diagrams = true } }
             item {
-                Column(Modifier.fillMaxWidth().background(Color(0xFFF4F6FA), RoundedCornerShape(14.dp)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
+                Column(Modifier.fillMaxWidth().background(AppSurfaceSoft, RoundedCornerShape(14.dp)).padding(10.dp), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                     Text("HIGHLIGHT TOOL", color = Color(0xFF17243A), fontWeight = FontWeight.Bold, fontSize = 11.sp)
                     Row(horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                         markColors.forEach { (hex, label) ->
-                            TextButton(onClick = { markColor = hex; eraseMode = false }) { Text(if (markColor == hex && !eraseMode) "✓ $label" else label, color = Color(0xFF171A21), modifier = Modifier.background(Color(android.graphics.Color.parseColor(hex)), RoundedCornerShape(7.dp)).padding(5.dp), fontSize = 10.sp) }
+                            TextButton(onClick = { markColor = hex; eraseMode = false }) { Text(if (markColor == hex && !eraseMode) "✓ $label" else label, color = AppInk, modifier = Modifier.background(Color(android.graphics.Color.parseColor(hex)), RoundedCornerShape(7.dp)).padding(5.dp), fontSize = 10.sp) }
                         }
-                        TextButton(onClick = { eraseMode = true }) { Text(if (eraseMode) "✓ Eraser" else "Eraser", color = Color(0xFF171A21)) }
+                        TextButton(onClick = { eraseMode = true }) { Text(if (eraseMode) "✓ Eraser" else "Eraser", color = AppInk) }
                     }
                     Text("Tap any topic card to highlight it. Select Eraser, then tap a marked card to clear it. Marks save automatically.", color = Color(0xFF667085), fontSize = 10.sp)
                 }
@@ -135,13 +135,13 @@ internal fun BooksScreen(onExit: () -> Unit) {
                 Column(
                     Modifier.fillMaxWidth()
                         .background(Color.White, RoundedCornerShape(16.dp))
-                        .border(1.dp, Color(0xFFE2E7EF), RoundedCornerShape(16.dp))
+                        .border(1.dp, AppBorder, RoundedCornerShape(16.dp))
                         .padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp)
                 ) {
                     Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                         Text("${(i + 1).toString().padStart(2, '0')}", color = Color.White, fontWeight = FontWeight.ExtraBold, fontSize = 12.sp,
-                            modifier = Modifier.background(Color(0xFF243B63), RoundedCornerShape(8.dp)).padding(horizontal = 9.dp, vertical = 6.dp))
+                            modifier = Modifier.background(AppInk, RoundedCornerShape(8.dp)).padding(horizontal = 9.dp, vertical = 6.dp))
                         Spacer(Modifier.width(9.dp))
                         Text(if (key.isBlank()) "Concept ${i + 1}" else key, color = Color(0xFF17243A), fontWeight = FontWeight.Bold, fontSize = 14.sp, modifier = Modifier.weight(1f))
                         if (savedMark != null) Text("MARKED", color = Color(0xFF28734A), fontWeight = FontWeight.Bold, fontSize = 9.sp)
@@ -153,12 +153,12 @@ internal fun BooksScreen(onExit: () -> Unit) {
                             Text(if (eraseMode) "Erase" else if (savedMark != null) "Change mark" else "Highlight", fontSize = 10.sp)
                         }
                     }
-                    Row(Modifier.fillMaxWidth().background(Color(0xFFF1F4F8), RoundedCornerShape(10.dp)).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Row(Modifier.fillMaxWidth().background(AppSurfaceSoft, RoundedCornerShape(10.dp)).padding(4.dp), horizontalArrangement = Arrangement.spacedBy(5.dp)) {
                         TextButton(onClick = { slide.intValue = 0 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(vertical = 4.dp)) {
-                            Text(if (slide.intValue == 0) "● NCERT CONCEPT" else "1 · NCERT", color = Color(0xFF243B63), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Text(if (slide.intValue == 0) "● NCERT CONCEPT" else "1 · NCERT", color = AppInk, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                         }
                         TextButton(onClick = { slide.intValue = 1 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(vertical = 4.dp)) {
-                            Text(if (slide.intValue == 1) "● RISHI NOTES" else "2 · EXPLAIN", color = Color(0xFF243B63), fontSize = 10.sp, fontWeight = FontWeight.Bold)
+                            Text(if (slide.intValue == 1) "● RISHI NOTES" else "2 · EXPLAIN", color = AppInk, fontSize = 10.sp, fontWeight = FontWeight.Bold)
                         }
                     }
                     if (slide.intValue == 0) {
@@ -179,8 +179,8 @@ internal fun BooksScreen(onExit: () -> Unit) {
                     } else {
                         // Keep slide text readable even if a parent screen applies a white/dark-theme content colour.
                         CompositionLocalProvider(LocalContentColor provides Color(0xFF202B3B)) {
-                        Column(Modifier.fillMaxWidth().background(Color(0xFFF8FAFF), RoundedCornerShape(12.dp)).border(1.dp, Color(0xFFDCE5F4), RoundedCornerShape(12.dp)).padding(13.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                            Text("SLIDE 2  /  RISHI NOTES EXPLANATION", color = Color(0xFF24559A), fontWeight = FontWeight.ExtraBold, fontSize = 10.sp, letterSpacing = 0.6.sp)
+                        Column(Modifier.fillMaxWidth().background(Color(0xFFF8FAFF), RoundedCornerShape(12.dp)).border(1.dp, AppBorder, RoundedCornerShape(12.dp)).padding(13.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                            Text("SLIDE 2  /  RISHI NOTES EXPLANATION", color = AppInk, fontWeight = FontWeight.ExtraBold, fontSize = 10.sp, letterSpacing = 0.6.sp)
                             Text("Samjho step-by-step ✍️", color = Color(0xFF172F55), fontWeight = FontWeight.Bold, fontSize = 17.sp, fontFamily = NotesHand)
                             Box(Modifier.fillMaxWidth().height(2.dp).background(Color(0xFF3D70B2)))
                             Text(detail.trim(), color = Color(0xFF202B3B), fontSize = 14.sp, lineHeight = 22.sp, fontFamily = NotesHand)
@@ -195,14 +195,14 @@ internal fun BooksScreen(onExit: () -> Unit) {
                                 Text(trap.ifBlank { "Is concept ko NCERT ke examples aur exceptions ke saath revise karo." }, color = Color(0xFF542929), fontSize = 13.sp, lineHeight = 20.sp, fontFamily = NotesHand)
                             }
                             val words = keywords(key.ifBlank { explanation })
-                            if (words.isNotEmpty()) Text("KEY WORDS  •  ${words.joinToString(" · ")}", color = Color(0xFF243B63), fontSize = 12.sp, lineHeight = 18.sp)
+                            if (words.isNotEmpty()) Text("KEY WORDS  •  ${words.joinToString(" · ")}", color = AppInk, fontSize = 12.sp, lineHeight = 18.sp)
                             Text("MEMORY HOOK  •  ${funnyHook(b.getString(1))}", color = Color(0xFF8A5A13), fontWeight = FontWeight.Bold, fontSize = 12.sp, lineHeight = 18.sp)
                         }
                         }
                     }
                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
                         OutlinedButton(onClick = { slide.intValue = 0 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(4.dp)) { Text("← NCERT", fontSize = 11.sp) }
-                        Button(onClick = { slide.intValue = 1 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(4.dp), colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF243B63))) { Text("Rishi Notes →", fontSize = 11.sp) }
+                        Button(onClick = { slide.intValue = 1 }, modifier = Modifier.weight(1f), contentPadding = PaddingValues(4.dp), colors = ButtonDefaults.buttonColors(containerColor = AppInk)) { Text("Rishi Notes →", fontSize = 11.sp) }
                     }
                     Text(if (savedMark != null) "Highlighted · use Change mark or Erase" else "Use Highlight to mark this concept · selected colour: ${markColor.removePrefix("#")}", color = Color(0xFF7A8493), fontSize = 9.sp)
                 }
@@ -235,7 +235,7 @@ private fun RecallLab(all: List<JSONArray>, onExit: () -> Unit) {
         item { InfoCard("How to play", "1) Concept ko dekho. 2) Notes hide karke khud explain karo. 3) Reveal karke compare karo. 4) Apni funny analogy banao—lekin fact ko distort mat karo.") }
         item { InfoCard("Revision ladder 🔁", "Review tracker: 1, 3, 7, 15 and 30 days. Tick a stage after revising. This is an in-app checklist; it does not send push notifications.") }
         if (current != null) {
-            item { Text("CARD ${index + 1} / ${cards.size} · ${current.subject} · ${current.chapter}", color = Color(0xFFA17C43), fontWeight = FontWeight.Bold, fontSize = 11.sp) }
+            item { Text("CARD ${index + 1} / ${cards.size} · ${current.subject} · ${current.chapter}", color = AppInk, fontWeight = FontWeight.Bold, fontSize = 11.sp) }
             item {
                 Column(Modifier.fillMaxWidth().padding(2.dp).clickable { revealed = !revealed }.then(Modifier), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     InfoCard("Recall prompt · Topic ${current.topic}", current.front)
@@ -247,13 +247,13 @@ private fun RecallLab(all: List<JSONArray>, onExit: () -> Unit) {
                 OutlinedButton(onClick = { index = (index - 1).coerceAtLeast(0); revealed = false }, modifier = Modifier.weight(1f), enabled = index > 0) { Text("Previous") }
                 Button(onClick = { index = (index + 1).coerceAtMost(cards.lastIndex); revealed = false }, modifier = Modifier.weight(1f), enabled = index < cards.lastIndex) { Text("Next card") }
             } }
-            item { Text("Funny hook idea: ${funnyHook(current.chapter)}", color = Color(0xFFA17C43), fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
-            item { Text("Revision checklist", color = Color(0xFF171A21), fontWeight = FontWeight.Bold) }
+            item { Text("Funny hook idea: ${funnyHook(current.chapter)}", color = AppInk, fontSize = 12.sp, fontWeight = FontWeight.SemiBold) }
+            item { Text("Revision checklist", color = AppInk, fontWeight = FontWeight.Bold) }
             items(due) { day ->
                 val key = "rev:${current.subject}:${current.chapter}:${current.topic}:$day"
                 var checked by remember(key) { mutableStateOf(prefs.getBoolean(key, false)) }
                 Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), horizontalArrangement = Arrangement.SpaceBetween) {
-                    Text("Day $day revision", color = Color(0xFF171A21), modifier = Modifier.weight(1f))
+                    Text("Day $day revision", color = AppInk, modifier = Modifier.weight(1f))
                     Checkbox(checked = checked, onCheckedChange = { checked = it; prefs.edit().putBoolean(key, it).apply() })
                 }
             }
@@ -272,12 +272,39 @@ private fun keywords(text: String): List<String> = text.split(Regex("[^A-Za-z0-9
     .filter { it.length > 4 && it.lowercase() !in commonWords }.distinctBy { it.lowercase() }.take(6)
 
 private fun funnyHook(chapter: String): String = when {
-    chapter.contains("Photosynthesis", true) -> "Plant ka apna solar-powered kitchen—light aayi, chef mode ON!"
-    chapter.contains("Cell", true) -> "Cell ko mini-city samjho: har organelle ki apni duty!"
-    chapter.contains("Mole", true) -> "Mole counting ka super-bundle hai—chemist ka dozen, bas bahut bada!"
-    chapter.contains("Thermodynamics", true) -> "Energy ka hisaab strict accountant rakhta hai—kuch bhi gayab nahi hota."
-    chapter.contains("Motion", true) -> "Motion mein position badli, warna object bas pose de raha hai."
-    else -> "Is chapter ke concept ko ek funny daily-life scene se jodo—aur fact bilkul sahi rakho!"
+    chapter.contains("Living World", true) -> "Crystal bhi badhta hai par chai nahi peeta — growth akeli life ka certificate nahi!"
+    chapter.contains("Classification", true) -> "Ye biological group chat hai — jo same rules follow kare wahi ek kingdom mein!"
+    chapter.contains("Plant Kingdom", true) -> "Algae se Angiosperm tak: paani se land par shift hone ka full evolution glow-up!"
+    chapter.contains("Animal Kingdom", true) -> "Backbone mili toh VIP entry (Chordates), warna non-chordate lobby mein line lagao!"
+    chapter.contains("Morphology", true) -> "Flower ka breakup fix hai: Ovary banega Fruit, Ovule banega Seed!"
+    chapter.contains("Anatomy", true) -> "Xylem = paani ki UP pipeline, Phloem = khana ki Zomato delivery!"
+    chapter.contains("Photosynthesis", true) -> "Plant ka solar-powered kitchen — dhoop aayi, chef mode ON!"
+    chapter.contains("Respiration", true) -> "Glucose tod kar ATP kamane ki full EMI scheme — 1 glucose, bada payout!"
+    chapter.contains("Cell", true) -> "Cell mini-city hai: Mitochondria bijli ghar, Ribosome protein factory!"
+    chapter.contains("Circulation", true) -> "Heart 24×7 bina holiday ka pump hai — Left Ventricle sabse heavy bodybuilder!"
+    chapter.contains("Excretory", true) -> "Nephron body ka strict security guard hai — kaam ki cheezein rakh lo, waste bahar!"
+    chapter.contains("Neural", true) -> "Myelin sheath neuron ka WhatsApp fast-forward button hai — impulse jump karke jata hai!"
+    chapter.contains("Reproduction", true) -> "Pollination matchmaker hai, fertilisation actual wedding!"
+    chapter.contains("Genetics", true) -> "Mendel ke pea plants ne prove kiya: traits mummy-papa se lottery nahi, proper rules se aate hain!"
+    chapter.contains("Biotech", true) -> "Restriction enzymes molecular scissors hain, Ligase unka Fevicol!"
+    chapter.contains("Ecology", true) -> "Energy har trophic level par 90% tax dekar sirf 10% aage jati hai — sarkari speed!"
+    chapter.contains("Mole", true) -> "Mole chemist ka mega-dozen hai — 12 ki jagah seedha 6.022 × 10²³!"
+    chapter.contains("Redox", true) -> "OIL RIG: Oxidation Is Loss of e⁻, Reduction Is Gain — electron ka udhaar!"
+    chapter.contains("Periodic", true) -> "Left se Right atomic size dieting par chala jata hai — chhota aur strong!"
+    chapter.contains("Bonding", true) -> "Ionic bond mein full transfer, Covalent mein dosti wali sharing!"
+    chapter.contains("Equilibrium", true) -> "Treadmill par daudne jaisa scene: dono speed equal, par kaam nonstop chalta hai!"
+    chapter.contains("Thermodynamics", true) -> "Energy strict accountant hai — kuch free nahi milta, bas form change hoti hai!"
+    chapter.contains("Electrochemistry", true) -> "Salt bridge circuit ka peacekeeper hai — bina uske battery chup ho jati hai!"
+    chapter.contains("Hydrocarbons", true) -> "Markovnikov simple rule: jo already ameer (zyada H wala) hai, H usi ke paas jata hai!"
+    chapter.contains("Aldehydes", true) -> "α-H hai toh Aldol party, α-H nahi toh Cannizzaro solo dance!"
+    chapter.contains("Units", true) -> "Unit bhool gaye toh +4 ki jagah exam mein emotional damage milega!"
+    chapter.contains("Kinematics", true) -> "v-t graph ka slope acceleration, area displacement — ek graph, do superpower!"
+    chapter.contains("Motion", true) -> "Position badli toh motion, warna object bas Instagram pose de raha hai!"
+    chapter.contains("Gravitation", true) -> "Escape velocity (11.2 km/s) mil gayi toh Earth se permanent bye-bye!"
+    chapter.contains("Optics", true) -> "Sign convention galat ki toh real image virtual ban jayegi — dhyaan se!"
+    chapter.contains("Current", true) -> "V = IR teen doston ka triangle hai — ek ghatta hai toh dusra balance karta hai!"
+    chapter.contains("Electronic", true) -> "Forward bias = green signal, Reverse bias = barricade!"
+    else -> "Is chapter ke concept ko ek funny daily-life scene se jodo — fact 100% accurate rakho!"
 }
 
 // Saaf, seedhi student jaisi likhawat (cursive nahi)
